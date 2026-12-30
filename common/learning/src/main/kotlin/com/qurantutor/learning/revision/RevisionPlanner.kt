@@ -26,14 +26,34 @@ internal suspend fun revisionRecords(revisionDao: RevisionDao, mistakesDao: Mist
  * [pages] are in the order of the Quran.
  * [waiting] is how many ayahs could be revised today, including those left out to keep the session short.
  * [mixUps] are the ayahs of the session that the learner has confused with each other.
+ * [parts] is how many of the session's ayahs are there for each reason. It's empty for ayahs that the learner chose.
  */
 data class RevisionPlan(
   val pages: List<PlannedPage>,
   val waiting: Int,
   val revisedToday: Int,
-  val mixUps: List<MixUp>
+  val mixUps: List<MixUp>,
+  val parts: Map<SessionPart, Int> = emptyMap()
 ) {
   val ayahCount: Int get() = pages.sumOf { it.ayahs.size }
+}
+
+/** Why an ayah is in a session, in the order they're taken. */
+enum class SessionPart {
+  WEAK,
+
+  /** What the learner is memorizing now and hasn't been asked about yet. */
+  NEW,
+
+  /** Memorized in the last week, and asked about every day of it. */
+  RECENT,
+
+  /** Its waiting time has run out. */
+  DUE,
+  NEVER_REVISED,
+
+  /** Only there because the learner has confused it with one of the others. */
+  MIXED_UP
 }
 
 data class PlannedPage(val page: Int, val ayahs: List<SuraAyah>)
@@ -47,10 +67,7 @@ internal fun Mistake.mixUp(): MixUp? =
 /** Picks what to revise from what is memorized and from every ayah with a mistake, memorized or not. */
 class RevisionPlanner @Inject constructor(private val quranInfo: QuranInfo) {
 
-  // in the order they're taken
-  private enum class Reason { WEAK, NEW, DUE, NEVER_REVISED }
-
-  private data class Candidate(val ayah: SuraAyah, val reason: Reason, val dueDay: Long)
+  private data class Candidate(val ayah: SuraAyah, val part: SessionPart, val dueDay: Long)
 
   /** [isExtra] is for a learner who wants to go on after finishing the day's [ayahsPerDay]. */
   fun plan(
@@ -70,11 +87,19 @@ class RevisionPlanner @Inject constructor(private val quranInfo: QuranInfo) {
     val candidates = (ranges.keys + mistakes.keys)
       .filter { it !in revisedToday }
       .mapNotNull { candidate(it, ranges[it], reviews[it], mistakes[it].orEmpty(), today, zone) }
-      .sortedWith(compareBy(Candidate::reason, Candidate::dueDay, Candidate::ayah))
+      .sortedWith(compareBy(Candidate::part, Candidate::dueDay, Candidate::ayah))
 
     val limit = if (isExtra) ayahsPerDay else (ayahsPerDay - revisedToday.size).coerceAtLeast(0)
-    val picked = candidates.take(limit).mapTo(mutableSetOf()) { it.ayah }
-    return planOf(picked, records.mistakes.mapNotNull { it.mixUp() }, revisedToday, waiting = candidates.size)
+    val picked = candidates.take(limit)
+    val plan = planOf(
+      picked = picked.mapTo(mutableSetOf()) { it.ayah },
+      mixUps = records.mistakes.mapNotNull { it.mixUp() },
+      revisedToday = revisedToday,
+      waiting = candidates.size
+    )
+    val broughtAlong = plan.ayahCount - picked.size
+    val parts = picked.groupingBy { it.part }.eachCount()
+    return plan.copy(parts = if (broughtAlong > 0) parts + (SessionPart.MIXED_UP to broughtAlong) else parts)
   }
 
   /** [history] is every mistake, as a pair that was confused before is asked about again if both are in [ayahs]. */
@@ -128,19 +153,19 @@ class RevisionPlanner @Inject constructor(private val quranInfo: QuranInfo) {
   ): Candidate? {
     if (lastReview == null) {
       return if (mistakes.isNotEmpty()) {
-        Candidate(ayah, Reason.WEAK, mistakes.minOf { it.markedAt.localDay(zone) })
+        Candidate(ayah, SessionPart.WEAK, mistakes.minOf { it.markedAt.localDay(zone) })
       } else {
         val addedDay = checkNotNull(range).addedAt.localDay(zone)
-        Candidate(ayah, if (range.isNewOn(today, zone)) Reason.NEW else Reason.NEVER_REVISED, addedDay)
+        Candidate(ayah, if (range.isNewOn(today, zone)) SessionPart.NEW else SessionPart.NEVER_REVISED, addedDay)
       }
     }
     val review = RevisionSchedule.withMistakes(lastReview, mistakes, zone)
     val isDue = review.dueDay <= today
     val hasFailed = review.stage == RevisionSchedule.FIRST_STAGE && review.timesFailed > 0
     return when {
-      isDue && (mistakes.isNotEmpty() || hasFailed) -> Candidate(ayah, Reason.WEAK, review.dueDay)
-      range != null && range.isNewOn(today, zone) -> Candidate(ayah, Reason.NEW, review.dueDay)
-      isDue -> Candidate(ayah, Reason.DUE, review.dueDay)
+      isDue && (mistakes.isNotEmpty() || hasFailed) -> Candidate(ayah, SessionPart.WEAK, review.dueDay)
+      range != null && range.isNewOn(today, zone) -> Candidate(ayah, SessionPart.RECENT, review.dueDay)
+      isDue -> Candidate(ayah, SessionPart.DUE, review.dueDay)
       else -> null
     }
   }

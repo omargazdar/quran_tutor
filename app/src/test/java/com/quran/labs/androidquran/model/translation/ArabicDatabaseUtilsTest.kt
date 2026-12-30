@@ -42,7 +42,7 @@ class ArabicDatabaseUtilsTest {
 
   @Test
   fun `Uthmani reads strip only the prefixed basmallah and sharing keeps its full text`() = runTest {
-    val source = ArabicDatabaseUtils(context, QuranInfo(MadaniDataSource()), quranFileUtils)
+    val source = ArabicDatabaseUtils(context, QuranInfo(MadaniDataSource()), quranFileUtils) { true }
     val directory = quranFileUtils.getQuranDatabaseDirectory().apply { mkdirs() }
     val file = File(directory, QuranFileConstants.ARABIC_DATABASE)
     val arabicTable = DatabaseHandler.ARABIC_TEXT_TABLE
@@ -88,11 +88,33 @@ class ArabicDatabaseUtilsTest {
 
   @Test
   fun `Uthmani reads return empty results without opening a missing database`() = runTest {
-    val source = object : ArabicDatabaseUtils(context, QuranInfo(MadaniDataSource()), quranFileUtils) {
+    val source = object : ArabicDatabaseUtils(context, QuranInfo(MadaniDataSource()), quranFileUtils, { false }) {
       override fun getArabicDatabaseHandler(): DatabaseHandler? = throw AssertionError("Missing database opened")
     }
     val first = SuraAyah(1, 1)
     assertThat(source.getUthmaniVerses(first, first)).isEmpty()
+  }
+
+  @Test
+  fun `a file that is closed to be downloaded again is opened again`() = runTest {
+    val directory = quranFileUtils.getQuranDatabaseDirectory().apply { mkdirs() }
+    val file = File(directory, QuranFileConstants.ARABIC_DATABASE)
+    val source = ArabicDatabaseUtils(context, QuranInfo(MadaniDataSource()), quranFileUtils) { true }
+    val first = SuraAyah(112, 1)
+    try {
+      for (text in listOf("damaged", "whole")) {
+        file.delete()
+        SQLiteDatabase.openOrCreateDatabase(file, null).use { database ->
+          val table = DatabaseHandler.ARABIC_TEXT_TABLE
+          database.execSQL("CREATE TABLE $table (sura INTEGER, ayah INTEGER, text TEXT)")
+          database.execSQL("INSERT INTO $table VALUES (112, 1, ?)", arrayOf(text))
+        }
+        assertThat(source.getUthmaniVerses(first, first)).containsExactly(QuranText(112, 1, text))
+        DatabaseHandler.clearDatabaseHandlerIfExists(file.name)
+      }
+    } finally {
+      file.delete()
+    }
   }
 
   @Test
@@ -130,7 +152,8 @@ class ArabicDatabaseUtilsTest {
   private fun getArabicDatabaseUtils(): ArabicDatabaseUtils {
     return object : ArabicDatabaseUtils(context,
       QuranInfo(MadaniDataSource()),
-      quranFileUtils) {
+      quranFileUtils,
+      { true }) {
 
       // safe: getAyahTextForAyat() is also overridden, so the handler is never called
       override fun getArabicDatabaseHandler(): DatabaseHandler? = null

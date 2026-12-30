@@ -5,6 +5,8 @@
   <string name="learning_similar_download">تنزيل</string>
   <string name="learning_similar_compare">مقارنة</string>
   <string name="learning_similar_hide_comparison">إخفاء المقارنة</string>
+  <string name="learning_similar_add_to_comparison">أضفها إلى المقارنة</string>
+  <string name="learning_similar_remove">إزالة</string>
   <string name="learning_similar_go_to_ayah">الذهاب إلى الآية</string>
   <string name="learning_similar_same_wording">بنفس اللفظ في</string>
   <string name="learning_similar_followed_by">وبعدها</string>
@@ -56,6 +58,12 @@
   <string name="learning_revision_today">مراجعة اليوم</string>
   <string name="learning_revision_so_far">ما راجعته اليوم: %1$s</string>
   <string name="learning_revision_waiting">المتبقي ليوم آخر: %1$s</string>
+  <string name="learning_part_weak">تحتاج إلى تقوية</string>
+  <string name="learning_part_new">جديدة</string>
+  <string name="learning_part_recent">حُفظت هذا الأسبوع</string>
+  <string name="learning_part_due">حان موعدها</string>
+  <string name="learning_part_never_revised">لم تُراجَع بعد</string>
+  <string name="learning_part_mixed_up">تلتبس بها</string>
   <string name="learning_revision_start">ابدأ</string>
   <string name="learning_revision_done_today">أنهيت مراجعة اليوم</string>
   <string name="learning_revision_more">مراجعة المزيد</string>

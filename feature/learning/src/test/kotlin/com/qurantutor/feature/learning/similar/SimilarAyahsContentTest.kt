@@ -2,8 +2,10 @@ package com.qurantutor.feature.learning.similar
 
 import android.graphics.Typeface
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.google.common.truth.Truth.assertThat
@@ -51,6 +53,46 @@ class SimilarAyahsContentTest {
 
     compose.onNodeWithText("Go to ayah").performClick()
     compose.runOnIdle { assertThat(wentTo).containsExactly(ayah(28, 31)) }
+  }
+
+  @Test
+  fun `two similar ayahs can be compared with this one`() {
+    val hereAgain = passage(ayah(27, 10), "same" to WordMatch.DIFFERENT, "here" to WordMatch.SAME)
+    val others = listOf(there, there.copy(span = ayah(20, 14)), there.copy(span = ayah(7, 144)))
+    val comparisons = others.mapIndexed { index, other -> AyahComparison(if (index == 1) hereAgain else here, other) }
+    show(loaded.copy(comparisons = comparisons.toImmutableList()))
+    compose.onNodeWithText("same here").assertDoesNotExist()
+
+    compose.onAllNodesWithText("Compare")[0].performClick()
+    compose.onNodeWithText("same here").assertIsDisplayed()
+    compose.onAllNodesWithText("Compare this too")[0].performClick()
+    compose.onAllNodesWithText("Remove").assertCountEquals(2)
+    compose.onAllNodesWithText("same there").assertCountEquals(3)
+    // three is the most
+    compose.onNodeWithText("Compare this too").assertDoesNotExist()
+
+    compose.onAllNodesWithText("Remove")[0].performClick()
+    compose.onNodeWithText("Hide comparison").assertIsDisplayed()
+    compose.onAllNodesWithText("Compare this too").assertCountEquals(2)
+  }
+
+  @Test
+  fun `a word is marked if it differs from either of the others`() {
+    val hereAgain = passage(ayah(27, 10), "same" to WordMatch.UNRELATED, "here" to WordMatch.SAME)
+    val chosen = listOf(AyahComparison(here, there), AyahComparison(hereAgain, there.copy(span = ayah(20, 14))))
+    val stacked = chosen.stacked()
+    assertThat(stacked.map { it.span }).containsExactly(ayah(27, 10), ayah(28, 31), ayah(20, 14)).inOrder()
+    assertThat(stacked.first().verses.single().words.map { it.match })
+      .containsExactly(WordMatch.UNRELATED, WordMatch.DIFFERENT).inOrder()
+  }
+
+  @Test
+  fun `only similar ayahs of the same passage are compared together`() {
+    val first = AyahComparison(here, there)
+    val ofLongerPassage = AyahComparison(here.copy(span = AyahSpan(27, 10, 11)), there.copy(span = ayah(20, 14)))
+    assertThat(listOf(first).canAdd(ofLongerPassage)).isFalse()
+    assertThat(listOf(first).canAdd(first)).isFalse()
+    assertThat(emptyList<AyahComparison>().canAdd(ofLongerPassage)).isTrue()
   }
 
   @Test
