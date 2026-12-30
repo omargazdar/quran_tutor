@@ -89,7 +89,7 @@ class LearningScreenTest {
   fun `the weeks say how many mistakes there were`() {
     show(progress)
     compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Mistakes each week"))
-    compose.onNodeWithContentDescription("1 Jan: 0", substring = true).assertExists()
+    compose.onNodeWithContentDescription("Jan 1: 0").assertExists()
   }
 
   @Test
