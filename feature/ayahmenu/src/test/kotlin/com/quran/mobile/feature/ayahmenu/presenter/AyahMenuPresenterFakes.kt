@@ -19,6 +19,8 @@ import com.quran.data.model.note.Note
 import com.quran.data.source.QuranDataSource
 import com.quran.page.common.data.QuranNaming
 import com.quran.recitation.presenter.RecitationPresenter
+import com.qurantutor.learning.similar.SimilarAyah
+import com.qurantutor.learning.similar.SimilarAyahsSource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -110,6 +112,12 @@ internal class FakeReadingBookmarkUpdater : ReadingBookmarkUpdater {
     clears += slot
     fromToolbar += isFromToolbar
   }
+}
+
+internal class FakeSimilarAyahs : SimilarAyahsSource {
+  var similar = emptyList<SimilarAyah>()
+
+  override suspend fun similarTo(start: SuraAyah, end: SuraAyah) = similar.filter { it.here.overlaps(start, end) }
 }
 
 internal object FakeQuranNaming : QuranNaming {

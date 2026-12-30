@@ -43,9 +43,13 @@ class SlidingPagerAdapter(
     return if (isRtl) pages.size - 1 - page else page
   }
 
+  /** Where the panel with [order] is, for panels that aren't always there. */
+  fun getPagePositionForOrder(order: Int): Int = getPagePosition(pages.indexOfFirst { it.order == order })
+
   companion object {
     const val TRANSLATION_PAGE = 0
     const val AUDIO_PAGE = 1
     const val TRANSCRIPT_PAGE = 2
+    const val SIMILAR_AYAHS_PAGE = 3
   }
 }

@@ -24,6 +24,7 @@ import com.quran.mobile.feature.ayahmenu.presenter.FakeQuranDataSource
 import com.quran.mobile.feature.ayahmenu.presenter.FakeQuranNaming
 import com.quran.mobile.feature.ayahmenu.presenter.FakeReadingBookmarkUpdater
 import com.quran.mobile.feature.ayahmenu.presenter.FakeRecitationPresenter
+import com.quran.mobile.feature.ayahmenu.presenter.FakeSimilarAyahs
 import com.quran.reading.common.ReadingEventPresenter
 import kotlinx.coroutines.cancel
 import org.junit.After
@@ -47,7 +48,8 @@ class AyahMenuWrapperTest {
       view.presenterFactory = AyahMenuPresenter.Factory { sharing, onAction ->
         AyahMenuPresenter(
           sharing, onAction, reading, FakeHighlightsDao(), bookmarks, FakeBookmarksDao(), FakeNotesDao(),
-          FakeReadingBookmarkUpdater(), FakeRecitationPresenter(), FakeQuranNaming, quranInfo, scope
+          FakeReadingBookmarkUpdater(), FakeRecitationPresenter(), FakeSimilarAyahs(),
+          FakeQuranNaming, quranInfo, scope
         )
       }
     }

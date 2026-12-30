@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="learning_no_similar_ayahs">No similar ayahs are listed for this one.</string>
+  <string name="learning_similar_missing_text">Download the Arabic text to compare similar ayahs.</string>
+  <string name="learning_similar_download">Download</string>
+  <string name="learning_similar_compare">Compare</string>
+  <string name="learning_similar_hide_comparison">Hide comparison</string>
+  <string name="learning_similar_go_to_ayah">Go to ayah</string>
+  <string name="learning_similar_same_wording">Same wording in</string>
+  <string name="learning_similar_followed_by">Followed by</string>
+  <string name="learning_similar_also_on_page">Also on this page</string>
+  <!-- a sura and the ayahs in it, such as "Al-Baqarah, 47–48" -->
+  <string name="learning_similar_sura_ayahs">%1$s, %2$s</string>
+  <string name="learning_similar_back_to">Back to %1$s</string>
+  <string name="learning_similar_dismiss">Dismiss</string>
+</resources>

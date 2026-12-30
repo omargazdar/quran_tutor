@@ -1,0 +1,4 @@
+# The reviewer's corrections. They are applied last, so rebuilding the list never loses them.
+#   - 2:5 31:5        remove a pair
+#   + 26:9 26:68      add a pair
+#   + 2:6 36:10 n     add a pair whose following ayah should be shown too
