@@ -25,6 +25,8 @@ dependencies {
   implementation(libs.sqldelight.android.driver)
   implementation(libs.sqldelight.coroutines.extensions)
 
+  implementation(libs.moshi)
+
   testImplementation(project(":pages:data:madani"))
   testImplementation(libs.junit)
   testImplementation(libs.truth)

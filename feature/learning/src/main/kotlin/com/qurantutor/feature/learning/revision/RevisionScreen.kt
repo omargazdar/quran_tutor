@@ -45,6 +45,7 @@ import com.quran.labs.androidquran.common.ui.core.QuranIcons
 import com.quran.page.common.data.QuranNaming
 import com.qurantutor.feature.learning.R
 import com.qurantutor.learning.revision.Grade
+import com.qurantutor.learning.revision.RevisionPlan
 import com.qurantutor.learning.revision.RevisionSettings
 import java.util.Calendar
 
@@ -139,7 +140,7 @@ private fun OverviewContent(
   val context = LocalContext.current
   val settings = overview.settings
   Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-    TodayCard(overview, eventSink)
+    TodayCard(overview.plan, overview.memorizedAyahs, onStart = { eventSink(RevisionEvent.Start(isExtra = it)) })
     SettingRow(
       title = stringResource(R.string.learning_memorized),
       detail = context.ayahCount(overview.memorizedAyahs),
@@ -179,9 +180,8 @@ private fun OverviewContent(
 }
 
 @Composable
-private fun TodayCard(overview: RevisionScreenState.Overview, eventSink: (RevisionEvent) -> Unit) {
+internal fun TodayCard(plan: RevisionPlan, memorizedAyahs: Int, onStart: (isExtra: Boolean) -> Unit) {
   val context = LocalContext.current
-  val plan = overview.plan
   Card(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(20.dp)) {
       val later = plan.waiting - plan.ayahCount
@@ -190,7 +190,7 @@ private fun TodayCard(overview: RevisionScreenState.Overview, eventSink: (Revisi
           Text(stringResource(R.string.learning_revision_today), style = MaterialTheme.typography.titleMedium)
           Text(context.ayahCount(plan.ayahCount), style = MaterialTheme.typography.headlineMedium)
         }
-        plan.revisedToday > 0 || overview.memorizedAyahs > 0 ->
+        plan.revisedToday > 0 || memorizedAyahs > 0 ->
           Text(stringResource(R.string.learning_revision_done_today), style = MaterialTheme.typography.headlineSmall)
         else -> Text(stringResource(R.string.learning_revision_nothing), style = MaterialTheme.typography.bodyLarge)
       }
@@ -199,11 +199,11 @@ private fun TodayCard(overview: RevisionScreenState.Overview, eventSink: (Revisi
       }
       if (later > 0) Detail(stringResource(R.string.learning_revision_waiting, context.ayahCount(later)))
       if (plan.ayahCount > 0) {
-        Button(onClick = { eventSink(RevisionEvent.Start(isExtra = false)) }, modifier = Modifier.fillMaxWidth()) {
+        Button(onClick = { onStart(false) }, modifier = Modifier.fillMaxWidth()) {
           Text(stringResource(R.string.learning_revision_start))
         }
       } else if (plan.waiting > 0) {
-        OutlinedButton(onClick = { eventSink(RevisionEvent.Start(isExtra = true)) }) {
+        OutlinedButton(onClick = { onStart(true) }) {
           Text(stringResource(R.string.learning_revision_more))
         }
       }
@@ -212,7 +212,7 @@ private fun TodayCard(overview: RevisionScreenState.Overview, eventSink: (Revisi
 }
 
 @Composable
-private fun Detail(text: String) {
+internal fun Detail(text: String) {
   Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 

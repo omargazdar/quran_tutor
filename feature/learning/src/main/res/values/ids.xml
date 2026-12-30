@@ -2,4 +2,5 @@
 <resources>
   <item name="learning_my_mistakes" type="id" />
   <item name="learning_daily_revision" type="id" />
+  <item name="learning_compose_view" type="id" />
 </resources>

@@ -98,4 +98,42 @@
   <string name="learning_memorized_page_hint">الصفحات من 1 إلى %1$s. لصفحة واحدة املأ الخانة الأولى فقط.</string>
   <string name="learning_memorized_add">إضافة</string>
   <string name="learning_memorized_remove">إزالة</string>
+
+  <string name="learning_tab">التعلّم</string>
+  <string name="learning_map_title">الصفحات القوية والضعيفة</string>
+  <string name="learning_map_hint">اختر ما حفظته أو سجّل خطأً، وستظهر صفحاتك هنا.</string>
+  <string name="learning_strength_weak">ضعيفة</string>
+  <string name="learning_strength_fair">في تحسّن</string>
+  <string name="learning_strength_strong">قوية</string>
+  <string name="learning_strength_not_revised">لم تُراجَع بعد</string>
+  <string name="learning_strength_none">غير محفوظة</string>
+  <string name="learning_strength_count">%1$s: %2$s</string>
+  <string name="learning_weak_ayahs">آيات تحتاج إلى مراجعة: %1$s</string>
+  <string name="learning_revise_weak">راجع الآيات الضعيفة</string>
+  <string name="learning_map_all_juz">إظهار كل الأجزاء</string>
+  <string name="learning_map_my_juz">إظهار أجزائي فقط</string>
+  <string name="learning_map_page">%1$s، %2$s</string>
+
+  <string name="learning_page_mistakes">الأخطاء المسجّلة: %1$s</string>
+  <string name="learning_page_revise">راجع هذه الصفحة</string>
+  <string name="learning_page_open">فتح الصفحة</string>
+  <string name="learning_page_nothing">لم تحفظ شيئًا من هذه الصفحة بعد.</string>
+
+  <string name="learning_pairs_title">أكثر الآيات التباسًا عليك</string>
+  <string name="learning_pairs_times">عدد مرات الالتباس: %1$s</string>
+  <string name="learning_pairs_revise">راجعهما معًا</string>
+  <string name="learning_weeks_title">الأخطاء في كل أسبوع</string>
+  <string name="learning_weeks_this_week">هذا الأسبوع</string>
+  <string name="learning_weeks_count">%1$s: %2$s</string>
+
+  <string name="learning_records_title">سجلّاتك</string>
+  <string name="learning_records_detail">احفظ نسخة من أخطائك ومراجعتك وما حفظته، ويمكنك استعادتها على هذا الهاتف أو غيره.</string>
+  <string name="learning_records_save">حفظ نسخة</string>
+  <string name="learning_records_restore">استعادة نسخة</string>
+  <string name="learning_records_saved">حُفظت النسخة</string>
+  <string name="learning_records_not_saved">تعذّر حفظ النسخة. جرّب مكانًا آخر.</string>
+  <string name="learning_records_restored">استُعيدت سجلّاتك</string>
+  <string name="learning_records_not_restored">تعذّرت استعادة النسخة. لم يتغيّر شيء.</string>
+  <string name="learning_records_not_ours">هذا الملف ليس نسخة من سجلّاتك أو أنه تالف. لم يتغيّر شيء.</string>
+  <string name="learning_records_newer">هذه النسخة من إصدار أحدث من التطبيق. حدّث التطبيق ثم حاول مرة أخرى.</string>
 </resources>

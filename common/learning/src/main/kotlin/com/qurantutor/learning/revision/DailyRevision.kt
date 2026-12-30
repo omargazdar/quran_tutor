@@ -28,13 +28,15 @@ class DailyRevision(
 
   suspend fun plan(isExtra: Boolean = false): RevisionPlan = withContext(dispatcher) {
     val zone = zone()
-    val records = RevisionRecords(
-      ranges = revisionDao.memorized().first(),
-      reviews = revisionDao.reviews(),
-      mistakes = mistakesDao.currentMistakes().first()
-    )
     val ayahsPerDay = revisionDao.settings().first().ayahsPerDay
-    planner.plan(records, clock.now().localDay(zone), zone, ayahsPerDay, isExtra)
+    planner.plan(revisionRecords(revisionDao, mistakesDao), clock.now().localDay(zone), zone, ayahsPerDay, isExtra)
+  }
+
+  /** For [ayahs] that the learner chose to work on, whether or not they're due. */
+  suspend fun planFor(ayahs: List<SuraAyah>): RevisionPlan = withContext(dispatcher) {
+    val zone = zone()
+    val records = revisionRecords(revisionDao, mistakesDao)
+    planner.planFor(ayahs, records, mistakesDao.history(), clock.now().localDay(zone), zone)
   }
 
   suspend fun record(ayah: SuraAyah, grade: Grade): RecordedAnswer {

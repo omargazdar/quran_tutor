@@ -8,6 +8,7 @@ import com.quran.data.model.SuraAyah
 import com.qurantutor.learning.db.LearningDatabase
 import com.qurantutor.learning.db.Memorized_range
 import com.qurantutor.learning.db.Review_item
+import com.qurantutor.learning.db.RevisionQueries
 import com.qurantutor.learning.similar.AyahSpan
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -34,17 +35,7 @@ class RevisionDaoImpl @Inject constructor(database: LearningDatabase) : Revision
   private suspend fun updateRanges(change: (List<MemorizedRange>) -> List<MemorizedRange>) =
     withContext(Dispatchers.IO) {
       queries.transaction {
-        val changed = change(queries.ranges().executeAsList().map { it.toRange() })
-        queries.deleteRanges()
-        changed.forEach { (span, addedAt, isNew) ->
-          queries.addRange(
-            sura = span.sura.toLong(),
-            first_ayah = span.firstAyah.toLong(),
-            last_ayah = span.lastAyah.toLong(),
-            added_at = addedAt.toEpochMilliseconds(),
-            is_new = if (isNew) 1 else 0
-          )
-        }
+        queries.replaceRanges(change(queries.ranges().executeAsList().map { it.toRange() }))
       }
     }
 
@@ -99,7 +90,21 @@ class RevisionDaoImpl @Inject constructor(database: LearningDatabase) : Revision
   }
 }
 
-private fun Memorized_range.toRange() = MemorizedRange(
+/** Call it in a transaction. */
+internal fun RevisionQueries.replaceRanges(ranges: List<MemorizedRange>) {
+  deleteRanges()
+  ranges.forEach { (span, addedAt, isNew) ->
+    addRange(
+      sura = span.sura.toLong(),
+      first_ayah = span.firstAyah.toLong(),
+      last_ayah = span.lastAyah.toLong(),
+      added_at = addedAt.toEpochMilliseconds(),
+      is_new = if (isNew) 1 else 0
+    )
+  }
+}
+
+internal fun Memorized_range.toRange() = MemorizedRange(
   span = AyahSpan(sura.toInt(), first_ayah.toInt(), last_ayah.toInt()),
   addedAt = Instant.fromEpochMilliseconds(added_at),
   isNew = is_new != 0L

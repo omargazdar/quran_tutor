@@ -20,6 +20,9 @@ CREATE INDEX mistake_sura_ayah_index ON mistake(sura, ayah);
 current:
 SELECT * FROM mistake WHERE cleared_at IS NULL ORDER BY marked_at DESC;
 
+history:
+SELECT * FROM mistake ORDER BY marked_at DESC;
+
 add:
 INSERT INTO mistake(id, sura, ayah, word, word_count, kind, jumped_to_sura, jumped_to_ayah, marked_at)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
@@ -29,3 +32,13 @@ UPDATE mistake SET cleared_at = ? WHERE id = ?;
 
 deleteById:
 DELETE FROM mistake WHERE id = ?;
+
+-- Leaves a mistake that's already here as it is.
+restore:
+INSERT OR IGNORE INTO mistake(
+  id, sura, ayah, word, word_count, kind, jumped_to_sura, jumped_to_ayah, marked_at, cleared_at
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+restoreClearedAt:
+UPDATE mistake SET cleared_at = ? WHERE id = ? AND cleared_at IS NULL;

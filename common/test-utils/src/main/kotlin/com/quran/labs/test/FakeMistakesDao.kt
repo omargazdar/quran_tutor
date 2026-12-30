@@ -15,6 +15,8 @@ class FakeMistakesDao : MistakesDao {
   override fun currentMistakes() =
     combine(mistakes, cleared) { mistakes, cleared -> mistakes.filter { it.id !in cleared } }
 
+  override suspend fun history() = mistakes.value
+
   override suspend fun add(mistake: Mistake) = write {
     mistakes.update { current -> (current + mistake).sortedByDescending { it.markedAt } }
   }

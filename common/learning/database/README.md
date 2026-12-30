@@ -16,3 +16,12 @@ To change a table once a version has been released:
 
 Never edit a migration or a `.db` file that has been released. The kinds in `MistakeKind` and `Grade` are stored by their
 `storedName`, so those can't change either.
+
+# Saved copies
+
+`RecordsFile` saves these tables to a JSON file that a learner can keep and restore, perhaps years later or on another
+phone. When you add a table or a column, add it to the file too:
+
+- Never rename or remove a name in the file.
+- Read a new name as optional, since older files don't have it.
+- Raise the version only if an older app would lose something by restoring the file. It refuses files from later versions.

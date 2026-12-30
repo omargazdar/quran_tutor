@@ -62,6 +62,7 @@ import com.quran.labs.androidquran.util.QuranUtils
 import com.quran.labs.androidquran.view.SlidingTabLayout
 import com.quran.mobile.di.ExtraScreenProvider
 import com.quran.mobile.feature.notes.NotesFragment
+import com.qurantutor.feature.learning.progress.LearningFragment
 import dev.zacsweers.metro.Inject
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Completable
@@ -71,14 +72,16 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit.MILLISECONDS
 import com.quran.mobile.feature.notes.R as NotesR
+import com.qurantutor.feature.learning.R as LearningR
 
 /**
- * The home screen activity for the app. Displays a toolbar and 4 fragments:
+ * The home screen activity for the app. Displays a toolbar and 5 fragments:
  *
  *  * [SuraListFragment]
  *  * [JuzListFragment]
  *  * [BookmarksFragment]
  *  * [NotesFragment]
+ *  * [LearningFragment]
  *
  * When this activity is created, it may run a background check to see if updated translations
  * are available, and if so, show a dialog asking the user if they want to download them.
@@ -161,7 +164,8 @@ class QuranActivity : AppCompatActivity(),
     ab?.setTitle(R.string.app_name)
 
     val pager = findViewById<ViewPager>(R.id.index_pager)
-    pager.offscreenPageLimit = 3
+    // keeps every tab, as the lists expect their views to last as long as they do
+    pager.offscreenPageLimit = TITLES.size - 1
     val pagerAdapter = PagerAdapter(supportFragmentManager)
     pager.adapter = pagerAdapter
     val indicator = findViewById<SlidingTabLayout>(R.id.indicator)
@@ -555,7 +559,8 @@ class QuranActivity : AppCompatActivity(),
         SURA_LIST -> SuraListFragment.newInstance()
         JUZ2_LIST -> JuzListFragment.newInstance()
         BOOKMARKS_LIST -> BookmarksFragment.newInstance()
-        else -> NotesFragment()
+        NOTES_LIST -> NotesFragment()
+        else -> LearningFragment()
       }
     }
 
@@ -569,7 +574,8 @@ class QuranActivity : AppCompatActivity(),
         R.string.quran_sura,
         R.string.quran_juz2,
         R.string.menu_bookmarks,
-        NotesR.string.notes_title
+        NotesR.string.notes_title,
+        LearningR.string.learning_tab
     )
     const val EXTRA_SHOW_TRANSLATION_UPGRADE = "transUp"
     private const val SI_SHOWED_UPGRADE_DIALOG = "si_showed_dialog"
@@ -577,6 +583,7 @@ class QuranActivity : AppCompatActivity(),
     private const val SURA_LIST = 0
     private const val JUZ2_LIST = 1
     private const val BOOKMARKS_LIST = 2
+    private const val NOTES_LIST = 3
     private var updatedTranslations = false
   }
 }

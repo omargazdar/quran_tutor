@@ -106,4 +106,48 @@
   <string name="learning_memorized_page_hint">Pages go from 1 to %1$s. For one page, fill in only the first.</string>
   <string name="learning_memorized_add">Add</string>
   <string name="learning_memorized_remove">Remove</string>
+
+  <!-- the Learning tab -->
+  <string name="learning_tab">Learning</string>
+  <string name="learning_map_title">Strong and weak pages</string>
+  <string name="learning_map_hint">Choose what you\'ve memorized or mark a mistake, and your pages will show here.</string>
+  <string name="learning_strength_weak">Weak</string>
+  <string name="learning_strength_fair">Getting there</string>
+  <string name="learning_strength_strong">Strong</string>
+  <string name="learning_strength_not_revised">Not revised yet</string>
+  <string name="learning_strength_none">Not memorized</string>
+  <!-- %1$s is how strong some pages are and %2$s is how many, such as "Weak 3" -->
+  <string name="learning_strength_count">%1$s %2$s</string>
+  <string name="learning_weak_ayahs">Ayahs that need work: %1$s</string>
+  <string name="learning_revise_weak">Revise weak ayahs</string>
+  <string name="learning_map_all_juz">Show every juz</string>
+  <string name="learning_map_my_juz">Show only my juz</string>
+  <!-- a page and how strong it is, such as "Page 12, Weak" -->
+  <string name="learning_map_page">%1$s, %2$s</string>
+
+  <!-- one page of the map -->
+  <string name="learning_page_mistakes">Mistakes marked: %1$s</string>
+  <string name="learning_page_revise">Revise this page</string>
+  <string name="learning_page_open">Open page</string>
+  <string name="learning_page_nothing">You haven\'t memorized anything on this page yet.</string>
+
+  <string name="learning_pairs_title">Ayahs you mix up most</string>
+  <string name="learning_pairs_times">Times mixed up: %1$s</string>
+  <string name="learning_pairs_revise">Revise together</string>
+  <string name="learning_weeks_title">Mistakes each week</string>
+  <string name="learning_weeks_this_week">This week</string>
+  <!-- the first day of a week and how many mistakes were marked in it, such as "4 Nov: 3" -->
+  <string name="learning_weeks_count">%1$s: %2$s</string>
+
+  <!-- saving and restoring everything the learner has recorded -->
+  <string name="learning_records_title">Your records</string>
+  <string name="learning_records_detail">Save a copy of your mistakes, your revision and what you\'ve memorized. You can restore it on this phone or another one.</string>
+  <string name="learning_records_save">Save a copy</string>
+  <string name="learning_records_restore">Restore a copy</string>
+  <string name="learning_records_saved">Copy saved</string>
+  <string name="learning_records_not_saved">The copy couldn\'t be saved. Try another place.</string>
+  <string name="learning_records_restored">Your records are restored</string>
+  <string name="learning_records_not_restored">The copy couldn\'t be restored. Nothing was changed.</string>
+  <string name="learning_records_not_ours">That file isn\'t a copy of your records, or it\'s damaged. Nothing was changed.</string>
+  <string name="learning_records_newer">That copy is from a newer version of the app. Update the app, then try again.</string>
 </resources>

@@ -29,6 +29,10 @@ class MistakesDaoImpl @Inject constructor(database: LearningDatabase) : Mistakes
       .map { rows -> rows.mapNotNull { it.toMistake() } }
       .flowOn(Dispatchers.IO)
 
+  override suspend fun history(): List<Mistake> = withContext(Dispatchers.IO) {
+    queries.history().executeAsList().mapNotNull { it.toMistake() }
+  }
+
   override suspend fun add(mistake: Mistake) = write {
     queries.add(
       id = mistake.id,

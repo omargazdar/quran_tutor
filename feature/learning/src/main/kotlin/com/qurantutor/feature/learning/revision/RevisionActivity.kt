@@ -98,6 +98,8 @@ class RevisionActivity : AppCompatActivity() {
       }
     }
     presenters = ViewModelProvider(this, factory)[Presenters::class.java]
+    // before the first refresh, which would show the overview
+    if (savedInstanceState == null) firstEvent()?.let { presenters.revision.state().eventSink(it) }
     enableEdgeToEdge()
     setContent {
       QuranTheme { Content() }
@@ -109,25 +111,44 @@ class RevisionActivity : AppCompatActivity() {
     presenters.revision.state().eventSink(RevisionEvent.Refresh)
   }
 
+  private fun firstEvent(): RevisionEvent? {
+    if (!intent.hasExtra(EXTRA_AYAHS)) return null
+    val ayahs = intent.getIntArrayExtra(EXTRA_AYAHS)?.toList().orEmpty().chunked(2) { (sura, ayah) -> SuraAyah(sura, ayah) }
+    return if (ayahs.isEmpty()) {
+      RevisionEvent.Start(isExtra = intent.getBooleanExtra(EXTRA_IS_EXTRA, false))
+    } else {
+      RevisionEvent.StartWith(ayahs)
+    }
+  }
+
   @Composable
   private fun Content() {
-    var isChoosing by rememberSaveable { mutableStateOf(false) }
+    val opensChooser = intent.getBooleanExtra(EXTRA_CHOOSE_MEMORIZED, false)
+    var isChoosing by rememberSaveable { mutableStateOf(opensChooser) }
     val state = presenters.revision.state()
     val typeface = remember { typefaceProvider.typeface() }
     if (isChoosing) {
       val onBack = {
-        isChoosing = false
-        state.eventSink(RevisionEvent.Refresh)
+        if (opensChooser) {
+          finish()
+        } else {
+          isChoosing = false
+          state.eventSink(RevisionEvent.Refresh)
+        }
       }
       BackHandler(onBack = onBack)
       MemorizedScreen(presenters.memorized.present(), quranNaming, onBack)
       return
     }
     val isInSession = state.screen !is RevisionScreenState.Overview && state.screen !is RevisionScreenState.Loading
-    val onBack = { if (isInSession) state.eventSink(RevisionEvent.Leave) else finish() }
+    val eventSink = { event: RevisionEvent ->
+      // a session that another screen started goes back there
+      if (event == RevisionEvent.Leave && intent.hasExtra(EXTRA_AYAHS)) finish() else state.eventSink(event)
+    }
+    val onBack = { if (isInSession) eventSink(RevisionEvent.Leave) else finish() }
     BackHandler(enabled = isInSession, onBack = onBack)
     RevisionScreen(
-      state = state,
+      state = state.copy(eventSink = eventSink),
       quranNaming = quranNaming,
       mushafTypeface = typeface,
       onChooseMemorized = { isChoosing = true },
@@ -190,7 +211,22 @@ class RevisionActivity : AppCompatActivity() {
     }
   }
 
-  private companion object {
-    const val DEFAULT_REMINDER_MINUTE = 6 * 60
+  companion object {
+    private const val DEFAULT_REMINDER_MINUTE = 6 * 60
+    private const val EXTRA_AYAHS = "ayahs"
+    private const val EXTRA_IS_EXTRA = "isExtra"
+    private const val EXTRA_CHOOSE_MEMORIZED = "chooseMemorized"
+
+    /** Starts today's session, or more of it if [isExtra]. */
+    fun todayIntent(context: Context, isExtra: Boolean): Intent =
+      sessionIntent(context, emptyList()).putExtra(EXTRA_IS_EXTRA, isExtra)
+
+    /** Starts a session of [ayahs]. */
+    fun sessionIntent(context: Context, ayahs: List<SuraAyah>): Intent =
+      Intent(context, RevisionActivity::class.java)
+        .putExtra(EXTRA_AYAHS, ayahs.flatMap { listOf(it.sura, it.ayah) }.toIntArray())
+
+    fun chooseMemorizedIntent(context: Context): Intent =
+      Intent(context, RevisionActivity::class.java).putExtra(EXTRA_CHOOSE_MEMORIZED, true)
   }
 }
