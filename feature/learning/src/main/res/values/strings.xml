@@ -160,4 +160,18 @@
   <string name="learning_records_not_restored">The copy couldn\'t be restored. Nothing was changed.</string>
   <string name="learning_records_not_ours">That file isn\'t a copy of your records, or it\'s damaged. Nothing was changed.</string>
   <string name="learning_records_newer">That copy is from a newer version of the app. Update the app, then try again.</string>
+
+  <!-- hiding the page's ayahs and showing them one by one while reciting from memory -->
+  <string name="learning_hide_ayahs">Hide ayahs</string>
+  <string name="learning_reciting_hint">Recite, then tap anywhere on the page to show the next ayah. To start further down, press and hold where you want to begin.</string>
+  <string name="learning_reciting_next_ayah">Next ayah</string>
+  <string name="learning_reciting_next_page">Next page</string>
+  <string name="learning_reciting_finish">Finish</string>
+  <!-- these four are short labels under icons -->
+  <string name="learning_reciting_stop">Stop</string>
+  <string name="learning_reciting_hide_again">Hide again</string>
+  <string name="learning_reciting_one_word">One word</string>
+  <!-- the page styles named here have "optimized for larger screens" in their titles -->
+  <string name="learning_reciting_no_words">This page style can only show whole ayahs. To show one word at a time, choose a page type marked “optimized for larger screens” in Settings.</string>
+  <string name="learning_reciting_mistake">Mistake</string>
 </resources>

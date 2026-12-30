@@ -155,7 +155,8 @@ fun QuranPageWrapper(
         ratio,
         colorFilter = colorFilter,
         displaySettings.showLineDividers && shouldShowLineFor(pageInfo.page, it.lineId),
-        lineColor
+        lineColor,
+        hiddenUpTo = pageInfo.hiddenLines?.hiddenUpTo?.get(it.lineId)
       )
     },
     suraHeaderComposable = {
@@ -220,6 +221,7 @@ fun QuranPageWrapper(
         )
       )
     },
+    blanksComposable = { blanks -> Blanks(blanks, lineRatio = ratio, color = lineColor) },
     sidelinesComposable = {
       Sidelines(
         pageInfo.sidelines,

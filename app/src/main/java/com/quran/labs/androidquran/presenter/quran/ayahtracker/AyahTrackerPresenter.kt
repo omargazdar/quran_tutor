@@ -54,6 +54,7 @@ import com.quran.recitation.presenter.RecitationPopupPresenter
 import com.quran.recitation.presenter.RecitationPopupPresenter.PopupContainer
 import com.quran.recitation.presenter.RecitationPresenter
 import com.qurantutor.learning.mistakes.MistakesDao
+import com.qurantutor.learning.reciting.HiddenAyahs
 import com.qurantutor.learning.similar.DifferingWords
 import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.CoroutineScope
@@ -81,6 +82,7 @@ class AyahTrackerPresenter @Inject constructor(
   private val notesDao: NotesDao,
   private val mistakesDao: MistakesDao,
   private val differingWords: DifferingWords,
+  private val hiddenAyahs: HiddenAyahs,
   private val audioStatusRepository: AudioStatusRepository,
   recitationPresenter: RecitationPresenter,
   private val recitationEventPresenter: RecitationEventPresenter,
@@ -102,6 +104,10 @@ class AyahTrackerPresenter @Inject constructor(
   private val isRecitationEnabled = recitationPresenter.isRecitationEnabled()
 
   private fun subscribe() {
+    hiddenAyahs.hiding
+      .onEach { hiding -> items.forEach { it.onHiding(hiding) } }
+      .launchIn(scope)
+
     readingEventPresenter.ayahSelectionFlow
       .onEach { onAyahSelectionChanged(it) }
       .launchIn(scope)
@@ -182,6 +188,7 @@ class AyahTrackerPresenter @Inject constructor(
   fun setAyahCoordinates(ayahCoordinates: AyahCoordinates) {
     for (item in items) {
       item.onSetAyahCoordinates(ayahCoordinates)
+      if (item is AyahImageTrackerItem && item.page == ayahCoordinates.page) hiddenAyahs.onWordCounts(item.wordCounts())
     }
 
     val pendingHighlightInfo = pendingHighlightInfo
@@ -376,7 +383,10 @@ class AyahTrackerPresenter @Inject constructor(
     ayahCoordinatesError: Boolean
   ): Boolean {
     val hasSelection = readingEventPresenter.currentAyahSelection() != AyahSelection.None
-    if (eventType === DOUBLE_TAP ||
+    if (eventType == DOUBLE_TAP && !hasSelection && hiddenAyahs.isOn) {
+      // the first of two quick taps has already shown an ayah, and this shows another
+      readingEventPresenter.onClick()
+    } else if (eventType === DOUBLE_TAP ||
       (eventType == SINGLE_TAP && hasSelection && !readingEventPresenter.isDetailsPanelOpen)
     ) {
       endAyahMode()
@@ -441,6 +451,15 @@ class AyahTrackerPresenter @Inject constructor(
     if (eventType != LONG_PRESS_END) {
       longPressAyah = getAyahForPosition(page, event.x, event.y)
     }
+    val hiddenAyah = longPressAyah?.takeIf { eventType == LONG_PRESS && isHidden(it) }
+    if (hiddenAyah != null) {
+      // there's nothing to do with it yet, so this only makes it the next one to recite
+      longPressAyah = null
+      longPressAnchor = null
+      endAyahMode()
+      hiddenAyahs.startFrom(hiddenAyah)
+      return
+    }
     if (eventType == LONG_PRESS) {
       longPressAnchor = longPressAyah?.let { selectionAnchor(it) }
     }
@@ -452,6 +471,9 @@ class AyahTrackerPresenter @Inject constructor(
       select(anchor, ayah, showMenu = eventType == LONG_PRESS_END)
     }
   }
+
+  private fun isHidden(ayah: SuraAyah): Boolean =
+    hiddenAyahs.hiding.value?.isHidden(quranInfo.getPageFromSuraAyah(ayah.sura, ayah.ayah), ayah) == true
 
   private fun selectionAnchor(ayah: SuraAyah): SuraAyah =
     readingEventPresenter.currentAyahSelection().startSuraAyah() ?: ayah

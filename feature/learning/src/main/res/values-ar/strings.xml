@@ -144,4 +144,17 @@
   <string name="learning_records_not_restored">تعذّرت استعادة النسخة. لم يتغيّر شيء.</string>
   <string name="learning_records_not_ours">هذا الملف ليس نسخة من سجلّاتك أو أنه تالف. لم يتغيّر شيء.</string>
   <string name="learning_records_newer">هذه النسخة من إصدار أحدث من التطبيق. حدّث التطبيق ثم حاول مرة أخرى.</string>
+
+  <!-- hiding the page's ayahs and showing them one by one while reciting from memory -->
+  <string name="learning_hide_ayahs">إخفاء الآيات</string>
+  <string name="learning_reciting_hint">اقرأ من حفظك، ثم اضغط على أي مكان في الصفحة لإظهار الآية التالية. وللبدء من موضع آخر، اضغط عليه مطوّلًا.</string>
+  <string name="learning_reciting_next_ayah">الآية التالية</string>
+  <string name="learning_reciting_next_page">الصفحة التالية</string>
+  <string name="learning_reciting_finish">إنهاء</string>
+  <!-- these four are short labels under icons -->
+  <string name="learning_reciting_stop">إيقاف</string>
+  <string name="learning_reciting_hide_again">إخفاء</string>
+  <string name="learning_reciting_one_word">كلمة</string>
+  <string name="learning_reciting_no_words">لا يمكن في هذا المصحف إلا إظهار آيات كاملة. ولإظهار كلمة كلمة، اختر من الإعدادات مصحفًا مكتوبًا بجانبه «ملائم للشاشات الأطول».</string>
+  <string name="learning_reciting_mistake">خطأ</string>
 </resources>
