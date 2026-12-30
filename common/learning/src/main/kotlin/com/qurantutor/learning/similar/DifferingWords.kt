@@ -3,10 +3,12 @@ package com.qurantutor.learning.similar
 import com.quran.data.dao.Settings
 import com.quran.data.model.SuraAyah
 import com.quran.data.source.UthmaniAyahTextSource
+import com.qurantutor.learning.text.ArabicTextStatus
 import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onStart
@@ -22,13 +24,15 @@ data class MarkedWords(val positions: Set<Int>, val wordCount: Int)
 class DifferingWords @Inject constructor(
   private val similarAyahs: SimilarAyahsSource,
   private val textSource: UthmaniAyahTextSource,
+  private val textStatus: ArabicTextStatus,
   private val settings: Settings
 ) {
-  /** Starts empty, so that a page never waits for this. Stays empty while the setting is off. */
+  /** Starts empty, so that a page never waits for this. Fills in once the setting is on and the text is there. */
   @OptIn(ExperimentalCoroutinesApi::class)
   fun between(start: SuraAyah, end: SuraAyah): Flow<Map<SuraAyah, MarkedWords>> =
-    settings.shouldMarkDifferingWordsFlow()
-      .mapLatest { shouldMark -> if (shouldMark) find(start, end) else emptyMap() }
+    combine(settings.shouldMarkDifferingWordsFlow(), textStatus.isReady) { shouldMark, isReady -> shouldMark && isReady }
+      .distinctUntilChanged()
+      .mapLatest { canMark -> if (canMark) find(start, end) else emptyMap() }
       .onStart { emit(emptyMap()) }
       .distinctUntilChanged()
 

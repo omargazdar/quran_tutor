@@ -51,6 +51,7 @@ import com.qurantutor.learning.mistakes.MistakeKind
 import com.qurantutor.learning.similar.DifferingWords
 import com.qurantutor.learning.similar.SimilarAyah
 import com.qurantutor.learning.similar.SimilarAyahsSource
+import com.qurantutor.learning.text.ArabicTextStatus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -107,7 +108,7 @@ class AyahTrackerPresenterTest {
         override suspend fun deleteNote(id: String) = error("Unexpected delete")
       },
       mistakes,
-      DifferingWords(NoSimilarAyahs, NoArabicText, FakeSettings()),
+      DifferingWords(NoSimilarAyahs, NoArabicText, NoArabicText, FakeSettings()),
       AudioStatusRepository(),
       NoRecitation,
       RecitationEventPresenter(),
@@ -402,7 +403,8 @@ class AyahTrackerPresenterTest {
     override suspend fun similarTo(start: SuraAyah, end: SuraAyah) = emptyList<SimilarAyah>()
   }
 
-  private object NoArabicText : UthmaniAyahTextSource {
+  private object NoArabicText : UthmaniAyahTextSource, ArabicTextStatus {
+    override val isReady = MutableStateFlow(false)
     override suspend fun getUthmaniVerses(start: SuraAyah, end: SuraAyah) = emptyList<QuranText>()
   }
 

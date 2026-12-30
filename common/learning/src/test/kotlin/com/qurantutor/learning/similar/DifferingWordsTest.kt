@@ -5,6 +5,8 @@ import com.quran.data.model.QuranText
 import com.quran.data.model.SuraAyah
 import com.quran.data.source.UthmaniAyahTextSource
 import com.quran.labs.test.FakeSettings
+import com.qurantutor.learning.text.ArabicTextStatus
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
@@ -14,6 +16,7 @@ import org.junit.Test
 /** Uses made-up letters rather than ayahs, so no Quran text is typed by hand. */
 class DifferingWordsTest {
   private val ayah = SuraAyah(2, 1)
+  private val isTextReady = MutableStateFlow(true)
 
   @Test
   fun `only the words that change are marked`() {
@@ -86,6 +89,18 @@ class DifferingWordsTest {
     assertThat(marked.map { it.size }).containsExactly(0, 1, 0).inOrder()
   }
 
+  @Test
+  fun `marks appear once the Arabic text is there`() = runTest {
+    isTextReady.value = false
+    val texts = listOf(SuraAyah(55, 1) to "a b c", SuraAyah(55, 2) to "a b x")
+    val marked = finder(texts, listOf(SimilarAyah(span(55, 1), span(55, 2))), FakeSettings())
+      .between(SuraAyah(55, 1), SuraAyah(55, 1))
+      .onEach { isTextReady.value = true }
+      .take(2)
+      .toList()
+    assertThat(marked.map { it.size }).containsExactly(0, 1).inOrder()
+  }
+
   private suspend fun find(texts: List<Pair<SuraAyah, String>>, vararg similar: SimilarAyah) =
     finder(texts, similar.toList(), FakeSettings()).find(SuraAyah(55, 1), SuraAyah(55, 5))
 
@@ -97,6 +112,9 @@ class DifferingWordsTest {
       object : UthmaniAyahTextSource {
         override suspend fun getUthmaniVerses(start: SuraAyah, end: SuraAyah) =
           texts.filter { it.first in start..end }.map { (ayah, text) -> QuranText(ayah.sura, ayah.ayah, text) }
+      },
+      object : ArabicTextStatus {
+        override val isReady = isTextReady
       },
       settings
     )
