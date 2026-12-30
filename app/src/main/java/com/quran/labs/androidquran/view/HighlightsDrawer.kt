@@ -21,12 +21,15 @@ import com.quran.data.model.highlight.HighlightType.Mode.HIDE
 import com.quran.data.model.highlight.HighlightType.Mode.HIGHLIGHT
 import com.quran.data.model.highlight.HighlightType.Mode.UNDERLAY
 import com.quran.data.model.highlight.HighlightType.Mode.UNDERLINE
+import com.quran.data.model.highlight.HighlightType.Mode.WORD_BOX
 import com.quran.labs.androidquran.ui.helpers.AyahHighlight
 import com.quran.labs.androidquran.ui.helpers.AyahHighlight.TransitionAyahHighlight
 import com.quran.page.common.data.AyahBounds
 import com.quran.page.common.data.AyahCoordinates
 import com.quran.page.common.data.PageCoordinates
+import com.quran.page.common.data.coordinates.PageGlyphsCoords
 import com.quran.page.common.draw.ImageDrawHelper
+import com.qurantutor.learning.similar.joinNeighbors
 import java.util.SortedMap
 
 class HighlightsDrawer(
@@ -101,6 +104,11 @@ class HighlightsDrawer(
     for ((highlightType, highlights) in filteredHighlights) {
       val paint = PaintCache.getPaintForHighlightType(image.context, highlightType, isNightMode())
 
+      if (highlightType.mode == WORD_BOX) {
+        glyphsCoords?.let { drawWordBoxes(canvas, image, it, highlights, paint) }
+        continue
+      }
+
       for (highlight in highlights) {
         if (alreadyHighlightedContains(highlightType, highlight)) continue
 
@@ -152,6 +160,8 @@ class HighlightsDrawer(
               }
 
               DASHED_UNDERLINE -> drawDashes(canvas, scaledRect, paint)
+
+              WORD_BOX -> Unit // drawn together above
             }
           }
 
@@ -179,6 +189,42 @@ class HighlightsDrawer(
     }
   }
 
+  /** Words beside each other share a box. */
+  private fun drawWordBoxes(
+    canvas: Canvas,
+    image: ImageView,
+    glyphs: PageGlyphsCoords,
+    words: Set<AyahHighlight>,
+    paint: Paint
+  ) {
+    val outlineWidth = TypedValue.applyDimension(
+      COMPLEX_UNIT_DIP, BOX_OUTLINE_DIPS, image.resources.displayMetrics)
+    val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+      color = ColorUtils.setAlphaComponent(paint.color, BOX_FILL_ALPHA)
+    }
+    val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+      color = paint.color
+      style = Paint.Style.STROKE
+      strokeWidth = outlineWidth
+    }
+    words.flatMap { glyphs.getBounds(it.key, expandVertically = false, expandHorizontally = false).orEmpty() }
+      // every word of a line has the line's own top and bottom
+      .groupBy { it.top to it.bottom }
+      .forEach { (line, bounds) ->
+        val (top, bottom) = line
+        val gap = (bottom - top) * BOX_JOIN_RATIO
+        joinNeighbors(bounds.map { it.left..it.right }, gap).forEach { box ->
+          image.imageMatrix.mapRect(scaledRect, RectF(box.start, top, box.endInclusive, bottom))
+          scaledRect.offset(image.paddingLeft.toFloat(), image.paddingTop.toFloat())
+          // keeps the outline inside, clear of the lines above and below
+          scaledRect.inset(outlineWidth / 2, outlineWidth / 2)
+          val radius = scaledRect.height() * BOX_CORNER_RATIO
+          canvas.drawRoundRect(scaledRect, radius, radius, fill)
+          canvas.drawRoundRect(scaledRect, radius, radius, outline)
+        }
+      }
+  }
+
   private fun clipOutRect(canvas: Canvas, rect: RectF) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       canvas.clipOutRect(rect)
@@ -194,5 +240,10 @@ class HighlightsDrawer(
     private const val DASH_LENGTH = 3f
     private const val DASH_GAP = 2f
     private const val NIGHT_UNDERLAY_ALPHA = 0x66
+    private const val BOX_OUTLINE_DIPS = 1f
+    private const val BOX_FILL_ALPHA = 0x26
+    // these are in heights of the line
+    private const val BOX_JOIN_RATIO = 0.15f
+    private const val BOX_CORNER_RATIO = 0.15f
   }
 }

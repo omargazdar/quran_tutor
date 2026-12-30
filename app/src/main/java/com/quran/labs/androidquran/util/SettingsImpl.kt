@@ -103,6 +103,9 @@ class SettingsImpl @Inject constructor(
     return quranSettings.shouldHighlightBookmarks()
   }
 
+  override fun shouldMarkDifferingWordsFlow(): Flow<Boolean> =
+    preferenceFlow(Constants.PREF_MARK_DIFFERING_WORDS) { quranSettings.shouldMarkDifferingWords() }
+
   override suspend fun pageType(): String = currentPageType()
 
   internal fun currentPageType(): String {

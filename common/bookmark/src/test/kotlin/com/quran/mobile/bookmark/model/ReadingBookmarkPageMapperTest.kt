@@ -74,6 +74,8 @@ class ReadingBookmarkPageMapperTest {
 
     override suspend fun shouldShowBookmarks(): Boolean = unused()
 
+    override fun shouldMarkDifferingWordsFlow(): Flow<Boolean> = unused()
+
     override suspend fun pageType(): String = unused()
 
     override fun pageTypeFlow(): Flow<String> = unused()

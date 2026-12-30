@@ -43,6 +43,13 @@ class WordComparisonTest {
   }
 
   @Test
+  fun `one shared word is enough to compare very short texts`() {
+    val result = compareWords("a p q r s", "a x y z")
+    assertThat(result.first.different()).containsExactly("p", "q", "r", "s").inOrder()
+    assertThat(result.second.different()).containsExactly("x", "y", "z").inOrder()
+  }
+
+  @Test
   fun `texts with nothing in common are left unmarked`() {
     val result = compareWords("a b c", "x y z")
     assertThat((result.first + result.second).map { it.match }.toSet()).containsExactly(WordMatch.UNRELATED)

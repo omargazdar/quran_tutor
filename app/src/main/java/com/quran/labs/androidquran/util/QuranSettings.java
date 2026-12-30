@@ -161,6 +161,10 @@ public class QuranSettings implements PageThemeSettings {
     return prefs.getBoolean(Constants.PREF_HIGHLIGHT_BOOKMARKS, true);
   }
 
+  public boolean shouldMarkDifferingWords() {
+    return prefs.getBoolean(Constants.PREF_MARK_DIFFERING_WORDS, true);
+  }
+
   public boolean wantArabicInTranslationView() {
     return prefs.getBoolean(Constants.PREF_AYAH_BEFORE_TRANSLATION, true);
   }

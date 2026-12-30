@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -16,6 +17,7 @@ import androidx.compose.ui.layout.positionInWindow
 import com.quran.data.source.PageContentType
 import com.quran.labs.androidquran.extra.feature.linebyline.model.LineModel
 import com.quran.labs.androidquran.extra.feature.linebyline.model.PageInfo
+import com.quran.labs.androidquran.extra.feature.linebyline.ui.modifier.onPress
 import com.quran.labs.androidquran.extra.feature.linebyline.ui.modifier.pageGradient
 import com.quran.mobile.linebyline.data.dao.AyahHighlight
 import com.quran.mobile.linebyline.data.dao.AyahMarkerInfo
@@ -39,11 +41,13 @@ fun QuranPage(
   highlightComposable: @Composable (AyahHighlight, Color) -> Unit,
   readingBookmarkComposable: @Composable (AyahHighlight, ImmutableList<Color>) -> Unit,
   mistakeComposable: @Composable (AyahHighlight) -> Unit,
+  differingWordsComposable: @Composable (ImmutableList<AyahHighlight>) -> Unit,
   sidelinesComposable: @Composable () -> Unit,
   onPagePositioned: (Float, Float, Int, Int) -> Unit,
   onSelectionStart: (Float, Float) -> Unit,
   onSelectionModified: (Float, Float) -> Unit,
   onSelectionEnd: () -> Unit,
+  onPressed: (Offset) -> Unit,
   modifier: Modifier = Modifier,
   isNightMode: Boolean = false,
   backgroundColor: Color? = null
@@ -88,6 +92,8 @@ fun QuranPage(
             highlightAyah.ayahHighlights.forEach { highlightComposable(it, color) }
           }
 
+        if (pageInfo.differingWords.isNotEmpty()) differingWordsComposable(pageInfo.differingWords)
+
         pageInfo.readingBookmarks.forEach { readingBookmark ->
           val colors = readingBookmark.slots.map { it.paintColor(isNightMode) }.toImmutableList()
           readingBookmark.ayahHighlights.forEach { readingBookmarkComposable(it, colors) }
@@ -99,6 +105,7 @@ fun QuranPage(
           lineHeightWidthRatio = ratio,
           allowLinesToOverlap = allowLinesToOverlap,
           modifier = Modifier
+            .onPress(onPressed)
             .pointerInput(Unit) {
               detectDragGesturesAfterLongPress(
                 onDragStart = { onSelectionStart(it.x, it.y) },

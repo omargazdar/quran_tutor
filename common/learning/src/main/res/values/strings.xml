@@ -2,4 +2,6 @@
 <resources>
   <string name="learning_similar_ayahs">Similar ayahs</string>
   <string name="learning_mark_mistake">Mark mistake</string>
+  <string name="learning_differing_words">Mark words that differ</string>
+  <string name="learning_differing_words_summary">Box the words that tell an ayah from similar ones. Tap one to compare them.</string>
 </resources>

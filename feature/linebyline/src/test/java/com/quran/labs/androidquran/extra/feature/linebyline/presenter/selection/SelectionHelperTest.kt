@@ -150,6 +150,21 @@ class SelectionHelperTest {
     assertThat(result).isNull()
   }
 
+  // ---- wordAt ----
+
+  @Test
+  fun `wordAt finds only the word under the point`() {
+    val helper = buildHelper()
+    val word = buildHighlight(lineId = 3, left = 0.4f, right = 0.5f)
+    val (top, bottom) = requireNotNull(helper.selectionRectangle(word)).let { it.top to it.bottom }
+    val middle = (top + bottom) / 2
+
+    assertThat(helper.wordAt(0.45f * defaultWidth, middle, listOf(word))).isEqualTo(word)
+    assertThat(helper.wordAt(0.55f * defaultWidth, middle, listOf(word))).isNull()
+    assertThat(helper.wordAt(0.45f * defaultWidth, bottom + 1, listOf(word))).isNull()
+    assertThat(SelectionHelper().wordAt(0.45f * defaultWidth, middle, listOf(word))).isNull()
+  }
+
   // ---- yForLine ----
 
   @Test

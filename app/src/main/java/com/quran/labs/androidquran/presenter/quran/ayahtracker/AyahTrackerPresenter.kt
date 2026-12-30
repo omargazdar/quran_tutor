@@ -54,6 +54,7 @@ import com.quran.recitation.presenter.RecitationPopupPresenter
 import com.quran.recitation.presenter.RecitationPopupPresenter.PopupContainer
 import com.quran.recitation.presenter.RecitationPresenter
 import com.qurantutor.learning.mistakes.MistakesDao
+import com.qurantutor.learning.similar.DifferingWords
 import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -79,6 +80,7 @@ class AyahTrackerPresenter @Inject constructor(
   private val readingBookmarksDao: ReadingBookmarksDao,
   private val notesDao: NotesDao,
   private val mistakesDao: MistakesDao,
+  private val differingWords: DifferingWords,
   private val audioStatusRepository: AudioStatusRepository,
   recitationPresenter: RecitationPresenter,
   private val recitationEventPresenter: RecitationEventPresenter,
@@ -137,6 +139,13 @@ class AyahTrackerPresenter @Inject constructor(
         }
       }
       .launchIn(scope)
+
+    items.filterNot { it is AyahTranslationTrackerItem }.forEach { item ->
+      val (startSura, startAyah, endSura, endAyah) = quranInfo.getPageBounds(item.page)
+      differingWords.between(SuraAyah(startSura, startAyah), SuraAyah(endSura, endAyah))
+        .onEach { words -> item.onDifferingWords(words) }
+        .launchIn(scope)
+    }
 
     val translations = items.filter { it is AyahTranslationTrackerItem || it is AyahSplitConsolidationTrackerItem }
     val pageAyat = translations.flatMapTo(mutableSetOf()) { item ->
@@ -385,7 +394,12 @@ class AyahTrackerPresenter @Inject constructor(
       handleTap(event, eventType, page)
     } else {
       // normal click
-      readingEventPresenter.onClick()
+      val differingWordAyah = items.firstNotNullOfOrNull { it.getDifferingWordAyah(page, event.x, event.y) }
+      if (eventType == SINGLE_TAP && differingWordAyah != null) {
+        readingEventPresenter.onDifferingWordClick(differingWordAyah)
+      } else {
+        readingEventPresenter.onClick()
+      }
     }
     return true
   }

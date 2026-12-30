@@ -20,6 +20,7 @@ import com.quran.page.common.data.coordinates.PageGlyphsCoords
 import com.quran.page.common.draw.ImageDrawHelper
 import com.qurantutor.learning.mistakes.Mistake
 import com.qurantutor.learning.mistakes.wordsToMark
+import com.qurantutor.learning.similar.MarkedWords
 
 open class AyahImageTrackerItem @JvmOverloads constructor(
   page: Int,
@@ -32,6 +33,7 @@ open class AyahImageTrackerItem @JvmOverloads constructor(
   @JvmField var coordinates: Map<String, List<AyahBounds>>? = null
   @JvmField var pageGlyphsCoords: PageGlyphsCoords? = null
   private var mistakes: List<Mistake> = emptyList()
+  private var differingWords: Map<SuraAyah, MarkedWords> = emptyMap()
 
   override fun onSetPageBounds(pageCoordinates: PageCoordinates) {
     if (this.page == pageCoordinates.page) {
@@ -61,7 +63,33 @@ open class AyahImageTrackerItem @JvmOverloads constructor(
         ayahView.invalidate()
       }
       underlineMistakes()
+      boxDifferingWords()
     }
+  }
+
+  override fun onDifferingWords(words: Map<SuraAyah, MarkedWords>) {
+    differingWords = words
+    boxDifferingWords()
+  }
+
+  private fun boxDifferingWords() {
+    ayahView.unHighlight(HighlightTypes.DIFFERING_WORD)
+    val keys = differingWords.keys.flatMapTo(mutableSetOf()) { ayah ->
+      wordsToBox(ayah).map { "${ayah.sura}:${ayah.ayah}:$it" }
+    }
+    if (keys.isNotEmpty()) onHighlightAyat(page, keys, HighlightTypes.DIFFERING_WORD)
+  }
+
+  /** Empty if the page has no word positions or counts the words differently. */
+  private fun wordsToBox(ayah: SuraAyah): Set<Int> =
+    differingWords[ayah]?.takeIf { it.wordCount == wordCountOnPage(ayah) }?.positions.orEmpty()
+
+  private fun wordCountOnPage(ayah: SuraAyah): Int =
+    pageGlyphsCoords?.glyphsByAyah?.get(ayah).orEmpty().count { it.glyph is AyahGlyph.WordGlyph }
+
+  override fun getDifferingWordAyah(page: Int, x: Float, y: Float): SuraAyah? {
+    val word = getGlyphForPosition(page, x, y) as? AyahGlyph.WordGlyph
+    return word?.takeIf { it.wordPosition in wordsToBox(it.ayah) }?.ayah
   }
 
   override fun onMistakes(mistakes: List<Mistake>) {
@@ -72,9 +100,8 @@ open class AyahImageTrackerItem @JvmOverloads constructor(
   private fun underlineMistakes() {
     ayahView.unHighlight(HighlightTypes.MISTAKE)
     val keys = mistakes.groupBy { it.ayah }.flatMapTo(mutableSetOf()) { (ayah, mistakes) ->
-      val wordCount = pageGlyphsCoords?.glyphsByAyah?.get(ayah).orEmpty().count { it.glyph is AyahGlyph.WordGlyph }
       val ayahKey = "${ayah.sura}:${ayah.ayah}"
-      wordsToMark(mistakes, wordCount)?.map { "$ayahKey:$it" } ?: listOf(ayahKey)
+      wordsToMark(mistakes, wordCountOnPage(ayah))?.map { "$ayahKey:$it" } ?: listOf(ayahKey)
     }
     if (keys.isNotEmpty()) onHighlightAyat(page, keys, HighlightTypes.MISTAKE)
   }

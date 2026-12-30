@@ -12,6 +12,7 @@ import com.quran.mobile.translation.verse.QuranAyahInfo
 import com.quran.page.common.data.AyahCoordinates
 import com.quran.page.common.data.PageCoordinates
 import com.qurantutor.learning.mistakes.Mistake
+import com.qurantutor.learning.similar.MarkedWords
 
 open class AyahTrackerItem internal constructor(val page: Int) {
   open fun onSetPageBounds(pageCoordinates: PageCoordinates) {}
@@ -55,6 +56,9 @@ open class AyahTrackerItem internal constructor(val page: Int) {
   open fun onUnHighlightAyah(page: Int, sura: Int, ayah: Int, word: Int, type: HighlightType) {}
   open fun onUnHighlightAyahType(type: HighlightType) {}
   /** The current mistakes in the ayahs of this page. */
+  open fun onDifferingWords(words: Map<SuraAyah, MarkedWords>) {}
+  /** The ayah of the marked word at this position, if there is one. */
+  open fun getDifferingWordAyah(page: Int, x: Float, y: Float): SuraAyah? = null
   open fun onMistakes(mistakes: List<Mistake>) {}
   open fun onAyahIndicators(indicators: Map<SuraAyah, AyahIndicators>) {}
 
