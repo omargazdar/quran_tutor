@@ -1,8 +1,10 @@
 package com.quran.mobile.feature.ayahmenu.presenter
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import com.quran.data.core.QuranInfo
 import com.quran.data.core.ReadingBookmarkTracker
@@ -30,6 +32,7 @@ import com.quran.page.common.data.QuranNaming
 import com.quran.page.common.data.readingBookmarkLocation
 import com.quran.reading.common.ReadingEventPresenter
 import com.quran.recitation.presenter.RecitationPresenter
+import com.qurantutor.learning.similar.SimilarAyahsSource
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
@@ -50,6 +53,7 @@ class AyahMenuPresenter(
   private val notesDao: NotesDao,
   private val readingBookmarkUpdater: ReadingBookmarkUpdater,
   private val recitationPresenter: RecitationPresenter,
+  private val similarAyahs: SimilarAyahsSource,
   quranNaming: QuranNaming,
   private val quranInfo: QuranInfo,
   private val appCoroutineScope: AppCoroutineScope
@@ -100,6 +104,7 @@ class AyahMenuPresenter(
       noteCount = remember(start, end, loadedNotes) {
         loadedNotes.count { it.overlaps(start, end) }
       },
+      similarAyahCount = similarAyahCount(start, end),
       isSharingEnabled = isSharingEnabled,
       isRecitationEnabled = isRecitationReady && isRecitationEnabled,
       eventSink = eventSink
@@ -123,6 +128,16 @@ class AyahMenuPresenter(
     )
   }
 
+  @Composable
+  private fun similarAyahCount(start: SuraAyah, end: SuraAyah): Int {
+    // starts again at 0 for each selection, rather than showing the count of the last one
+    val count = remember(start, end) { mutableIntStateOf(0) }
+    LaunchedEffect(start, end) {
+      count.intValue = similarAyahs.similarTo(start, end).distinctBy { it.there }.size
+    }
+    return count.intValue
+  }
+
   private fun handleEvent(
     event: AyahMenuEvent,
     bookmarks: ReadingBookmarks?,
@@ -137,6 +152,7 @@ class AyahMenuPresenter(
     when (event) {
       AyahMenuEvent.Play -> onAction(AyahMenuAction.Play(start, end))
       AyahMenuEvent.ShowTranslation -> onAction(AyahMenuAction.ShowTranslation)
+      AyahMenuEvent.ShowSimilarAyahs -> onAction(AyahMenuAction.ShowSimilarAyahs)
       AyahMenuEvent.Copy -> onAction(AyahMenuAction.Copy(start, end))
       AyahMenuEvent.ShareLink -> onAction(AyahMenuAction.ShareLink(start, end))
       AyahMenuEvent.ShareText -> onAction(AyahMenuAction.ShareText(start, end))

@@ -32,6 +32,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -56,6 +57,7 @@ import com.quran.mobile.feature.ayahmenu.state.AyahMenuReadingBookmarks
 import java.text.NumberFormat
 import kotlin.time.Instant
 import kotlinx.collections.immutable.persistentListOf
+import com.qurantutor.learning.R as LearningR
 
 @Composable
 internal fun AyahMenuReadingBookmarkRows(
@@ -334,6 +336,16 @@ internal fun AyahMenuNotesRow(
     iconSize = 22.dp,
     label = stringResource(if (hasNotes) R.string.ayahmenu_notes else R.string.ayahmenu_add_note),
     onClick = if (hasNotes) onShow else onAdd,
+    modifier = modifier
+  ) { MenuCount(count) }
+}
+
+@Composable
+internal fun AyahMenuSimilarAyahsRow(count: Int, onShow: () -> Unit, modifier: Modifier = Modifier) {
+  AyahMenuRow(
+    icon = ImageVector.vectorResource(LearningR.drawable.ic_similar_ayahs),
+    label = stringResource(LearningR.string.learning_similar_ayahs),
+    onClick = onShow,
     modifier = modifier
   ) { MenuCount(count) }
 }

@@ -154,6 +154,9 @@ import com.quran.mobile.translation.verse.QuranAyahInfo
 import com.quran.page.common.data.QuranNaming
 import com.quran.page.common.factory.PageViewFactoryProvider
 import com.quran.reading.common.ReadingEventPresenter
+import com.qurantutor.feature.learning.similar.createJumpBackToast
+import com.qurantutor.feature.learning.similar.spanName
+import com.qurantutor.learning.similar.AyahSpan
 import dev.zacsweers.metro.Inject
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Completable
@@ -164,6 +167,7 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.buffer
@@ -179,6 +183,7 @@ import java.lang.ref.WeakReference
 import java.util.concurrent.CancellationException
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Activity that displays the Quran (in Arabic or translation mode).
@@ -205,6 +210,8 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   private var isFoldableDeviceOpenAndVertical = false
 
   private var readingBookmarkToastView: View? = null
+  private var jumpBackToast: View? = null
+  private var jumpBackToastTimeout: Job? = null
   private val bottomToastHost by lazy { BottomToastHost(this, audioStatusBar) }
 
   private var translationNames: Array<String> = emptyArray()
@@ -1114,6 +1121,35 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     quranNavigator.jumpTo(SuraAyah(sura, ayah))
   }
 
+  /** Opens the reader at [to], with a way back to [from]. */
+  fun goToSimilarAyah(from: SuraAyah, to: SuraAyah) {
+    dismissJumpBackToast()
+    quranNavigator.jumpTo(to)
+    val fromSpan = AyahSpan(from.sura, from.ayah, from.ayah)
+    val toast = createJumpBackToast(
+      context = this,
+      from = quranNaming.spanName(this, fromSpan),
+      onBack = {
+        dismissJumpBackToast()
+        quranNavigator.jumpTo(from)
+      },
+      onDismiss = ::dismissJumpBackToast
+    )
+    jumpBackToast = toast
+    bottomToastHost.show(toast)
+    jumpBackToastTimeout = scope.launch {
+      delay(JUMP_BACK_TOAST_DURATION)
+      dismissJumpBackToast()
+    }
+  }
+
+  private fun dismissJumpBackToast() {
+    jumpBackToastTimeout?.cancel()
+    jumpBackToastTimeout = null
+    jumpBackToast?.let(bottomToastHost::dismiss)
+    jumpBackToast = null
+  }
+
   public override fun onPause() {
     quranSettings.unregisterPreferencesListener(themePreferencesListener)
     foregroundDisposable.clear()
@@ -1840,6 +1876,10 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
         showSlider(slidingPagerAdapter.getPagePosition(SlidingPagerAdapter.TRANSLATION_PAGE))
         return
       }
+      AyahMenuAction.ShowSimilarAyahs -> {
+        showSlider(slidingPagerAdapter.getPagePositionForOrder(SlidingPagerAdapter.SIMILAR_AYAHS_PAGE))
+        return
+      }
       AyahMenuAction.Recite -> {
         onEndSessionBackCallback.isEnabled = true
         pagerActivityRecitationPresenter.onRecitationPressed()
@@ -1963,6 +2003,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
       Constants.PREF_USE_OLD_BACKGROUND
     )
     private const val AUDIO_DOWNLOAD_KEY = "AUDIO_DOWNLOAD_KEY"
+    private val JUMP_BACK_TOAST_DURATION = 15.seconds
     private const val LAST_READ_PAGE = "LAST_READ_PAGE"
     private const val LAST_READING_SESSION_ID = "LAST_READING_SESSION_ID"
     private const val LAST_READING_MODE_IS_TRANSLATION = "LAST_READING_MODE_IS_TRANSLATION"

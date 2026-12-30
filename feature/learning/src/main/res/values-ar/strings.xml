@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="learning_no_similar_ayahs">لا توجد آيات متشابهة مسجّلة لهذه الآية.</string>
+  <string name="learning_similar_missing_text">نزّل النص العربي لمقارنة الآيات المتشابهة.</string>
+  <string name="learning_similar_download">تنزيل</string>
+  <string name="learning_similar_compare">مقارنة</string>
+  <string name="learning_similar_hide_comparison">إخفاء المقارنة</string>
+  <string name="learning_similar_go_to_ayah">الذهاب إلى الآية</string>
+  <string name="learning_similar_same_wording">بنفس اللفظ في</string>
+  <string name="learning_similar_followed_by">وبعدها</string>
+  <string name="learning_similar_also_on_page">أيضًا في هذه الصفحة</string>
+  <string name="learning_similar_sura_ayahs">%1$s، %2$s</string>
+  <string name="learning_similar_back_to">الرجوع إلى %1$s</string>
+  <string name="learning_similar_dismiss">إغلاق</string>
+</resources>

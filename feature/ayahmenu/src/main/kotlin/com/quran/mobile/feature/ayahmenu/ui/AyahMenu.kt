@@ -73,6 +73,12 @@ internal fun AyahMenu(state: AyahMenuState.Visible, modifier: Modifier = Modifie
           )
         }
         if (state.readingBookmarks != null || state.otherCollectionCount != null) MenuDivider()
+        if (state.similarAyahCount > 0) {
+          AyahMenuSimilarAyahsRow(
+            count = state.similarAyahCount,
+            onShow = { state.eventSink(AyahMenuEvent.ShowSimilarAyahs) }
+          )
+        }
         AyahMenuNotesRow(
           count = state.noteCount,
           onAdd = { state.eventSink(AyahMenuEvent.AddNote) },

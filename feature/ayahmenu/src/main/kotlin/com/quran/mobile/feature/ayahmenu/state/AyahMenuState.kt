@@ -28,6 +28,7 @@ sealed interface AyahMenuState {
     val isFavorite: Boolean = false,
     val otherCollectionCount: Int? = null,
     val noteCount: Int = 0,
+    val similarAyahCount: Int = 0,
     val isSharingEnabled: Boolean = true,
     val isRecitationEnabled: Boolean = false,
     val locationResolver: (Context, ReadingBookmark) -> String? = { _, _ -> null },
@@ -58,6 +59,7 @@ internal fun readingBookmarksFor(
 sealed interface AyahMenuEvent {
   data object Play : AyahMenuEvent
   data object ShowTranslation : AyahMenuEvent
+  data object ShowSimilarAyahs : AyahMenuEvent
   data object Copy : AyahMenuEvent
   data object ShareLink : AyahMenuEvent
   data object ShareText : AyahMenuEvent

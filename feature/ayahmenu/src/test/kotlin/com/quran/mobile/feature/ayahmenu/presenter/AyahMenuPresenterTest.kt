@@ -29,6 +29,8 @@ import com.quran.mobile.feature.ayahmenu.AyahMenuAction
 import com.quran.mobile.feature.ayahmenu.state.AyahMenuEvent
 import com.quran.mobile.feature.ayahmenu.state.AyahMenuState
 import com.quran.reading.common.ReadingEventPresenter
+import com.qurantutor.learning.similar.AyahSpan
+import com.qurantutor.learning.similar.SimilarAyah
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
@@ -64,6 +66,7 @@ class AyahMenuPresenterTest {
   private val notes = FakeNotesDao()
   private val updater = FakeReadingBookmarkUpdater()
   private val recitation = FakeRecitationPresenter()
+  private val similarAyahs = FakeSimilarAyahs()
   private val appScope = AppCoroutineScope()
   private val tracker = ReadingBookmarkTracker(readingBookmarks, appScope)
   private val actions = mutableListOf<AyahMenuAction>()
@@ -89,6 +92,22 @@ class AyahMenuPresenterTest {
 
       selection.onAyahSelection(AyahSelection.Ayah(first, SelectionIndicator.None))
       assertThat(awaitItem()).isEqualTo(AyahMenuState.Hidden)
+    }
+  }
+
+  @Test fun `similar ayahs are counted for the selected ayah and open their panel`() = runTest {
+    val here = AyahSpan(1, 1, 1)
+    similarAyahs.similar = listOf(27, 30).map { SimilarAyah(here, AyahSpan(it, 30, 30)) }
+    selectFirst()
+    states().test {
+      var visible = awaitVisible()
+      while (visible.similarAyahCount == 0) visible = awaitVisible()
+      assertThat(visible.similarAyahCount).isEqualTo(2)
+      visible.eventSink(AyahMenuEvent.ShowSimilarAyahs)
+      assertThat(actions).containsExactly(AyahMenuAction.ShowSimilarAyahs)
+
+      selection.onAyahSelection(secondSelection)
+      assertThat(awaitVisible().similarAyahCount).isEqualTo(0)
     }
   }
 
@@ -580,7 +599,7 @@ class AyahMenuPresenterTest {
 
   private fun states(isSharingEnabled: Boolean = true) = AyahMenuPresenter(
     isSharingEnabled, { actions += it }, selection, highlights, tracker, collections, notes,
-    updater, recitation, FakeQuranNaming, quranInfo, appScope
+    updater, recitation, similarAyahs, FakeQuranNaming, quranInfo, appScope
   ).let { presenter ->
     moleculeFlow(RecompositionMode.Immediate) { presenter.present() }.distinctUntilChanged()
   }
