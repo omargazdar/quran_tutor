@@ -9,6 +9,7 @@ import com.quran.labs.androidquran.ui.translation.AyahIndicators
 import com.quran.page.common.data.AyahCoordinates
 import com.quran.page.common.data.PageCoordinates
 import com.qurantutor.learning.mistakes.Mistake
+import com.qurantutor.learning.similar.MarkedWords
 
 class AyahSplitConsolidationTrackerItem(
   page: Int,
@@ -58,6 +59,14 @@ class AyahSplitConsolidationTrackerItem(
   override fun hideJump() {
     imageTrackerItem.hideJump()
     translationTrackerItem.hideJump()
+  }
+
+  override fun onDifferingWords(words: Map<SuraAyah, MarkedWords>) {
+    imageTrackerItem.onDifferingWords(words)
+  }
+
+  override fun getDifferingWordAyah(page: Int, x: Float, y: Float): SuraAyah? {
+    return imageTrackerItem.getDifferingWordAyah(page, x, y)
   }
 
   override fun onMistakes(mistakes: List<Mistake>) {

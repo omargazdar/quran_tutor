@@ -29,6 +29,8 @@ class ReadingEventPresenter @Inject constructor(private val quranInfo: QuranInfo
   )
   private val quranClickInternalFlow = MutableSharedFlow<QuranId>(
     replay = 0, extraBufferCapacity = 1, onBufferOverflow = DROP_OLDEST)
+  private val differingWordClicksInternalFlow = MutableSharedFlow<SuraAyah>(
+    replay = 0, extraBufferCapacity = 1, onBufferOverflow = DROP_OLDEST)
   private val detailsPanelInternalFlow = MutableStateFlow(false)
   private val ayahSelectionInternalFlow = MutableStateFlow<AyahSelection>(AyahSelection.None)
   private val detailsPanelAyahInternalFlow = MutableStateFlow<SuraAyah?>(null)
@@ -38,6 +40,9 @@ class ReadingEventPresenter @Inject constructor(private val quranInfo: QuranInfo
   val quranClicksFlow: Flow<QuranId> = quranClickInternalFlow.asSharedFlow()
   val detailsPanelFlow: Flow<Boolean> = detailsPanelInternalFlow.asSharedFlow()
   val ayahSelectionFlow: StateFlow<AyahSelection> = ayahSelectionInternalFlow.asStateFlow()
+
+  /** The ayah of a marked word that was tapped, to show what is similar to it. */
+  val differingWordClicksFlow: Flow<SuraAyah> = differingWordClicksInternalFlow.asSharedFlow()
 
   val detailsPanelAyahFlow: StateFlow<SuraAyah?> = detailsPanelAyahInternalFlow.asStateFlow()
 
@@ -53,6 +58,10 @@ class ReadingEventPresenter @Inject constructor(private val quranInfo: QuranInfo
 
   fun onClick(portion: QuranId) {
     quranClickInternalFlow.tryEmit(portion)
+  }
+
+  fun onDifferingWordClick(ayah: SuraAyah) {
+    differingWordClicksInternalFlow.tryEmit(ayah)
   }
 
   fun currentAyahSelection(): AyahSelection = ayahSelectionFlow.value

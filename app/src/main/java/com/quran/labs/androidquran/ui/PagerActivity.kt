@@ -456,6 +456,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
       {
         onPageClicked()
       },
+      handleDifferingWordClick = ::showSimilarAyahs,
       handleSelection = { ayahSelection: AyahSelection ->
         onAyahSelectionChanged(ayahSelection)
       }
@@ -1905,7 +1906,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
         return
       }
       AyahMenuAction.ShowSimilarAyahs -> {
-        showSlider(slidingPagerAdapter.getPagePositionForOrder(SlidingPagerAdapter.SIMILAR_AYAHS_PAGE))
+        showSimilarAyahsPanel()
         return
       }
       AyahMenuAction.Recite -> {
@@ -1949,6 +1950,15 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
 
   fun shareAyahLink(start: SuraAyah, end: SuraAyah) {
     if (canShowUi()) ayahSharer.shareLink(this, start, end)
+  }
+
+  private fun showSimilarAyahs(ayah: SuraAyah) {
+    readingEventPresenter.onAyahSelection(AyahSelection.Ayah(ayah))
+    showSimilarAyahsPanel()
+  }
+
+  private fun showSimilarAyahsPanel() {
+    showSlider(slidingPagerAdapter.getPagePositionForOrder(SlidingPagerAdapter.SIMILAR_AYAHS_PAGE))
   }
 
   private fun showSlider(sliderPage: Int) {

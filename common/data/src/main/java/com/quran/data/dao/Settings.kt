@@ -18,6 +18,7 @@ interface Settings {
   suspend fun dayPageBackgroundColor(): Int?
   suspend fun shouldShowHeaderFooter(): Boolean
   suspend fun shouldShowBookmarks(): Boolean
+  fun shouldMarkDifferingWordsFlow(): Flow<Boolean>
 
   suspend fun pageType(): String
   fun pageTypeFlow(): Flow<String>

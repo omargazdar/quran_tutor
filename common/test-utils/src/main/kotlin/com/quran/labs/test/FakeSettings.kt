@@ -34,6 +34,10 @@ class FakeSettings : Settings {
 
   override suspend fun shouldShowBookmarks(): Boolean = false
 
+  val markDifferingWords = MutableStateFlow(true)
+
+  override fun shouldMarkDifferingWordsFlow(): Flow<Boolean> = markDifferingWords
+
   override suspend fun pageType(): String = pageType.value
 
   override fun pageTypeFlow(): Flow<String> = pageType

@@ -97,6 +97,14 @@
         app:iconSpaceReserved="false"/>
 
     <CheckBoxPreference
+        android:defaultValue="true"
+        android:key="@string/prefs_mark_differing_words"
+        android:persistent="true"
+        android:summary="@string/learning_differing_words_summary"
+        android:title="@string/learning_differing_words"
+        app:iconSpaceReserved="false"/>
+
+    <CheckBoxPreference
         android:defaultValue="false"
         android:key="@string/prefs_volume_key_navigation"
         android:persistent="true"

@@ -37,6 +37,7 @@ class FakeSettings : Settings {
   override suspend fun dayPageBackgroundColor(): Int? = data["dayPageBackgroundColor"] as? Int
   override suspend fun shouldShowHeaderFooter(): Boolean = data["shouldShowHeaderFooter"] as? Boolean ?: false
   override suspend fun shouldShowBookmarks(): Boolean = false
+  override fun shouldMarkDifferingWordsFlow(): Flow<Boolean> = flowOf(false)
   override suspend fun setPageType(pageType: String) { this.pageType.value = pageType }
   override suspend fun pageType(): String = pageType.value
   override fun pageTypeFlow(): Flow<String> = pageType

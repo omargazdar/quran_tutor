@@ -2,4 +2,6 @@
 <resources>
   <string name="learning_similar_ayahs">آيات متشابهة</string>
   <string name="learning_mark_mistake">تسجيل خطأ</string>
+  <string name="learning_differing_words">تمييز الكلمات المختلفة</string>
+  <string name="learning_differing_words_summary">إحاطة الكلمات التي تميّز الآية عن الآيات المشابهة لها. اضغط على إحداها للمقارنة.</string>
 </resources>

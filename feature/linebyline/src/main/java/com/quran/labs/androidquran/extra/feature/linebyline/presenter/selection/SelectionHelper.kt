@@ -49,6 +49,15 @@ class SelectionHelper @Inject constructor() {
     return result
   }
 
+  /** The one of [words] at this point, if there is one. */
+  fun wordAt(x: Float, y: Float, words: List<AyahHighlight>): AyahHighlight? {
+    val lineCalculation = lineCalculation ?: return null
+    return words.find { word ->
+      val (top, bottom) = lineCalculation.lineRangeFor(word.lineId)
+      y >= top && y < bottom && x in word.left * lineCalculation.width..word.right * lineCalculation.width
+    }
+  }
+
   fun endSelection() {
     currentSelectionPoint = null
   }

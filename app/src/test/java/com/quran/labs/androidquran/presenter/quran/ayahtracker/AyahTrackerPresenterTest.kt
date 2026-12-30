@@ -12,6 +12,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import com.quran.data.core.QuranInfo
 import com.quran.data.dao.NotesDao
+import com.quran.data.model.QuranText
 import com.quran.data.model.SuraAyah
 import com.quran.data.model.bookmark.AyahReadingBookmark
 import com.quran.data.model.bookmark.Bookmark
@@ -22,6 +23,7 @@ import com.quran.data.model.note.NoteRange
 import com.quran.data.model.selection.AyahSelection
 import com.quran.data.model.selection.SelectionIndicator
 import com.quran.data.model.selection.SelectionRectangle
+import com.quran.data.source.UthmaniAyahTextSource
 import com.quran.labs.androidquran.R
 import com.quran.labs.androidquran.base.TestApplication
 import com.quran.labs.androidquran.common.audio.repository.AudioStatusRepository
@@ -37,6 +39,7 @@ import com.quran.labs.androidquran.util.QuranSettings
 import com.quran.labs.androidquran.view.AyahNumberView
 import com.quran.labs.test.FakeMistakesDao
 import com.quran.labs.test.FakeReadingBookmarksDao
+import com.quran.labs.test.FakeSettings
 import com.quran.mobile.translation.verse.QuranAyahInfo
 import com.quran.reading.common.ReadingEventPresenter
 import com.quran.recitation.events.RecitationEventPresenter
@@ -45,6 +48,9 @@ import com.quran.recitation.presenter.RecitationPopupPresenter
 import com.quran.recitation.presenter.RecitationPresenter
 import com.qurantutor.learning.mistakes.Mistake
 import com.qurantutor.learning.mistakes.MistakeKind
+import com.qurantutor.learning.similar.DifferingWords
+import com.qurantutor.learning.similar.SimilarAyah
+import com.qurantutor.learning.similar.SimilarAyahsSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -101,6 +107,7 @@ class AyahTrackerPresenterTest {
         override suspend fun deleteNote(id: String) = error("Unexpected delete")
       },
       mistakes,
+      DifferingWords(NoSimilarAyahs, NoArabicText, FakeSettings()),
       AudioStatusRepository(),
       NoRecitation,
       RecitationEventPresenter(),
@@ -222,6 +229,23 @@ class AyahTrackerPresenterTest {
   }
 
   @Test
+  fun `a tap on a marked word asks for what is similar`() = runTest(UnconfinedTestDispatcher()) {
+    val opened = mutableListOf<SuraAyah>()
+    val clicks = mutableListOf<Unit>()
+    backgroundScope.launch { readingEventPresenter.differingWordClicksFlow.collect { opened += it } }
+    backgroundScope.launch { readingEventPresenter.clicksFlow.collect { clicks += it } }
+
+    touch(EventType.SINGLE_TAP, ayah = 4)
+    assertThat(clicks).hasSize(1)
+    assertThat(opened).isEmpty()
+
+    page.differingWordAyah = SuraAyah(1, 4)
+    touch(EventType.SINGLE_TAP, ayah = 4)
+    assertThat(clicks).hasSize(1)
+    assertThat(opened).containsExactly(SuraAyah(1, 4))
+  }
+
+  @Test
   fun `a page is given only its own mistakes, as they change`() {
     val here = Mistake("here", SuraAyah(1, 3), MistakeKind.FORGOT, Instant.fromEpochSeconds(1))
     mistakes.mistakes.value = listOf(here, here.copy(id = "elsewhere", ayah = SuraAyah(2, 6)))
@@ -328,11 +352,14 @@ class AyahTrackerPresenterTest {
     var jumped: String? = null
     var isLoaded = true
     var mistakes = emptyList<Mistake>()
+    var differingWordAyah: SuraAyah? = null
     var items = arrayOf<AyahTrackerItem>(this)
 
     override fun getAyahTrackerItems(): Array<AyahTrackerItem> = items
 
     override fun getAyahForPosition(page: Int, x: Float, y: Float) = SuraAyah(1, y.toInt())
+
+    override fun getDifferingWordAyah(page: Int, x: Float, y: Float) = differingWordAyah
 
     override fun getToolBarPosition(page: Int, sura: Int, ayah: Int): SelectionIndicator =
       position(ayah, ayah)
@@ -369,6 +396,14 @@ class AyahTrackerPresenterTest {
     override fun hideJump() {
       jumped = null
     }
+  }
+
+  private object NoSimilarAyahs : SimilarAyahsSource {
+    override suspend fun similarTo(start: SuraAyah, end: SuraAyah) = emptyList<SimilarAyah>()
+  }
+
+  private object NoArabicText : UthmaniAyahTextSource {
+    override suspend fun getUthmaniVerses(start: SuraAyah, end: SuraAyah) = emptyList<QuranText>()
   }
 
   private object NoRecitation : RecitationPresenter {

@@ -27,6 +27,7 @@ dependencies {
 
   implementation(libs.moshi)
 
+  testImplementation(project(":common:test-utils"))
   testImplementation(project(":pages:data:madani"))
   testImplementation(libs.junit)
   testImplementation(libs.truth)

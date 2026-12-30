@@ -8,6 +8,7 @@ import com.quran.data.model.highlight.HighlightType.Mode.DASHED_UNDERLINE
 import com.quran.data.model.highlight.HighlightType.Mode.HIGHLIGHT
 import com.quran.data.model.highlight.HighlightType.Mode.UNDERLAY
 import com.quran.data.model.highlight.HighlightType.Mode.UNDERLINE
+import com.quran.data.model.highlight.HighlightType.Mode.WORD_BOX
 import com.quran.labs.androidquran.R
 import com.quran.labs.androidquran.common.ui.core.HighlightColors
 import com.quran.mobile.common.ui.core.R as UiCoreR
@@ -48,7 +49,15 @@ object HighlightTypes {
     }
   }
 
-  private val FIRST_READING_BOOKMARK_ID = FIRST_HIGHLIGHT_ID + HIGHLIGHTS.size
+  /** Over the color of a highlighted ayah and under any underline. The outline sets it apart from both. */
+  val DIFFERING_WORD = HighlightType(
+    FIRST_HIGHLIGHT_ID + HIGHLIGHTS.size,
+    LearningR.color.learning_differing_word,
+    WORD_BOX,
+    nightColorResId = LearningR.color.learning_differing_word_night
+  )
+
+  private val FIRST_READING_BOOKMARK_ID = FIRST_HIGHLIGHT_ID + HIGHLIGHTS.size + 1
 
   private val READING_BOOKMARKS: Map<ReadingBookmarkType, HighlightType> = mapOf(
     ReadingBookmarkType.TEAL to HighlightType(

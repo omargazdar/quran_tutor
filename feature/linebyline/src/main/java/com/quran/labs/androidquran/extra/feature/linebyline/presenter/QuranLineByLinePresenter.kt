@@ -49,6 +49,7 @@ import com.quran.mobile.mapper.imlaei.data.WordAlignment
 import com.quran.reading.common.ReadingEventPresenter
 import com.qurantutor.learning.mistakes.MistakesDao
 import com.qurantutor.learning.mistakes.wordsToMark
+import com.qurantutor.learning.similar.DifferingWords
 import dev.zacsweers.metro.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -62,6 +63,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -73,6 +75,7 @@ class QuranLineByLinePresenter @Inject constructor(
   private val highlightsDao: HighlightsDao,
   private val readingBookmarksDao: ReadingBookmarksDao,
   private val mistakesDao: MistakesDao,
+  private val differingWords: DifferingWords,
   private val readingEventPresenter: ReadingEventPresenter,
   private val audioStatusRepository: AudioStatusRepository,
   private val selectionHelper: SelectionHelper,
@@ -91,6 +94,9 @@ class QuranLineByLinePresenter @Inject constructor(
   private var lastXOffset: Float = 0f
   private var lastYOffset: Float = 0f
   private var selectionStartSuraAyah: SuraAyah? = null
+
+  @Volatile
+  private var shownDifferingWords: List<AyahHighlight> = emptyList()
 
   private data class PageDetails(
     val lines: ImmutableList<LineModel>,
@@ -125,8 +131,9 @@ class QuranLineByLinePresenter @Inject constructor(
       pageSelection(),
       readingBookmarksForPage(),
       mistakesForPage(),
+      differingWordsForPage(),
       lineByLineSettings.displaySettingsFlow
-    ) { highlights, readingBookmarks, mistakes, displaySettings ->
+    ) { highlights, readingBookmarks, mistakes, differingWords, displaySettings ->
       val displayText = DisplayText(
         quranPageInfo.suraName(page),
         quranPageInfo.juz(page),
@@ -161,6 +168,7 @@ class QuranLineByLinePresenter @Inject constructor(
         highlights,
         readingBookmarks,
         mistakes,
+        differingWords,
         sidelines,
         targetScrollPosition,
         showSidelines,
@@ -185,9 +193,17 @@ class QuranLineByLinePresenter @Inject constructor(
     }
   }
 
-  fun onClick() {
+  /** [x] and [y] are within the lines of the page, or null if the click was outside them. */
+  fun onClick(x: Float?, y: Float?) {
+    val hasSelection = readingEventPresenter.ayahSelectionFlow.value !is AyahSelection.None
+    val word = if (hasSelection || x == null || y == null) null else selectionHelper.wordAt(x, y, shownDifferingWords)
+    if (word != null) {
+      readingEventPresenter.onDifferingWordClick(SuraAyah(word.sura, word.ayah))
+      return
+    }
+
     readingEventPresenter.onClick()
-    if (readingEventPresenter.ayahSelectionFlow.value !is AyahSelection.None) {
+    if (hasSelection) {
       readingEventPresenter.onAyahSelection(AyahSelection.None)
     }
   }
@@ -434,6 +450,29 @@ class QuranLineByLinePresenter @Inject constructor(
         }.toImmutableList()
       }
       .distinctUntilChanged()
+  }
+
+  /** The bounds of each word that differs from a similar ayah, leaving out any ayah the page counts differently. */
+  private fun differingWordsForPage(): Flow<ImmutableList<AyahHighlight>> {
+    val range = quranInfo.getVerseRangeForPage(page)
+    return differingWords.between(
+      SuraAyah(range.startSura, range.startAyah),
+      SuraAyah(range.endingSura, range.endingAyah)
+    )
+      .map { wordsByAyah ->
+        if (wordsByAyah.isEmpty()) return@map persistentListOf()
+        val wordBounds = pageDetailsFetcher.await().wordBounds.groupBy { SuraAyah(it.sura, it.ayah) }
+        wordsByAyah.flatMap { (ayah, words) ->
+          val inAyah = wordBounds[ayah].orEmpty()
+          if (inAyah.size == words.wordCount) {
+            words.positions.map { inAyah[it - 1].asAyahHighlight() }
+          } else {
+            emptyList()
+          }
+        }.toImmutableList()
+      }
+      .distinctUntilChanged()
+      .onEach { shownDifferingWords = it }
   }
 
   private fun highlightsForPage(): Flow<List<Highlight>> {

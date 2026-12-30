@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
@@ -16,7 +17,9 @@ import androidx.compose.ui.res.colorResource
 import com.quran.data.source.PageContentType
 import com.quran.labs.androidquran.extra.feature.linebyline.model.PageInfo
 import com.quran.labs.androidquran.extra.feature.linebyline.model.SidelinesPosition
+import com.quran.labs.androidquran.extra.feature.linebyline.ui.modifier.onPress
 import java.text.NumberFormat
+import java.util.concurrent.atomic.AtomicReference
 import com.qurantutor.learning.R as LearningR
 
 @Composable
@@ -26,13 +29,15 @@ fun QuranPageWrapper(
   dualScreenMode: Boolean,
   suraHeaderBitmap: ImageBitmap,
   ayahNumberFormatter: NumberFormat,
-  onClick: () -> Unit,
+  onClick: (Offset?) -> Unit,
   onPagePositioned: (Float, Float, Int, Int) -> Unit,
   onSelectionStart: (Float, Float) -> Unit,
   onSelectionModified: (Float, Float) -> Unit,
   onSelectionEnd: () -> Unit
 ) {
   val displaySettings = pageInfo.displaySettings
+  // where on the lines of the page the last press was, and null if it was outside them
+  val pressed = remember { AtomicReference<Offset?>(null) }
 
   val textBrightness = displaySettings.textBrightness.toFloat()
 
@@ -206,6 +211,15 @@ fun QuranPageWrapper(
         )
       )
     },
+    differingWordsComposable = { words ->
+      WordBoxes(
+        words,
+        lineRatio = ratio,
+        color = colorResource(
+          if (isNightMode) LearningR.color.learning_differing_word_night else LearningR.color.learning_differing_word
+        )
+      )
+    },
     sidelinesComposable = {
       Sidelines(
         pageInfo.sidelines,
@@ -218,11 +232,12 @@ fun QuranPageWrapper(
     onSelectionStart,
     onSelectionModified,
     onSelectionEnd,
-    modifier = Modifier.clickable(
+    onPressed = remember { { position: Offset -> pressed.set(position) } },
+    modifier = Modifier.onPress(remember { { _: Offset -> pressed.set(null) } }).clickable(
       interactionSource = remember { MutableInteractionSource() },
       indication = null
     ) {
-      onClick()
+      onClick(pressed.getAndSet(null))
     },
     isNightMode,
     backgroundColor = if (isNightMode) {

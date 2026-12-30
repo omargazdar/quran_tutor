@@ -28,9 +28,10 @@ fun compareWords(first: String, second: String): WordComparison {
   val firstKeys = firstIndices.map { firstWords[it].comparisonKey() }
   val secondKeys = secondIndices.map { secondWords[it].comparisonKey() }
 
-  val runs = commonRuns(firstKeys, secondKeys).withoutChanceMatches(firstKeys.size + secondKeys.size)
-  val firstMatches = matches(firstKeys.size, runs.map { it.first until it.first + it.length })
-  val secondMatches = matches(secondKeys.size, runs.map { it.second until it.second + it.length })
+  val runs = sharedRuns(firstKeys, secondKeys)
+  val nearby = if (areBrief(firstKeys, secondKeys)) BRIEF_WORDS else NEARBY_WORDS
+  val firstMatches = matches(firstKeys.size, runs.map { it.first until it.first + it.length }, nearby)
+  val secondMatches = matches(secondKeys.size, runs.map { it.second until it.second + it.length }, nearby)
   return WordComparison(
     first = firstWords.compared(firstIndices, firstMatches),
     second = secondWords.compared(secondIndices, secondMatches)
@@ -48,7 +49,18 @@ private fun List<String>.compared(indices: List<Int>, matches: List<WordMatch>):
   return mapIndexed { index, word -> ComparedWord(word, matchByIndex[index] ?: WordMatch.SAME) }
 }
 
-private class Run(val first: Int, val second: Int, val length: Int)
+/** [length] words in common, from [first] in one text and [second] in the other. */
+internal class Run(val first: Int, val second: Int, val length: Int)
+
+/** What the two texts share, in order, leaving out what they only share by chance. */
+internal fun sharedRuns(first: List<String>, second: List<String>): List<Run> {
+  val runs = commonRuns(first, second)
+  // so short that one shared word already ties them together, such as 55:52 and 55:68
+  return if (areBrief(first, second)) runs else runs.withoutChanceMatches(first.size + second.size)
+}
+
+private fun areBrief(first: List<String>, second: List<String>): Boolean =
+  maxOf(first.size, second.size) <= BRIEF_WORDS
 
 /** Finds the longest run of words in common, then does the same on each side of it. */
 private fun commonRuns(first: List<String>, second: List<String>): List<Run> {
@@ -81,12 +93,13 @@ private fun List<Run>.withoutChanceMatches(totalWords: Int): List<Run> {
   return if (isMostlyTheSame) this else filter { it.length > 1 }
 }
 
-private const val NEARBY_WORDS = 3
+internal const val NEARBY_WORDS = 3
+private const val BRIEF_WORDS = 6
 
-private fun matches(size: Int, sameRanges: List<IntRange>): List<WordMatch> = List(size) { index ->
+private fun matches(size: Int, sameRanges: List<IntRange>, nearby: Int): List<WordMatch> = List(size) { index ->
   when {
     sameRanges.any { index in it } -> WordMatch.SAME
-    sameRanges.any { index in it.first - NEARBY_WORDS..it.last + NEARBY_WORDS } -> WordMatch.DIFFERENT
+    sameRanges.any { index in it.first - nearby..it.last + nearby } -> WordMatch.DIFFERENT
     else -> WordMatch.UNRELATED
   }
 }

@@ -1,5 +1,6 @@
 package com.quran.labs.androidquran.feature.reading.bridge
 
+import com.quran.data.model.SuraAyah
 import com.quran.data.model.selection.AyahSelection
 import com.quran.data.model.selection.SelectionIndicator
 import com.quran.data.model.selection.withSelectionIndicator
@@ -13,6 +14,7 @@ import kotlinx.coroutines.launch
 class ReadingEventPresenterBridge(
   private val readingEventPresenter: ReadingEventPresenter,
   private val handleClick: (() -> Unit),
+  private val handleDifferingWordClick: ((SuraAyah) -> Unit),
   private val handleSelection: ((AyahSelection) -> Unit)
 ) {
 
@@ -22,6 +24,10 @@ class ReadingEventPresenterBridge(
   init {
     readingEventPresenter.clicksFlow
       .onEach { handleClick() }
+      .launchIn(scope)
+
+    readingEventPresenter.differingWordClicksFlow
+      .onEach { handleDifferingWordClick(it) }
       .launchIn(scope)
 
     ayahSelectionFlow
