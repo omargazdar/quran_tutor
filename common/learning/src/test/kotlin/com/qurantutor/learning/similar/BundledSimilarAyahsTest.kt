@@ -40,9 +40,30 @@ class BundledSimilarAyahsTest {
   }
 
   @Test
-  fun `the ayahs that repeat through Ash-Shuara are linked`() = runTest {
-    assertThat(similarTo(26, 9))
-      .containsAtLeastElementsIn(listOf(68, 104, 122, 140, 159, 175, 191).map { ayah(26, it) })
+  fun `the places of a refrain are not similar to each other`() = runTest {
+    // Ar-Rahman, Al-Mursalat, Al-Qamar and Ash-Shuara
+    assertThat(similarTo(55, 16)).isEmpty()
+    assertThat(similarTo(77, 19)).isEmpty()
+    assertThat(similarTo(54, 22)).isEmpty()
+    assertThat(similarTo(26, 67)).isEmpty()
+  }
+
+  @Test
+  fun `the two gardens of Ar-Rahman are compared around the refrain`() = runTest {
+    for ((first, second) in listOf(46 to 62, 48 to 64, 50 to 66, 52 to 68, 54 to 76, 56 to 74, 58 to 70)) {
+      assertThat(similarTo(55, first)).contains(ayah(55, second))
+    }
+  }
+
+  @Test
+  fun `ayahs close together that differ in the ending are linked`() = runTest {
+    assertThat(similarTo(6, 152)).containsAtLeast(ayah(6, 151), ayah(6, 153))
+    assertThat(similarTo(23, 87)).containsAtLeast(ayah(23, 85), ayah(23, 89))
+  }
+
+  @Test
+  fun `an ayah in Ash-Shuara that changes from one messenger to the next is linked`() = runTest {
+    assertThat(similarTo(26, 106)).containsAtLeast(ayah(26, 124), ayah(26, 142), ayah(26, 161), ayah(26, 177))
   }
 
   @Test
