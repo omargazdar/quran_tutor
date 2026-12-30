@@ -5,6 +5,9 @@
   <string name="learning_similar_download">Download</string>
   <string name="learning_similar_compare">Compare</string>
   <string name="learning_similar_hide_comparison">Hide comparison</string>
+  <!-- puts a third ayah under the two that are being compared -->
+  <string name="learning_similar_add_to_comparison">Compare this too</string>
+  <string name="learning_similar_remove">Remove</string>
   <string name="learning_similar_go_to_ayah">Go to ayah</string>
   <string name="learning_similar_same_wording">Same wording in</string>
   <string name="learning_similar_followed_by">Followed by</string>
@@ -60,6 +63,13 @@
   <string name="learning_revision_so_far">%1$s revised so far today</string>
   <!-- such as "40 ayahs more waiting for another day" -->
   <string name="learning_revision_waiting">%1$s more waiting for another day</string>
+  <!-- why ayahs are in today's session, each followed by how many, such as "New: 5" -->
+  <string name="learning_part_weak">Need work</string>
+  <string name="learning_part_new">New</string>
+  <string name="learning_part_recent">Memorized this week</string>
+  <string name="learning_part_due">Due again</string>
+  <string name="learning_part_never_revised">Not revised yet</string>
+  <string name="learning_part_mixed_up">Mixed up with these</string>
   <string name="learning_revision_start">Start</string>
   <string name="learning_revision_done_today">You\'re done for today</string>
   <string name="learning_revision_more">Revise more</string>

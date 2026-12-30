@@ -60,6 +60,26 @@ class RevisionPlannerTest {
   }
 
   @Test
+  fun `what is being memorized now comes before the rest of the week, and each part is counted`() {
+    val jump = mistake(SuraAyah(27, 10), day = 18, jumpedTo = SuraAyah(28, 31))
+    val plan = { limit: Int ->
+      plan(
+        today = 20,
+        limit = limit,
+        ranges = listOf(range(2, 1, 1), range(3, 1, 2, addedOn = 18, isNew = true)),
+        reviews = listOf(review(SuraAyah(3, 1), dueDay = 20, on = 19), review(SuraAyah(2, 1), dueDay = 15, on = 11)),
+        mistakes = listOf(jump)
+      )
+    }
+    assertThat(plan(2).parts)
+      .containsExactly(SessionPart.WEAK, 1, SessionPart.NEW, 1, SessionPart.MIXED_UP, 1)
+    assertThat(plan(4).parts).containsExactly(
+      SessionPart.WEAK, 1, SessionPart.NEW, 1, SessionPart.RECENT, 1, SessionPart.DUE, 1, SessionPart.MIXED_UP, 1
+    )
+    assertThat(plan(4).parts.values.sum()).isEqualTo(plan(4).ayahCount)
+  }
+
+  @Test
   fun `an ayah isn't asked twice in a day, and counts towards the day`() {
     val ranges = listOf(range(2, 1, 50))
     val reviews = listOf(review(SuraAyah(2, 1), dueDay = 21, on = 20), review(SuraAyah(2, 2), dueDay = 21, on = 20))
