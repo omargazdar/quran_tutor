@@ -100,7 +100,11 @@ internal fun MistakeOptions(onClear: () -> Unit, onDelete: () -> Unit) {
         tint = MaterialTheme.colorScheme.onSurfaceVariant
       )
     }
-    DropdownMenu(expanded = isOpen, onDismissRequest = { isOpen = false }) {
+    DropdownMenu(
+      expanded = isOpen,
+      onDismissRequest = { isOpen = false },
+      containerColor = MaterialTheme.colorScheme.surface
+    ) {
       DropdownMenuItem(
         text = { Text(stringResource(R.string.learning_mistake_clear)) },
         onClick = {
