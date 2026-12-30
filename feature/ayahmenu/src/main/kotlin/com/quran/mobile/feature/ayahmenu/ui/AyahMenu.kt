@@ -73,6 +73,9 @@ internal fun AyahMenu(state: AyahMenuState.Visible, modifier: Modifier = Modifie
           )
         }
         if (state.readingBookmarks != null || state.otherCollectionCount != null) MenuDivider()
+        state.mistakeCount?.let { count ->
+          AyahMenuMistakeRow(count = count, onMark = { state.eventSink(AyahMenuEvent.MarkMistake) })
+        }
         if (state.similarAyahCount > 0) {
           AyahMenuSimilarAyahsRow(
             count = state.similarAyahCount,

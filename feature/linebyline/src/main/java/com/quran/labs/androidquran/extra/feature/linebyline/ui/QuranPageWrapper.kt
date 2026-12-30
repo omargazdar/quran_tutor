@@ -12,10 +12,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.colorResource
 import com.quran.data.source.PageContentType
 import com.quran.labs.androidquran.extra.feature.linebyline.model.PageInfo
 import com.quran.labs.androidquran.extra.feature.linebyline.model.SidelinesPosition
 import java.text.NumberFormat
+import com.qurantutor.learning.R as LearningR
 
 @Composable
 fun QuranPageWrapper(
@@ -191,6 +193,17 @@ fun QuranPageWrapper(
         right = highlight.right,
         lineRatio = ratio,
         colors = colors
+      )
+    },
+    mistakeComposable = { highlight ->
+      MistakeUnderline(
+        lineId = highlight.lineId,
+        left = highlight.left,
+        right = highlight.right,
+        lineRatio = ratio,
+        color = colorResource(
+          if (isNightMode) LearningR.color.learning_mistake_night else LearningR.color.learning_mistake
+        )
       )
     },
     sidelinesComposable = {

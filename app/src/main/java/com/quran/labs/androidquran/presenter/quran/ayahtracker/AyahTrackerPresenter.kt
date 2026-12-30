@@ -53,6 +53,7 @@ import com.quran.recitation.presenter.RecitationHighlightsPresenter.RecitationPa
 import com.quran.recitation.presenter.RecitationPopupPresenter
 import com.quran.recitation.presenter.RecitationPopupPresenter.PopupContainer
 import com.quran.recitation.presenter.RecitationPresenter
+import com.qurantutor.learning.mistakes.MistakesDao
 import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -77,6 +78,7 @@ class AyahTrackerPresenter @Inject constructor(
   private val highlightsDao: HighlightsDao,
   private val readingBookmarksDao: ReadingBookmarksDao,
   private val notesDao: NotesDao,
+  private val mistakesDao: MistakesDao,
   private val audioStatusRepository: AudioStatusRepository,
   recitationPresenter: RecitationPresenter,
   private val recitationEventPresenter: RecitationEventPresenter,
@@ -126,6 +128,14 @@ class AyahTrackerPresenter @Inject constructor(
 
     readingBookmarksDao.readingBookmarksFlow()
       .onEach { readingBookmarks -> onReadingBookmarksChanged(readingBookmarks.all) }
+      .launchIn(scope)
+
+    mistakesDao.currentMistakes()
+      .onEach { mistakes ->
+        items.forEach { item ->
+          item.onMistakes(mistakes.filter { quranInfo.getPageFromSuraAyah(it.ayah.sura, it.ayah.ayah) == item.page })
+        }
+      }
       .launchIn(scope)
 
     val translations = items.filter { it is AyahTranslationTrackerItem || it is AyahSplitConsolidationTrackerItem }

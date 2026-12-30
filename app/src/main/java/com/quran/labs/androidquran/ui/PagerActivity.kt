@@ -154,6 +154,8 @@ import com.quran.mobile.translation.verse.QuranAyahInfo
 import com.quran.page.common.data.QuranNaming
 import com.quran.page.common.factory.PageViewFactoryProvider
 import com.quran.reading.common.ReadingEventPresenter
+import com.qurantutor.feature.learning.mistakes.MarkMistakeWrapper
+import com.qurantutor.feature.learning.mistakes.createMistakeMarkedToast
 import com.qurantutor.feature.learning.similar.createJumpBackToast
 import com.qurantutor.feature.learning.similar.spanName
 import com.qurantutor.learning.similar.AyahSpan
@@ -183,6 +185,7 @@ import java.lang.ref.WeakReference
 import java.util.concurrent.CancellationException
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -210,8 +213,8 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   private var isFoldableDeviceOpenAndVertical = false
 
   private var readingBookmarkToastView: View? = null
-  private var jumpBackToast: View? = null
-  private var jumpBackToastTimeout: Job? = null
+  private var learningToast: View? = null
+  private var learningToastTimeout: Job? = null
   private val bottomToastHost by lazy { BottomToastHost(this, audioStatusBar) }
 
   private var translationNames: Array<String> = emptyArray()
@@ -1123,31 +1126,35 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
 
   /** Opens the reader at [to], with a way back to [from]. */
   fun goToSimilarAyah(from: SuraAyah, to: SuraAyah) {
-    dismissJumpBackToast()
+    dismissLearningToast()
     quranNavigator.jumpTo(to)
     val fromSpan = AyahSpan(from.sura, from.ayah, from.ayah)
     val toast = createJumpBackToast(
       context = this,
       from = quranNaming.spanName(this, fromSpan),
       onBack = {
-        dismissJumpBackToast()
+        dismissLearningToast()
         quranNavigator.jumpTo(from)
       },
-      onDismiss = ::dismissJumpBackToast
+      onDismiss = ::dismissLearningToast
     )
-    jumpBackToast = toast
+    showLearningToast(toast, JUMP_BACK_TOAST_DURATION)
+  }
+
+  private fun showLearningToast(toast: View, duration: Duration) {
+    learningToast = toast
     bottomToastHost.show(toast)
-    jumpBackToastTimeout = scope.launch {
-      delay(JUMP_BACK_TOAST_DURATION)
-      dismissJumpBackToast()
+    learningToastTimeout = scope.launch {
+      delay(duration)
+      dismissLearningToast()
     }
   }
 
-  private fun dismissJumpBackToast() {
-    jumpBackToastTimeout?.cancel()
-    jumpBackToastTimeout = null
-    jumpBackToast?.let(bottomToastHost::dismiss)
-    jumpBackToast = null
+  private fun dismissLearningToast() {
+    learningToastTimeout?.cancel()
+    learningToastTimeout = null
+    learningToast?.let(bottomToastHost::dismiss)
+    learningToast = null
   }
 
   public override fun onPause() {
@@ -1764,6 +1771,27 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     )
   }
 
+  private fun showMarkMistakeSheet(ayah: SuraAyah) {
+    showSheet(
+      MarkMistakeWrapper(
+        context = this,
+        provider = this,
+        ayah = ayah,
+        onDismissed = ::dismissSheet,
+        onMarked = { undo ->
+          if (canShowUi()) {
+            dismissLearningToast()
+            val toast = createMistakeMarkedToast(this) {
+              dismissLearningToast()
+              undo()
+            }
+            showLearningToast(toast, MISTAKE_TOAST_DURATION)
+          }
+        }
+      )
+    )
+  }
+
   fun updatePlayOptions(
     rangeRepeat: Int,
     verseRepeat: Int,
@@ -1888,6 +1916,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
       is AyahMenuAction.ShareLink -> shareAyahLink(action.start, action.end)
       is AyahMenuAction.ShareText -> shareAyah(action.start, action.end, isCopy = false)
       is AyahMenuAction.ShowReadingBookmarks -> showReadingBookmarkSheet(ReadingBookmarkTarget.Ayah(action.ayah))
+      is AyahMenuAction.MarkMistake -> showMarkMistakeSheet(action.ayah)
       is AyahMenuAction.ShowCollections -> showAyahBookmarkSheet(action.ayah)
       is AyahMenuAction.AddNote ->
         addNoteLauncher.launch(NoteEditorActivity.newNoteIntent(this, action.start, action.end))
@@ -2004,6 +2033,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     )
     private const val AUDIO_DOWNLOAD_KEY = "AUDIO_DOWNLOAD_KEY"
     private val JUMP_BACK_TOAST_DURATION = 15.seconds
+    private val MISTAKE_TOAST_DURATION = 6.seconds
     private const val LAST_READ_PAGE = "LAST_READ_PAGE"
     private const val LAST_READING_SESSION_ID = "LAST_READING_SESSION_ID"
     private const val LAST_READING_MODE_IS_TRANSLATION = "LAST_READING_MODE_IS_TRANSLATION"

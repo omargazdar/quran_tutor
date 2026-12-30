@@ -16,6 +16,7 @@ import androidx.core.graphics.ColorUtils
 import com.quran.data.model.highlight.HighlightType
 import com.quran.data.model.highlight.HighlightType.Mode.BACKGROUND
 import com.quran.data.model.highlight.HighlightType.Mode.COLOR
+import com.quran.data.model.highlight.HighlightType.Mode.DASHED_UNDERLINE
 import com.quran.data.model.highlight.HighlightType.Mode.HIDE
 import com.quran.data.model.highlight.HighlightType.Mode.HIGHLIGHT
 import com.quran.data.model.highlight.HighlightType.Mode.UNDERLAY
@@ -103,7 +104,7 @@ class HighlightsDrawer(
       for (highlight in highlights) {
         if (alreadyHighlightedContains(highlightType, highlight)) continue
 
-        val isUnderline = highlightType.mode == UNDERLINE
+        val isUnderline = highlightType.mode == UNDERLINE || highlightType.mode == DASHED_UNDERLINE
         val rangesToDraw = glyphsCoords?.takeIf { !highlightType.isTransitionAnimated }
           ?.getBounds(highlight.key, !isUnderline, highlightType.mode == BACKGROUND)
           ?: ayahLineCoords?.get(highlight.key)?.takeIf { isUnderline }?.map { it.bounds }
@@ -111,10 +112,13 @@ class HighlightsDrawer(
 
         if (rangesToDraw != null && rangesToDraw.isNotEmpty()) {
           for (bounds in rangesToDraw) {
-            if (highlightType.mode == UNDERLINE) {
+            if (isUnderline) {
               val underlineThickness = TypedValue.applyDimension(
                 COMPLEX_UNIT_DIP, UNDERLINE_THICKNESS_DIPS, image.resources.displayMetrics)
               bounds.top = bounds.bottom - bounds.height() * underlineRaiseRatio
+              if (highlightType.mode == DASHED_UNDERLINE && hasSolidUnderline(highlight)) {
+                bounds.top += underlineThickness * DASHES_OFFSET
+              }
               bounds.bottom = bounds.top + underlineThickness
             }
 
@@ -146,12 +150,32 @@ class HighlightsDrawer(
                 // Draw a rectangle with the specified paint
                 canvas.drawRect(scaledRect, paint)
               }
+
+              DASHED_UNDERLINE -> drawDashes(canvas, scaledRect, paint)
             }
           }
 
           alreadyHighlighted.getOrPut(highlightType.mode, { mutableSetOf() }).add(highlight)
         }
       }
+    }
+  }
+
+  /** Solid underlines sort before dashed ones, so they've been drawn by then. */
+  private fun hasSolidUnderline(highlight: AyahHighlight): Boolean {
+    val ayahKey = highlight.key.split(":").take(2).joinToString(":")
+    return alreadyHighlighted[UNDERLINE].orEmpty().any { it.key == ayahKey }
+  }
+
+  private fun drawDashes(canvas: Canvas, line: RectF, paint: Paint) {
+    val dash = line.height() * DASH_LENGTH
+    val step = dash + line.height() * DASH_GAP
+    if (step <= 0) return
+    // from the right, where the words start
+    var right = line.right
+    while (right > line.left) {
+      canvas.drawRect(maxOf(line.left, right - dash), line.top, right, line.bottom, paint)
+      right -= step
     }
   }
 
@@ -165,6 +189,10 @@ class HighlightsDrawer(
 
   companion object {
     private const val UNDERLINE_THICKNESS_DIPS = 3f // dp
+    // these are all in thicknesses of the line
+    private const val DASHES_OFFSET = 1.5f
+    private const val DASH_LENGTH = 3f
+    private const val DASH_GAP = 2f
     private const val NIGHT_UNDERLAY_ALPHA = 0x66
   }
 }
