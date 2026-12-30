@@ -73,9 +73,9 @@ class BundledSimilarAyahsTest {
 
   @Test
   fun `a selection across suras finds what is similar to each ayah in it`() = runTest {
-    val similar = source.similarTo(SuraAyah(1, 1), SuraAyah(2, 5))
-    assertThat(similar.map { it.here.sura }.toSet()).containsExactly(1, 2)
-    assertThat(similar.filter { it.here.sura == 2 }.maxOf { it.here.firstAyah }).isAtMost(5)
+    val similar = source.similarTo(SuraAyah(2, 284), SuraAyah(3, 5))
+    assertThat(similar.map { it.here.sura }.toSet()).containsExactly(2, 3)
+    assertThat(similar.filter { it.here.sura == 3 }.maxOf { it.here.firstAyah }).isAtMost(5)
   }
 
   @Test
