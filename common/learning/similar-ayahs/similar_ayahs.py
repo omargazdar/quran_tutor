@@ -19,6 +19,7 @@ TEXT_MATCHES = HERE / "text_matches.txt"
 COMPARED = HERE / "compared.txt"
 HELD_BACK = HERE / "held_back.txt"
 PASSAGES = HERE / "passages.txt"
+REFRAINS = HERE / "refrains.txt"
 OVERRIDES = HERE / "overrides.txt"
 OUTPUT = HERE.parent / "src/main/resources/com/qurantutor/learning/similar_ayahs.txt"
 
@@ -113,6 +114,38 @@ def covered(pairs):
     }
 
 
+def read_refrains():
+    """Returns {ayah: every ayah of the same refrain}."""
+    refrains = [tuple(parse_span(ref)[:2] for ref in line.split()) for line in lines(REFRAINS)]
+    return {ayah: refrain for refrain in refrains for ayah in refrain}
+
+
+def without_refrains(pairs, already):
+    """
+    Drops the pairs within a refrain, because it is the same everywhere and nothing tells its places apart.
+    An ayah that only resembles a refrain is paired once, with the nearest place in the same surah or else the first.
+    """
+    refrains = read_refrains()
+    kept = {}
+    best = {}
+    for (a, b), follows in pairs.items():
+        first, second = refrains.get(a[:2]), refrains.get(b[:2])
+        if first and first == second:
+            continue
+        if not first and not second:
+            kept[a, b] = follows
+            continue
+        refrain, ayah, other = (first, a, b) if first else (second, b, a)
+        if any(tuple(sorted((place, other[:2]))) in already for place in refrain):
+            continue
+        distance = abs(ayah[1] - other[1]) if ayah[0] == other[0] else ayah[1]
+        key = refrain, second or other[:2]
+        if key not in best or distance < best[key][0]:
+            best[key] = distance, (a, b), follows
+    kept.update({pair: follows for _, pair, follows in best.values()})
+    return kept
+
+
 def build():
     pairs = read_curated()
     already = covered(pairs)
@@ -121,9 +154,12 @@ def build():
     if both := held_back.keys() & compared.keys():
         sys.exit(f"Both kept and held back: {sorted(both)}")
     # compared.txt comes second, because it also says when to show what follows
-    for (a, b), follows in [*read_pairs(TEXT_MATCHES).items(), *compared.items()]:
-        if (a[:2], b[:2]) not in already and (a, b) not in held_back:
-            pairs[a, b] = follows
+    generated = {
+        (a, b): follows
+        for (a, b), follows in [*read_pairs(TEXT_MATCHES).items(), *compared.items()]
+        if (a[:2], b[:2]) not in already and (a, b) not in held_back
+    }
+    pairs.update(without_refrains(generated, already))
     for line in lines(OVERRIDES):
         change, *spans = line.split()
         pair = tuple(sorted(map(parse_span, spans[:2])))
