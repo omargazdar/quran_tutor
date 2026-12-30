@@ -4,6 +4,7 @@ import android.graphics.Typeface
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -90,7 +91,10 @@ class MarkMistakeSheetTest {
     show()
     compose.onNodeWithText("Jumped to a similar ayah").performClick()
     compose.onNode(hasSetTextAction()).performTextInput("28:31")
-    compose.mainClock.advanceTimeBy(500)
+    // the search waits for a pause in typing
+    compose.waitUntil(5_000) {
+      compose.onAllNodesWithText("Sura 28, 31").fetchSemanticsNodes().isNotEmpty()
+    }
     compose.onNodeWithText("Sura 28, 31").performClick()
     compose.runOnIdle { assertThat(dao.mistakes.value.single().jumpedTo).isEqualTo(SuraAyah(28, 31)) }
   }
