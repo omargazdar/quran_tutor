@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
+  <!-- Downloaded pages and audio can be downloaded again. With them, the backup is over Android's 25 MB limit and
+       nothing at all is backed up, not even the learner's records. -->
+  <exclude domain="file" path="quran_android/" />
+  <exclude domain="external" path="quran_android/" />
   <exclude domain="sharedpref" path="com.quran.labs.androidquran.per_installation.xml" />
   <exclude domain="file" path="datastore/quran_mobile_sync_auth.preferences_pb" />
   <exclude domain="file" path="datastore/org.publicvalue.multiplatform.oidc.tokenstore.preferences_pb" />

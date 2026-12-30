@@ -50,6 +50,7 @@ import com.quran.reading.common.ReadingEventPresenter
 import com.qurantutor.learning.mistakes.MistakesDao
 import com.qurantutor.learning.mistakes.wordsToMark
 import com.qurantutor.learning.similar.DifferingWords
+import com.qurantutor.learning.words.WordPositions
 import dev.zacsweers.metro.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -76,6 +77,7 @@ class QuranLineByLinePresenter @Inject constructor(
   private val readingBookmarksDao: ReadingBookmarksDao,
   private val mistakesDao: MistakesDao,
   private val differingWords: DifferingWords,
+  private val wordPositions: WordPositions,
   private val readingEventPresenter: ReadingEventPresenter,
   private val audioStatusRepository: AudioStatusRepository,
   private val selectionHelper: SelectionHelper,
@@ -123,6 +125,20 @@ class QuranLineByLinePresenter @Inject constructor(
           imlaeiUthmaniMappings = imlaeiUthmaniMapper.mapWords(startAyah, endAyah)
         )
       }
+    }
+  }
+
+  /** Where each ayah's words are, from the page's own files if they say, and otherwise from the ones in the app. */
+  private val wordsOnPage: Deferred<Map<SuraAyah, List<AyahHighlight>>> by lazy {
+    scope.async {
+      val pageDetails = pageDetailsFetcher.await()
+      val words = pageDetails.wordBounds.map { it.asAyahHighlight() }.ifEmpty {
+        val ayahIds = pageDetails.ayahBounds.associate { SuraAyah(it.sura, it.ayah) to it.ayahId }
+        wordPositions.wordsOn(page).mapNotNull { (ayah, line, left, right) ->
+          ayahIds[ayah]?.let { AyahHighlight(it, page, ayah.sura, ayah.ayah, line, left, right) }
+        }
+      }
+      words.groupBy { SuraAyah(it.sura, it.ayah) }
     }
   }
 
@@ -444,8 +460,9 @@ class QuranLineByLinePresenter @Inject constructor(
       .map { mistakes ->
         val pageDetails = pageDetailsFetcher.await()
         mistakes.groupBy { it.ayah }.flatMap { (ayah, ayahMistakes) ->
-          val words = pageDetails.wordBounds.filter { it.sura == ayah.sura && it.ayah == ayah.ayah }
-          wordsToMark(ayahMistakes, words.size)?.map { words[it - 1].asAyahHighlight() }
+          // the words are only read when a mistake is about one
+          val words = if (ayahMistakes.all { it.word == null }) emptyList() else wordsOnPage.await()[ayah].orEmpty()
+          wordsToMark(ayahMistakes, words.size)?.map { words[it - 1] }
             ?: pageDetails.ayahBounds.filter { it.sura == ayah.sura && it.ayah == ayah.ayah }
         }.toImmutableList()
       }
@@ -461,11 +478,11 @@ class QuranLineByLinePresenter @Inject constructor(
     )
       .map { wordsByAyah ->
         if (wordsByAyah.isEmpty()) return@map persistentListOf()
-        val wordBounds = pageDetailsFetcher.await().wordBounds.groupBy { SuraAyah(it.sura, it.ayah) }
+        val wordBounds = wordsOnPage.await()
         wordsByAyah.flatMap { (ayah, words) ->
           val inAyah = wordBounds[ayah].orEmpty()
           if (inAyah.size == words.wordCount) {
-            words.positions.map { inAyah[it - 1].asAyahHighlight() }
+            words.positions.map { inAyah[it - 1] }
           } else {
             emptyList()
           }
