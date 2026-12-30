@@ -1,0 +1,2319 @@
+# Pairs found by comparing every ayah with every other, and then the passages in passages.txt.
+# Each was read and kept because the wording or the order could make a learner slip. No scholar or hafiz has
+# reviewed them yet. See README.md. A line ends in the reason, and "n" means what follows is shown too.
+2:3 22:35  # same ending after a different start
+2:4 4:60  # shared phrase
+2:4 4:162  # shared phrase
+2:4 27:3  # same ending after a different start
+2:4 31:4  # same ending after a different start
+2:5 2:157  # same opening, then different; same surah
+2:7 45:23  # shared phrase
+2:8 29:10  # same opening, then different
+2:12 2:13  # shared phrase; close together
+2:13 2:91  # same opening, then different; same surah
+2:14 2:76  # same opening, then different; same surah
+2:14 3:119  # shared phrase
+2:18 2:171  # shared phrase; same surah
+2:19 71:7  # shared phrase
+2:22 20:53  # same opening, then different
+2:23 10:38  # same ending after a different start
+2:23 11:13  # same ending after a different start
+2:24 3:131  # same ending after a different start
+2:24 66:6  # shared phrase
+2:25 3:198  # shared phrase
+2:25 9:89  # shared phrase
+2:25 17:9  # shared phrase
+2:25 18:2  # shared phrase
+2:25 85:11  # shared phrase
+2:26 74:31  # shared phrase
+2:27 13:21  # shared phrase
+2:28 22:66  # shared phrase
+2:28 30:40  # shared phrase
+2:30 15:28  # same opening, then different; same story: Adam and Iblis
+2:30 38:71  # same opening, then different; same story: Adam and Iblis
+2:32 5:109  # shared phrase
+2:35 20:117  # same opening, then different; same story: Adam and Iblis
+2:36 20:123  # shared phrase; same story: Adam and Iblis
+2:37 2:54  # same ending after a different start; same surah
+2:37 20:122  # shared phrase; same story: Adam and Iblis
+2:39 2:81  # same ending after a different start; same surah
+2:39 2:82  # same ending after a different start; same surah
+2:39 2:257  # same ending after a different start; same surah
+2:40 2:47  # same opening, then different; close together
+2:40 2:122  # same opening, then different; same surah
+2:41 3:199  # shared phrase
+2:41 5:44  # shared phrase
+2:42 3:71  # almost the same, small change
+2:43 2:83  # shared phrase; same surah
+2:43 3:43  # same ending after a different start
+2:45 2:153  # shared phrase; same surah
+2:49 28:4  # shared phrase
+2:51 2:92  # same ending after a different start; same story: The calf and the appointment at the mountain
+2:51 4:153  # shared phrase; same story: The calf and the appointment at the mountain
+2:51 7:142  # shared phrase; same story: The calf and the appointment at the mountain
+2:52 2:56  # same ending after a different start; close together
+2:53 23:49  # almost the same, small change
+2:55 4:153  # shared phrase; same story: The calf and the appointment at the mountain
+2:57 16:118  # same ending after a different start
+2:57 20:80  # shared phrase; same story: Bani Israil in the desert and the town
+2:57 20:81  # shared phrase; same story: Bani Israil in the desert and the town
+2:59 29:34  # same ending after a different start
+2:60 7:74  # same ending after a different start
+2:61 3:21  # shared phrase
+2:62 2:112  # same ending after a different start; same surah
+2:62 2:262  # same ending after a different start; same surah
+2:62 2:274  # same ending after a different start; same surah
+2:62 2:277  # same ending after a different start; same surah
+2:63 2:93  # same opening, then different; same story: The covenant and the Sabbath
+2:63 4:154  # shared phrase; same story: The covenant and the Sabbath
+2:63 7:171  # same ending after a different start; same story: The covenant and the Sabbath
+2:65 7:166  # same ending after a different start; same story: The covenant and the Sabbath
+2:68 2:69  # same opening, then different; close together
+2:68 2:70  # same opening, then different; close together
+2:68 2:71  # shared phrase; close together
+2:69 2:70  # same opening, then different; close together
+2:76 3:119  # shared phrase
+2:77 16:19  # almost the same, small change
+2:79 2:174  # shared phrase; same surah
+2:79 3:187  # shared phrase
+2:81 2:82  # same ending after a different start; close together
+2:82 10:26  # same ending after a different start
+2:82 98:7  # shared phrase
+2:83 2:84  # same opening, then different; close together
+2:83 2:177  # shared phrase; same surah
+2:83 5:70  # shared phrase
+2:86 2:162  # shared phrase; same surah
+2:86 3:88  # shared phrase
+2:86 4:74  # shared phrase
+2:87 2:253  # shared phrase; same surah
+2:87 5:70  # same ending after a different start
+2:88 4:155  # shared phrase
+2:91 2:170  # same opening, then different; same surah
+2:91 31:21  # same opening, then different
+2:92 4:153  # shared phrase; same story: The calf and the appointment at the mountain
+2:93 4:154  # shared phrase; same story: The calf and the appointment at the mountain
+2:93 7:171  # shared phrase; same story: The covenant and the Sabbath
+2:94 62:6  # same ending after a different start
+2:97 2:98  # shared phrase; close together
+2:99 24:34  # same opening, then different
+2:100 2:101  # shared phrase; close together
+2:102 2:200  # shared phrase; same surah
+2:106 2:259  # same ending after a different start; same surah
+2:106 65:12  # shared phrase
+2:107 2:120  # same ending after a different start; same surah
+2:107 5:40  # same opening, then different
+2:107 29:22  # same ending after a different start
+2:107 42:31  # same ending after a different start
+2:109 3:69  # shared phrase
+2:109 3:100  # shared phrase
+2:110 73:20  # shared phrase
+2:111 2:135  # shared phrase; same surah
+2:111 2:140  # shared phrase; same surah
+2:111 27:64  # same ending after a different start
+2:112 2:262  # same ending after a different start; same surah
+2:112 2:274  # same ending after a different start; same surah
+2:112 2:277  # same ending after a different start; same surah
+2:112 31:22  # shared phrase
+2:113 16:124  # same ending after a different start
+2:116 10:68  # same opening, then different
+2:116 21:26  # same opening, then different
+2:116 30:26  # same ending after a different start
+2:117 3:47  # same ending after a different start
+2:117 6:101  # same opening, then different
+2:117 19:35  # same ending after a different start
+2:117 40:68  # same ending after a different start
+2:119 35:24  # same opening, then different
+2:126 31:24  # shared phrase
+2:127 3:35  # same ending after a different start
+2:128 14:40  # same opening, then different; same story: Ibrahim and the House
+2:130 16:122  # same ending after a different start; same story: Ibrahim and the House
+2:130 29:27  # same ending after a different start
+2:132 3:102  # same ending after a different start
+2:133 29:46  # same ending after a different start
+2:134 2:141 n  # same wording; close together
+2:135 2:140  # shared phrase; close together
+2:135 3:67  # same ending after a different start
+2:135 3:95  # same ending after a different start
+2:135 6:161  # same ending after a different start
+2:135 16:123  # same ending after a different start
+2:136 2:140  # shared phrase; close together
+2:136 2:285  # shared phrase; same surah
+2:136 3:199  # shared phrase
+2:136 4:163  # shared phrase
+2:136 5:59  # shared phrase
+2:137 3:20  # shared phrase
+2:140 3:84  # shared phrase
+2:140 4:163  # shared phrase
+2:142 2:213  # same ending after a different start; same surah
+2:142 10:25  # same ending after a different start
+2:142 24:46  # same ending after a different start
+2:144 2:149  # same ending after a different start; close together
+2:146 6:20  # same opening, then different
+2:147 10:94  # same ending after a different start
+2:149 2:150  # same opening, then different; close together
+2:151 4:113  # shared phrase
+2:154 3:169  # shared phrase
+2:160 4:146  # same opening, then different
+2:161 3:87  # same ending after a different start
+2:161 3:91  # same opening, then different
+2:163 9:31  # shared phrase
+2:164 10:6  # same opening, then different
+2:164 30:22  # shared phrase
+2:164 30:24  # same ending after a different start
+2:164 31:10  # shared phrase
+2:167 26:102  # shared phrase
+2:168 6:142  # same ending after a different start
+2:172 16:114  # same ending after a different start
+2:173 2:182  # same ending after a different start; close together
+2:174 3:187  # shared phrase
+2:174 3:199  # shared phrase
+2:174 4:10  # same opening, then different
+2:177 2:189  # shared phrase; same surah
+2:177 8:41  # shared phrase
+2:177 59:7  # shared phrase
+2:178 2:183  # same opening, then different; close together
+2:178 5:94  # same ending after a different start
+2:180 2:241  # same ending after a different start; same surah
+2:180 4:18  # shared phrase
+2:180 5:106  # shared phrase
+2:185 4:43  # shared phrase
+2:185 5:6  # same ending after a different start
+2:190 5:87  # same ending after a different start
+2:196 5:89  # shared phrase
+2:196 8:25  # same ending after a different start
+2:200 2:201  # shared phrase; close together
+2:201 16:122  # shared phrase
+2:205 5:64  # shared phrase
+2:207 4:114  # shared phrase
+2:208 6:142  # same ending after a different start
+2:210 6:158  # same opening, then different
+2:210 16:33  # same opening, then different
+2:212 3:37  # same ending after a different start
+2:212 24:38  # same ending after a different start
+2:213 4:105  # shared phrase
+2:213 10:25  # same ending after a different start
+2:213 24:46  # same ending after a different start
+2:215 4:36  # shared phrase
+2:215 4:127  # same ending after a different start
+2:215 8:41  # shared phrase
+2:215 59:7  # shared phrase
+2:216 4:19  # shared phrase
+2:217 3:22  # shared phrase
+2:217 9:17  # shared phrase
+2:217 9:69  # shared phrase
+2:219 2:242  # shared phrase; same surah
+2:219 2:266  # same ending after a different start; same surah
+2:229 2:230  # shared phrase; close together
+2:229 4:19  # shared phrase
+2:229 65:1  # shared phrase
+2:236 2:237  # shared phrase; close together
+2:236 2:241  # shared phrase; close together
+2:237 33:49  # shared phrase
+2:242 24:61  # same ending after a different start
+2:242 57:17  # same ending after a different start
+2:243 12:38  # same ending after a different start
+2:245 57:18  # shared phrase
+2:245 64:17  # shared phrase
+2:246 4:77  # same opening, then different
+2:247 3:73  # same ending after a different start
+2:249 8:66  # same ending after a different start
+2:250 3:147  # same ending after a different start
+2:250 7:126  # shared phrase
+2:252 3:108  # same opening, then different
+2:252 45:6  # same opening, then different
+2:254 14:31  # shared phrase
+2:254 63:10  # shared phrase
+2:255 3:2  # same opening, then different
+2:255 20:110  # shared phrase
+2:255 21:28  # shared phrase
+2:256 31:22  # shared phrase
+2:259 18:19  # shared phrase
+2:259 18:42  # shared phrase
+2:259 22:45  # shared phrase
+2:259 23:113  # shared phrase
+2:259 65:12  # shared phrase
+2:261 2:262  # shared phrase; close together
+2:261 2:265  # same opening, then different; close together
+2:262 2:274  # same ending after a different start; same surah
+2:262 2:277  # same ending after a different start; same surah
+2:268 24:32  # same ending after a different start
+2:269 3:7  # same ending after a different start
+2:272 8:60  # same ending after a different start
+2:274 2:277  # same ending after a different start; close together
+2:281 3:25  # same ending after a different start
+2:281 45:22  # same ending after a different start
+2:284 3:129  # same opening, then different
+2:284 5:18  # shared phrase
+2:284 5:40  # same ending after a different start
+2:284 48:14  # shared phrase
+2:284 59:6  # same ending after a different start
+2:285 3:84  # shared phrase
+3:2 3:6  # shared phrase; close together
+3:2 3:18  # shared phrase; same surah
+3:3 5:48  # shared phrase
+3:3 35:31  # shared phrase
+3:5 14:38  # same ending after a different start
+3:6 3:18  # same ending after a different start; same surah
+3:9 13:31  # same ending after a different start
+3:12 3:197  # same ending after a different start; same surah
+3:13 24:44  # same ending after a different start
+3:15 3:136  # shared phrase; same surah
+3:15 3:198  # shared phrase; same surah
+3:15 4:57  # shared phrase
+3:16 3:193  # shared phrase; same surah
+3:19 42:14  # shared phrase
+3:19 45:17  # shared phrase
+3:19 98:4  # shared phrase
+3:20 16:82  # shared phrase
+3:21 3:112  # shared phrase; same surah
+3:21 4:155  # shared phrase
+3:22 3:56  # same ending after a different start; same surah
+3:22 9:69  # shared phrase
+3:25 3:161  # same ending after a different start; same surah
+3:25 16:111  # same ending after a different start
+3:25 45:22  # same ending after a different start
+3:27 22:61  # shared phrase
+3:27 31:29  # shared phrase
+3:27 35:13  # same opening, then different
+3:27 57:6  # same opening, then different
+3:28 4:139  # shared phrase
+3:28 4:144  # shared phrase
+3:29 3:189  # same ending after a different start; same surah
+3:29 5:97  # shared phrase
+3:29 49:16  # shared phrase
+3:32 24:54  # same opening, then different
+3:37 3:165  # shared phrase; same surah
+3:37 19:2  # shared phrase; same story: Zakariyya and Maryam
+3:37 24:38  # same ending after a different start
+3:38 19:5  # shared phrase; same story: Zakariyya and Maryam
+3:39 3:45  # shared phrase; close together
+3:39 19:7  # shared phrase; same story: Zakariyya and Maryam
+3:40 19:8  # same opening, then different; same story: Zakariyya and Maryam
+3:40 19:20  # shared phrase; same story: Zakariyya and Maryam
+3:42 3:45  # same opening, then different; close together
+3:45 4:157  # shared phrase
+3:45 4:171  # shared phrase
+3:45 43:57  # shared phrase; same story: Isa speaks to his people
+3:46 5:110  # shared phrase; same story: Zakariyya and Maryam
+3:46 19:29  # shared phrase; same story: Zakariyya and Maryam
+3:47 19:8  # same opening, then different; same story: Zakariyya and Maryam
+3:47 19:20  # shared phrase; same story: Zakariyya and Maryam
+3:47 19:35  # same ending after a different start; same story: Zakariyya and Maryam
+3:47 40:68  # same ending after a different start
+3:48 5:110  # shared phrase; same story: Zakariyya and Maryam
+3:49 20:47  # shared phrase
+3:49 43:59  # shared phrase; same story: Isa speaks to his people
+3:50 5:46  # shared phrase
+3:50 43:63  # same ending after a different start; same story: Isa speaks to his people
+3:50 61:6  # shared phrase; same story: Isa speaks to his people
+3:51 36:61  # same ending after a different start
+3:51 43:61  # same ending after a different start; same story: Isa speaks to his people
+3:54 8:30  # same ending after a different start
+3:55 5:110  # same opening, then different; same story: Isa speaks to his people
+3:55 5:116  # same opening, then different; same story: Isa speaks to his people
+3:56 3:91  # same ending after a different start; same surah
+3:56 9:74  # shared phrase
+3:57 4:173  # same opening, then different
+3:57 30:15  # same opening, then different
+3:57 32:19  # same opening, then different
+3:57 45:30  # same opening, then different
+3:60 10:94  # same ending after a different start
+3:67 3:95  # same ending after a different start; same surah
+3:69 3:72  # shared phrase; close together
+3:69 4:113  # shared phrase
+3:73 5:54  # same ending after a different start
+3:73 57:29  # shared phrase
+3:74 57:29  # same ending after a different start
+3:74 62:4  # same ending after a different start
+3:75 3:78  # same ending after a different start; close together
+3:77 3:199  # shared phrase; same surah
+3:77 16:95  # shared phrase
+3:79 6:89  # shared phrase
+3:81 3:187  # same opening, then different; same surah
+3:82 3:94  # shared phrase; same surah
+3:83 13:15  # shared phrase
+3:84 4:163  # shared phrase
+3:89 5:34  # same opening, then different
+3:89 5:39  # same ending after a different start
+3:89 16:119  # same ending after a different start
+3:90 3:91  # same opening, then different; close together
+3:90 4:137  # same opening, then different
+3:91 47:34  # same opening, then different
+3:95 4:125  # shared phrase
+3:95 6:161  # same ending after a different start
+3:95 16:120  # same ending after a different start; same story: Ibrahim and the House
+3:95 16:123  # same ending after a different start; same story: Ibrahim and the House
+3:108 45:6  # same opening, then different
+3:109 3:129  # same opening, then different; same surah
+3:109 4:126  # same opening, then different
+3:109 57:5  # same ending after a different start
+3:110 3:114  # shared phrase; close together
+3:111 48:22  # shared phrase
+3:111 59:12  # same ending after a different start
+3:112 4:155  # shared phrase
+3:112 5:78  # same ending after a different start
+3:117 16:33  # same ending after a different start
+3:118 4:144  # same opening, then different
+3:124 3:125  # shared phrase; close together
+3:129 5:18  # shared phrase
+3:129 9:27  # same ending after a different start
+3:129 48:14  # almost the same, small change
+3:130 3:200  # same ending after a different start; same surah
+3:130 4:29  # same opening, then different
+3:132 24:56  # same ending after a different start
+3:133 57:21  # shared phrase
+3:137 12:109  # shared phrase
+3:137 30:9  # shared phrase
+3:137 35:44  # shared phrase
+3:137 40:21  # shared phrase
+3:137 40:82  # shared phrase
+3:137 43:25  # same ending after a different start
+3:137 47:10  # shared phrase
+3:139 47:35  # same opening, then different
+3:142 9:16  # same opening, then different
+3:144 5:75  # shared phrase
+3:145 3:148  # shared phrase; close together
+3:145 4:134  # shared phrase
+3:148 4:134  # shared phrase
+3:151 6:81  # shared phrase
+3:151 7:33  # shared phrase
+3:151 8:12  # shared phrase
+3:151 22:71  # shared phrase
+3:153 57:23  # shared phrase
+3:155 3:166  # shared phrase; same surah
+3:156 33:69  # same opening, then different
+3:161 45:22  # same ending after a different start
+3:162 3:197  # shared phrase; same surah
+3:162 8:16  # same ending after a different start
+3:162 9:73  # same ending after a different start
+3:162 66:9  # same ending after a different start
+3:171 3:174  # shared phrase; close together
+3:176 3:177  # shared phrase; close together
+3:176 5:41  # same ending after a different start
+3:179 8:37  # shared phrase
+3:181 4:155  # shared phrase
+3:181 58:1  # same opening, then different
+3:185 57:20  # same ending after a different start
+3:186 42:43  # same ending after a different start
+3:189 5:120  # almost the same, small change
+3:190 30:22  # shared phrase
+3:191 4:103  # shared phrase
+3:195 3:198  # shared phrase; close together
+3:195 5:12  # shared phrase
+3:195 64:9  # shared phrase
+3:196 40:4  # same ending after a different start
+3:197 13:18  # same ending after a different start
+3:198 5:119  # shared phrase
+3:198 9:89  # shared phrase
+3:198 39:20  # same opening, then different
+3:198 85:11  # shared phrase
+3:199 5:44  # shared phrase
+3:199 5:59  # shared phrase
+3:199 9:9  # shared phrase
+3:199 16:95  # shared phrase
+4:1 7:189  # shared phrase
+4:5 4:8  # same ending after a different start; close together
+4:7 4:32  # shared phrase; same surah
+4:7 4:33  # shared phrase; same surah
+4:11 4:12  # shared phrase; close together
+4:12 4:176  # shared phrase; same surah
+4:13 4:57  # shared phrase; same surah
+4:13 5:85  # shared phrase
+4:13 9:89  # same ending after a different start
+4:13 20:76  # shared phrase
+4:13 48:5  # same ending after a different start
+4:13 48:17  # shared phrase
+4:13 57:12  # same ending after a different start
+4:13 58:22  # shared phrase
+4:13 61:12  # same ending after a different start
+4:13 64:9  # same ending after a different start
+4:13 65:11  # shared phrase
+4:17 4:18  # shared phrase; close together
+4:17 6:54  # shared phrase
+4:17 16:119  # shared phrase
+4:18 5:106  # shared phrase
+4:18 17:10  # same ending after a different start
+4:18 23:99  # shared phrase
+4:19 65:1  # shared phrase
+4:21 33:7  # same ending after a different start
+4:22 17:32  # same ending after a different start
+4:24 5:5  # shared phrase
+4:25 5:5  # shared phrase
+4:30 4:56  # shared phrase; same surah
+4:32 4:34  # shared phrase; close together
+4:33 33:55  # same ending after a different start
+4:36 6:151  # shared phrase
+4:37 4:54  # shared phrase; same surah
+4:37 4:151  # same ending after a different start; same surah
+4:40 4:67  # same ending after a different start; same surah
+4:41 16:89  # shared phrase
+4:44 4:49  # same opening, then different; close together
+4:44 4:60  # same opening, then different; same surah
+4:46 4:155  # same ending after a different start; same surah
+4:51 4:60  # same opening, then different; close together
+4:52 4:88  # shared phrase; same surah
+4:55 10:40  # same opening, then different
+4:57 5:119  # shared phrase
+4:57 9:100  # shared phrase
+4:57 14:23  # shared phrase
+4:57 29:9  # same opening, then different
+4:57 29:58  # same opening, then different
+4:57 64:9  # shared phrase
+4:57 65:11  # shared phrase
+4:57 98:8  # shared phrase
+4:59 8:20  # same opening, then different
+4:59 47:33  # same opening, then different
+4:60 4:162  # shared phrase; same surah
+4:60 5:59  # shared phrase
+4:61 5:104  # same opening, then different
+4:61 63:5  # same opening, then different
+4:62 28:47  # shared phrase
+4:74 4:76  # shared phrase; close together
+4:77 14:44  # shared phrase
+4:77 63:10  # shared phrase
+4:81 33:3  # same ending after a different start
+4:81 33:48  # same ending after a different start
+4:82 47:24  # same opening, then different
+4:87 6:12  # shared phrase
+4:87 45:26  # shared phrase
+4:88 4:143  # same ending after a different start; same surah
+4:90 4:91  # shared phrase; close together
+4:92 5:89  # shared phrase
+4:92 58:4  # shared phrase
+4:93 48:6  # shared phrase
+4:96 4:106  # same ending after a different start; close together
+4:105 39:2  # same opening, then different
+4:106 4:110  # same ending after a different start; close together
+4:106 4:129  # same ending after a different start; same surah
+4:111 4:112  # same opening, then different; close together
+4:115 47:32  # shared phrase
+4:116 4:167  # same ending after a different start; same surah
+4:119 4:144  # shared phrase; same surah
+4:120 17:64  # same ending after a different start
+4:122 5:119  # shared phrase
+4:122 9:100  # shared phrase
+4:122 14:23  # shared phrase
+4:122 29:9  # same opening, then different
+4:122 29:58  # same opening, then different
+4:122 58:22  # shared phrase
+4:122 64:9  # shared phrase
+4:122 65:11  # shared phrase
+4:122 98:8  # shared phrase
+4:123 4:173  # same ending after a different start; same surah
+4:123 33:17  # same ending after a different start
+4:124 19:60  # shared phrase
+4:124 20:112  # same opening, then different
+4:124 21:94  # same opening, then different
+4:125 16:123  # shared phrase
+4:125 31:22  # shared phrase
+4:126 4:131  # same opening, then different; close together
+4:126 4:132  # same opening, then different; close together
+4:131 4:132  # same opening, then different; close together
+4:131 4:170  # shared phrase; same surah
+4:132 4:171  # same ending after a different start; same surah
+4:136 4:167  # same ending after a different start; same surah
+4:140 6:68  # shared phrase
+4:141 22:69  # shared phrase
+4:144 5:51  # same opening, then different
+4:144 5:57  # same opening, then different
+4:150 4:152  # shared phrase; close together
+4:151 4:161  # shared phrase; close together
+4:154 7:163  # shared phrase; same story: The covenant and the Sabbath
+4:154 33:7  # same ending after a different start
+4:155 5:13  # same opening, then different; same story: The covenant and the Sabbath
+4:157 53:28  # shared phrase
+4:158 4:165  # same ending after a different start; close together
+4:158 48:7  # same ending after a different start
+4:161 9:34  # same ending after a different start
+4:162 5:59  # shared phrase
+4:167 22:25  # same opening, then different
+4:167 47:1  # shared phrase
+4:167 47:32  # same opening, then different
+4:167 47:34  # same opening, then different
+4:169 72:23  # shared phrase
+4:170 4:174  # same opening, then different; close together
+4:170 48:4  # same ending after a different start
+4:171 5:75  # shared phrase
+4:173 30:15  # same opening, then different
+4:173 32:19  # same opening, then different
+4:173 33:17  # same ending after a different start
+4:173 45:30  # same opening, then different
+5:1 22:30  # shared phrase
+5:2 8:34  # shared phrase
+5:2 48:25  # shared phrase
+5:2 59:7  # same ending after a different start
+5:7 5:11  # shared phrase; close together
+5:7 5:20  # shared phrase; same surah
+5:8 59:18  # same ending after a different start
+5:9 11:11  # shared phrase
+5:9 22:50  # shared phrase
+5:9 24:55  # same opening, then different
+5:9 35:7  # shared phrase
+5:9 48:29  # same ending after a different start
+5:9 49:3  # same ending after a different start
+5:10 57:19  # same ending after a different start
+5:10 64:10  # same opening, then different
+5:11 33:9  # same opening, then different
+5:12 5:70  # same opening, then different; same surah
+5:12 48:17  # shared phrase
+5:12 60:1  # same ending after a different start
+5:12 64:9  # shared phrase
+5:12 66:8  # shared phrase
+5:14 5:64  # shared phrase; same surah
+5:16 14:1  # shared phrase
+5:17 5:18  # shared phrase; close together
+5:17 5:40  # same ending after a different start; same surah
+5:17 5:73  # same opening, then different; same surah
+5:17 5:120  # same ending after a different start; same surah
+5:17 48:11  # shared phrase
+5:18 48:14  # shared phrase
+5:20 14:6  # same opening, then different
+5:22 5:24  # same opening, then different; close together
+5:33 5:41  # same ending after a different start; close together
+5:33 5:64  # shared phrase; same surah
+5:33 7:124  # shared phrase
+5:33 20:71  # shared phrase
+5:33 26:49  # shared phrase
+5:33 59:3  # shared phrase
+5:34 5:39  # same ending after a different start; close together
+5:34 5:98  # same ending after a different start; same surah
+5:34 24:5  # same opening, then different
+5:39 9:102  # same ending after a different start
+5:39 24:5  # same ending after a different start
+5:40 9:116  # shared phrase
+5:40 57:2  # same ending after a different start
+5:40 59:6  # same ending after a different start
+5:40 85:9  # shared phrase
+5:43 24:47  # same ending after a different start
+5:45 5:47  # shared phrase; close together
+5:46 61:6  # shared phrase
+5:48 5:49  # shared phrase; close together
+5:48 5:105  # shared phrase; same surah
+5:48 35:31  # shared phrase
+5:51 5:57  # same opening, then different; close together
+5:51 5:67  # shared phrase; same surah
+5:51 9:23  # same opening, then different
+5:52 47:20  # shared phrase
+5:54 57:21  # shared phrase
+5:54 62:4  # shared phrase
+5:55 27:3  # shared phrase
+5:55 31:4  # shared phrase
+5:58 59:14  # same ending after a different start
+5:60 5:77  # same ending after a different start; same surah
+5:60 25:34  # shared phrase
+5:62 5:63  # shared phrase; close together
+5:65 7:96  # same opening, then different
+5:66 5:68  # shared phrase; close together
+5:66 29:55  # shared phrase
+5:67 5:68  # same ending after a different start; close together
+5:72 5:73  # same opening, then different; close together
+5:76 10:18  # shared phrase
+5:76 16:73  # shared phrase
+5:76 72:21  # shared phrase
+5:83 9:92  # shared phrase
+5:85 5:119  # shared phrase; same surah
+5:85 9:89  # shared phrase
+5:85 20:76  # shared phrase
+5:85 57:12  # shared phrase
+5:86 22:57  # same opening, then different
+5:86 57:19  # same ending after a different start
+5:86 64:10  # same opening, then different
+5:88 60:11  # same ending after a different start
+5:92 5:99  # shared phrase; close together
+5:92 24:54  # same ending after a different start
+5:97 49:16  # same ending after a different start
+5:97 58:7  # same ending after a different start
+5:98 8:25  # shared phrase
+5:99 24:29  # same ending after a different start
+5:104 63:5  # same opening, then different
+5:109 5:116  # same ending after a different start; close together
+5:110 5:116  # same opening, then different; close together
+5:112 5:114  # shared phrase; close together
+5:112 5:116  # same opening, then different; close together
+5:114 61:6  # shared phrase; same story: Isa speaks to his people
+5:119 9:72  # same ending after a different start
+5:119 9:89  # same ending after a different start
+5:119 9:100  # same ending after a different start
+5:119 58:22  # shared phrase
+5:119 64:9  # same ending after a different start
+5:119 65:11  # shared phrase
+5:119 85:11  # shared phrase
+5:119 98:8  # shared phrase
+5:120 57:2  # same ending after a different start
+5:120 67:1  # same ending after a different start
+5:120 85:9  # shared phrase
+6:4 15:81  # same ending after a different start
+6:4 26:5  # same ending after a different start
+6:5 6:10  # same ending after a different start; close together
+6:7 11:7  # same ending after a different start
+6:8 25:21  # shared phrase
+6:11 43:25  # same ending after a different start
+6:11 47:10  # shared phrase
+6:12 6:20  # same ending after a different start; close together
+6:12 45:26  # shared phrase
+6:15 26:135  # same ending after a different start
+6:16 40:9  # shared phrase
+6:21 7:37  # same opening, then different
+6:22 28:62  # same ending after a different start
+6:22 28:74  # same ending after a different start
+6:22 34:40  # same opening, then different
+6:24 16:87  # same ending after a different start
+6:25 7:146  # shared phrase
+6:27 6:30  # same opening, then different; close together
+6:30 46:34  # same ending after a different start
+6:31 10:45  # shared phrase
+6:31 16:25  # same ending after a different start
+6:34 35:4  # shared phrase
+6:37 10:20  # same opening, then different
+6:37 13:27  # shared phrase
+6:37 29:50  # same opening, then different
+6:40 10:50  # same opening, then different
+6:40 12:107  # shared phrase
+6:42 16:63  # shared phrase
+6:46 6:65  # shared phrase; same surah
+6:46 28:71  # same opening, then different
+6:46 28:72  # same opening, then different
+6:47 10:50  # same opening, then different
+6:48 7:35  # same ending after a different start
+6:50 10:15  # shared phrase
+6:50 13:16  # shared phrase
+6:50 46:9  # shared phrase
+6:54 7:153  # same ending after a different start
+6:54 16:119  # same ending after a different start
+6:57 6:58  # shared phrase; close together
+6:61 23:99  # shared phrase
+6:62 10:30  # shared phrase
+6:63 10:22  # same ending after a different start
+6:65 29:55  # shared phrase
+6:70 7:51  # shared phrase
+6:70 10:4  # same ending after a different start
+6:73 11:7  # same opening, then different
+6:74 19:42  # same opening, then different; same story: Ibrahim, his father and the idols
+6:76 6:77  # shared phrase; close together
+6:76 6:78  # shared phrase; close together
+6:77 6:78  # same opening, then different; close together
+6:80 7:89  # shared phrase
+6:81 7:33  # shared phrase
+6:83 12:76  # shared phrase
+6:84 19:49  # shared phrase
+6:84 19:53  # same opening, then different; same story: Ayyub, Yunus and other prophets
+6:84 21:83  # shared phrase; same story: Ayyub, Yunus and other prophets
+6:86 21:85  # shared phrase; same story: Ayyub, Yunus and other prophets
+6:86 38:48  # shared phrase; same story: Ayyub, Yunus and other prophets
+6:87 16:121  # same ending after a different start
+6:88 39:23  # shared phrase
+6:88 42:52  # shared phrase
+6:89 45:16  # shared phrase
+6:90 12:104  # shared phrase
+6:90 42:23  # same opening, then different
+6:91 22:74  # same opening, then different
+6:92 42:7  # shared phrase
+6:93 10:17  # same opening, then different
+6:93 46:20  # shared phrase
+6:94 18:48  # shared phrase
+6:96 36:38  # same ending after a different start
+6:96 41:12  # same ending after a different start
+6:96 55:5  # shared phrase
+6:97 6:98  # same opening, then different; close together
+6:97 6:126  # shared phrase; same surah
+6:97 25:47  # same opening, then different
+6:97 27:63  # shared phrase
+6:98 6:126  # shared phrase; same surah
+6:99 16:10  # shared phrase
+6:99 20:53  # shared phrase
+6:99 35:27  # shared phrase
+6:101 6:102  # shared phrase; close together
+6:101 25:2  # shared phrase
+6:102 6:106  # shared phrase; close together
+6:103 67:14  # same ending after a different start
+6:104 10:108  # shared phrase
+6:106 33:2  # same opening, then different
+6:107 42:6  # same ending after a different start
+6:108 6:164  # shared phrase; same surah
+6:108 39:7  # shared phrase
+6:110 7:186  # same ending after a different start
+6:116 6:148  # same ending after a different start; same surah
+6:117 53:30  # shared phrase
+6:118 6:119  # shared phrase; close together
+6:118 6:121  # shared phrase; close together
+6:125 39:22  # shared phrase
+6:130 7:37  # same ending after a different start
+6:130 55:33  # same opening, then different
+6:135 11:121  # shared phrase
+6:135 28:37  # same ending after a different start
+6:141 7:31  # same ending after a different start
+6:143 6:144  # shared phrase; close together
+6:144 61:7  # same ending after a different start
+6:146 16:118  # same opening, then different
+6:148 10:66  # same ending after a different start
+6:151 7:33  # shared phrase
+6:151 17:33  # shared phrase
+6:152 7:42  # shared phrase
+6:152 11:85  # shared phrase
+6:152 23:62  # shared phrase
+6:154 12:111  # shared phrase
+6:160 40:40  # shared phrase
+6:161 16:123  # same ending after a different start
+6:163 39:12  # same ending after a different start
+6:164 7:140  # same opening, then different
+6:164 53:38  # shared phrase
+6:165 7:167  # same ending after a different start
+6:165 43:32  # shared phrase
+7:9 101:8  # shared phrase
+7:18 15:43  # shared phrase; same story: Adam and Iblis
+7:18 17:63  # shared phrase; same story: Adam and Iblis
+7:18 32:13  # shared phrase
+7:20 7:22  # shared phrase; close together
+7:22 20:121  # shared phrase; same story: Adam and Iblis
+7:23 11:47  # same ending after a different start
+7:24 20:123  # same opening, then different; same story: Adam and Iblis
+7:29 40:65  # shared phrase
+7:32 40:51  # shared phrase
+7:33 22:71  # shared phrase
+7:35 7:49  # shared phrase; same surah
+7:36 7:40  # shared phrase; close together
+7:36 7:42  # same ending after a different start; close together
+7:36 64:10  # shared phrase
+7:37 29:68  # same opening, then different
+7:38 41:25  # shared phrase
+7:38 46:18  # shared phrase
+7:42 10:26  # same ending after a different start
+7:42 11:23  # same ending after a different start
+7:42 23:62  # shared phrase
+7:43 15:47  # same opening, then different
+7:45 14:3  # shared phrase
+7:46 7:50  # shared phrase; close together
+7:49 43:68  # same ending after a different start
+7:51 45:34  # shared phrase
+7:51 45:35  # shared phrase
+7:54 13:2  # shared phrase
+7:54 13:3  # shared phrase
+7:56 7:85  # shared phrase; same surah
+7:57 14:32  # shared phrase
+7:57 35:9  # shared phrase
+7:59 7:65  # shared phrase; close together
+7:59 7:73  # shared phrase; same surah
+7:59 7:85  # shared phrase; same surah
+7:59 11:50  # shared phrase; same story: Prophets speaking to their peoples
+7:59 11:61  # shared phrase; same story: Prophets speaking to their peoples
+7:59 11:84  # shared phrase; same story: Prophets speaking to their peoples
+7:59 23:32  # shared phrase; same story: Prophets speaking to their peoples
+7:59 26:135  # same ending after a different start; same story: Prophets speaking to their peoples
+7:59 29:14  # same opening, then different; same story: Nuh and his people
+7:59 46:21  # same ending after a different start
+7:59 71:1  # shared phrase; same story: Nuh and his people
+7:60 7:109  # same opening, then different; same surah
+7:62 7:79  # shared phrase; same surah
+7:62 7:93  # shared phrase; same surah
+7:62 11:34  # shared phrase; same story: Nuh and his people
+7:64 11:58  # shared phrase; same story: Prophets speaking to their peoples
+7:64 21:77  # shared phrase; same story: Nuh and his people
+7:65 7:73  # shared phrase; close together
+7:65 11:61  # shared phrase; same story: Prophets speaking to their peoples
+7:65 11:84  # shared phrase; same story: Prophets speaking to their peoples
+7:65 23:23  # almost the same, small change; same story: Prophets speaking to their peoples
+7:65 23:32  # same ending after a different start; same story: Hud and Ad
+7:68 7:79  # shared phrase; same surah
+7:68 7:93  # shared phrase; same surah
+7:70 7:77  # shared phrase; close together
+7:70 7:106  # same ending after a different start; same surah
+7:70 11:32  # same ending after a different start; same story: Prophets speaking to their peoples
+7:70 26:154  # same ending after a different start; same story: Prophets speaking to their peoples
+7:73 11:50  # shared phrase; same story: Prophets speaking to their peoples
+7:73 23:23  # shared phrase; same story: Prophets speaking to their peoples
+7:73 23:32  # shared phrase; same story: Prophets speaking to their peoples
+7:73 26:156  # shared phrase; same story: Salih and Thamud
+7:73 27:45  # shared phrase; same story: Salih and Thamud
+7:74 11:85  # same ending after a different start; same story: Prophets speaking to their peoples
+7:74 15:82  # shared phrase; same story: Salih and Thamud
+7:74 26:149  # shared phrase; same story: Salih and Thamud
+7:74 26:183  # same ending after a different start; same story: Prophets speaking to their peoples
+7:74 29:36  # same ending after a different start; same story: Prophets speaking to their peoples
+7:75 7:90  # same opening, then different; same surah
+7:75 23:33  # same opening, then different; same story: Prophets speaking to their peoples
+7:77 11:32  # shared phrase; same story: Prophets speaking to their peoples
+7:77 51:44  # shared phrase; same story: Salih and Thamud
+7:81 36:19  # same ending after a different start
+7:83 15:60  # same ending after a different start; same story: Lut and his people
+7:83 29:32  # same ending after a different start; same story: Lut and his people
+7:83 29:33  # same ending after a different start; same story: Lut and his people
+7:84 7:86  # shared phrase; close together
+7:84 7:103  # shared phrase; same surah
+7:84 27:69  # same ending after a different start
+7:85 11:50  # shared phrase; same story: Prophets speaking to their peoples
+7:85 23:23  # shared phrase; same story: Prophets speaking to their peoples
+7:85 23:32  # shared phrase; same story: Prophets speaking to their peoples
+7:85 26:183  # shared phrase; same story: Shuayb and Madyan
+7:87 12:80  # same ending after a different start
+7:88 7:90  # same opening, then different; close together
+7:88 14:13  # shared phrase; same story: Prophets speaking to their peoples
+7:90 23:34  # same ending after a different start; same story: Prophets speaking to their peoples
+7:92 11:68  # shared phrase; same story: Prophets speaking to their peoples
+7:92 11:95  # shared phrase; same story: Shuayb and Madyan
+7:94 34:34  # same opening, then different
+7:97 7:98  # almost the same, small change; close together
+7:100 9:87  # shared phrase
+7:100 63:3  # shared phrase
+7:101 10:13  # shared phrase
+7:101 20:99  # shared phrase
+7:101 30:59  # shared phrase
+7:103 28:36  # shared phrase; same story: Musa, Pharaoh and the magicians
+7:103 40:24  # shared phrase; same story: Musa, Pharaoh and the magicians
+7:103 43:46  # shared phrase; same story: Musa, Pharaoh and the magicians
+7:104 26:16  # same ending after a different start
+7:104 26:23  # same ending after a different start; same story: Musa, Pharaoh and the magicians
+7:104 40:27  # same opening, then different; same story: Musa, Pharaoh and the magicians
+7:104 43:46  # same ending after a different start; same story: Musa, Pharaoh and the magicians
+7:105 20:47  # shared phrase
+7:105 40:28  # shared phrase; same story: Musa, Pharaoh and the magicians
+7:107 7:117  # shared phrase; close together
+7:107 26:45  # shared phrase; same story: Musa, Pharaoh and the magicians
+7:109 10:76  # shared phrase; same story: Musa, Pharaoh and the magicians
+7:109 10:79  # same ending after a different start; same story: Musa, Pharaoh and the magicians
+7:110 20:63  # shared phrase; same story: Musa, Pharaoh and the magicians
+7:111 26:53  # same ending after a different start
+7:112 10:79  # almost the same, small change; same story: Musa, Pharaoh and the magicians
+7:113 26:40  # shared phrase; same story: Musa, Pharaoh and the magicians
+7:115 26:43  # shared phrase; same story: Musa, Pharaoh and the magicians
+7:117 10:87  # same opening, then different; same story: Musa, Pharaoh and the magicians
+7:117 20:69  # shared phrase; same story: Musa, Pharaoh and the magicians
+7:117 26:32  # shared phrase; same story: Musa, Pharaoh and the magicians
+7:117 26:63  # same opening, then different
+7:122 37:120  # same ending after a different start
+7:124 20:71  # shared phrase; same story: Musa, Pharaoh and the magicians
+7:124 26:49  # same ending after a different start; same story: Musa, Pharaoh and the magicians
+7:125 43:14  # almost the same, small change
+7:126 85:8  # same opening, then different
+7:127 7:141  # shared phrase; same surah
+7:129 10:14  # same ending after a different start
+7:131 7:187  # same ending after a different start; same surah
+7:131 27:47  # shared phrase
+7:134 7:135  # shared phrase; close together
+7:134 43:49  # shared phrase
+7:136 7:146  # same ending after a different start; close together
+7:136 20:78  # shared phrase; same story: The sea is parted and Pharaoh drowns
+7:136 43:55  # shared phrase; same story: The sea is parted and Pharaoh drowns
+7:137 20:79  # shared phrase; same story: The sea is parted and Pharaoh drowns
+7:137 26:59  # shared phrase; same story: The sea is parted and Pharaoh drowns
+7:137 44:28  # shared phrase; same story: The sea is parted and Pharaoh drowns
+7:138 20:80  # shared phrase; same story: The sea is parted and Pharaoh drowns
+7:138 44:30  # shared phrase; same story: The sea is parted and Pharaoh drowns
+7:140 44:32  # same ending after a different start; same story: The sea is parted and Pharaoh drowns
+7:147 34:33  # same ending after a different start
+7:148 20:88  # shared phrase; same story: The calf and the appointment at the mountain
+7:151 21:83  # same ending after a different start
+7:151 23:118  # same opening, then different
+7:151 38:35  # same opening, then different
+7:153 16:110  # same ending after a different start
+7:153 16:119  # same ending after a different start
+7:153 24:5  # same ending after a different start
+7:155 23:109  # shared phrase
+7:158 35:3  # shared phrase
+7:158 44:8  # shared phrase
+7:160 16:118  # same ending after a different start
+7:160 20:80  # shared phrase; same story: Bani Israil in the desert and the town
+7:160 20:81  # shared phrase; same story: Bani Israil in the desert and the town
+7:164 17:58  # shared phrase
+7:169 19:59  # same opening, then different
+7:179 7:195  # shared phrase; same surah
+7:179 22:46  # shared phrase
+7:179 25:44  # shared phrase
+7:182 68:44  # same ending after a different start
+7:183 68:45 n  # same wording
+7:184 34:46  # shared phrase
+7:187 33:63  # shared phrase
+7:187 79:42  # same opening, then different
+7:191 16:20  # same ending after a different start
+7:191 25:3  # shared phrase
+7:192 7:197  # same ending after a different start; close together
+7:193 7:198  # same opening, then different; close together
+7:195 22:46  # shared phrase
+7:197 21:43  # shared phrase
+7:203 33:2  # shared phrase
+7:206 21:19  # shared phrase
+8:3 22:35  # same ending after a different start
+8:3 42:38  # same ending after a different start
+8:4 8:74  # same ending after a different start; same surah
+8:8 10:82  # same ending after a different start
+8:13 8:25  # same ending after a different start; same surah
+8:13 8:52  # same ending after a different start; same surah
+8:20 47:33  # same opening, then different
+8:25 8:52  # same ending after a different start; same surah
+8:28 64:15  # almost the same, small change
+8:31 68:15  # same opening, then different
+8:31 83:13  # same opening, then different
+8:34 48:25  # shared phrase
+8:41 59:7  # shared phrase
+8:42 8:44  # shared phrase; close together
+8:45 62:10  # same ending after a different start
+8:49 33:60  # shared phrase
+8:50 47:27  # shared phrase
+8:52 40:22  # same ending after a different start
+8:65 8:66  # shared phrase; close together
+8:72 49:15  # shared phrase
+8:74 22:50  # same ending after a different start
+8:74 34:4  # same ending after a different start
+8:75 33:6  # shared phrase
+9:2 9:3  # shared phrase; close together
+9:8 9:10  # shared phrase; close together
+9:9 63:2  # same ending after a different start
+9:11 9:18  # shared phrase; close together
+9:13 33:37  # shared phrase
+9:15 9:27  # shared phrase; same surah
+9:19 9:20  # shared phrase; close together
+9:19 9:44  # shared phrase; same surah
+9:20 61:11  # shared phrase
+9:25 9:118  # shared phrase; same surah
+9:30 63:4  # same ending after a different start
+9:38 13:26  # shared phrase
+9:41 61:11  # same ending after a different start
+9:44 9:81  # shared phrase; same surah
+9:63 72:23  # shared phrase
+9:67 9:71  # shared phrase; close together
+9:69 30:9  # shared phrase
+9:69 35:44  # shared phrase
+9:70 22:42  # shared phrase; same story: Peoples who were destroyed
+9:70 29:40  # same ending after a different start; same story: Peoples who were destroyed
+9:70 30:9  # same ending after a different start
+9:70 38:12  # shared phrase; same story: Peoples who were destroyed
+9:70 64:5  # same opening, then different
+9:71 22:41  # shared phrase
+9:71 24:56  # shared phrase
+9:71 31:17  # shared phrase
+9:71 33:33  # shared phrase
+9:71 58:13  # shared phrase
+9:72 9:89  # same ending after a different start; same surah
+9:72 9:100  # same ending after a different start; same surah
+9:72 48:5  # same ending after a different start
+9:72 61:12  # same ending after a different start
+9:78 9:104  # same opening, then different; same surah
+9:78 22:70  # same opening, then different
+9:80 63:6  # same ending after a different start
+9:89 9:100  # same ending after a different start; same surah
+9:89 20:76  # shared phrase
+9:89 57:12  # same ending after a different start
+9:89 61:12  # same ending after a different start
+9:89 85:11  # shared phrase
+9:94 62:8  # same ending after a different start
+9:98 9:99  # same opening, then different; close together
+9:100 61:12  # same ending after a different start
+9:100 64:9  # same ending after a different start
+9:100 98:8  # shared phrase
+9:104 42:25  # shared phrase
+9:105 62:8  # same ending after a different start
+9:116 29:22  # same ending after a different start
+9:116 42:31  # same ending after a different start
+9:116 57:2  # shared phrase
+9:120 11:115  # same ending after a different start
+9:120 12:90  # same ending after a different start
+9:129 13:30  # shared phrase
+9:129 27:26  # same ending after a different start
+9:129 64:13  # shared phrase
+10:3 13:2  # shared phrase
+10:4 10:34  # shared phrase; same surah
+10:4 27:64  # shared phrase
+10:4 30:27  # shared phrase
+10:4 30:45  # shared phrase
+10:4 34:4  # shared phrase
+10:5 17:12  # shared phrase
+10:5 36:39  # shared phrase
+10:6 45:5  # shared phrase
+10:9 22:14  # shared phrase
+10:9 85:11  # same opening, then different
+10:15 46:9  # shared phrase
+10:17 10:69  # shared phrase; same surah
+10:17 11:18  # same opening, then different
+10:17 29:68  # same opening, then different
+10:17 61:7  # same opening, then different
+10:18 22:12  # shared phrase
+10:18 25:55  # same opening, then different
+10:21 11:10  # shared phrase
+10:22 29:65  # shared phrase
+10:22 31:32  # shared phrase
+10:23 10:70  # shared phrase; same surah
+10:23 29:8  # same ending after a different start
+10:23 31:15  # same ending after a different start
+10:24 18:45  # shared phrase
+10:25 24:46  # same ending after a different start
+10:26 10:27  # same ending after a different start; close together
+10:26 11:23  # same ending after a different start
+10:28 34:40  # same opening, then different
+10:31 34:24  # same opening, then different
+10:33 10:96  # same ending after a different start; same surah
+10:34 10:35  # same opening, then different; close together
+10:34 27:64  # shared phrase
+10:34 30:11  # shared phrase
+10:36 53:28  # shared phrase
+10:37 32:2  # same ending after a different start
+10:39 10:73  # shared phrase; same surah
+10:39 28:40  # same ending after a different start
+10:42 10:43  # same opening, then different; close together
+10:45 46:35  # shared phrase
+10:47 10:49  # shared phrase; close together
+10:47 10:54  # same ending after a different start; close together
+10:54 39:47  # same opening, then different
+10:55 10:60  # shared phrase; close together
+10:55 10:66  # same opening, then different; same surah
+10:55 24:64  # same opening, then different
+10:60 10:69  # shared phrase; close together
+10:62 46:13  # same ending after a different start
+10:63 12:57  # same ending after a different start
+10:63 43:69  # same opening, then different
+10:67 30:23  # same ending after a different start
+10:72 11:29  # shared phrase; same story: Nuh and his people
+10:72 26:109  # shared phrase; same story: Nuh and his people
+10:72 34:47  # shared phrase
+10:73 26:119  # shared phrase; same story: Nuh and his people
+10:73 37:73  # same ending after a different start
+10:74 10:75  # same opening, then different; close together
+10:74 30:47  # shared phrase
+10:75 23:46  # shared phrase; same story: Musa, Pharaoh and the magicians
+10:75 40:24  # shared phrase; same story: Musa, Pharaoh and the magicians
+10:75 43:46  # shared phrase; same story: Musa, Pharaoh and the magicians
+10:76 26:34  # shared phrase; same story: Musa, Pharaoh and the magicians
+10:76 28:36  # same opening, then different; same story: Musa, Pharaoh and the magicians
+10:76 43:30  # same opening, then different
+10:76 43:47  # same opening, then different; same story: Musa, Pharaoh and the magicians
+10:77 20:69  # shared phrase; same story: Musa, Pharaoh and the magicians
+10:77 28:37  # same opening, then different; same story: Musa, Pharaoh and the magicians
+10:79 26:37  # shared phrase; same story: Musa, Pharaoh and the magicians
+10:79 28:38  # same opening, then different; same story: Musa, Pharaoh and the magicians
+10:80 20:61  # shared phrase; same story: Musa, Pharaoh and the magicians
+10:81 26:45  # shared phrase; same story: Musa, Pharaoh and the magicians
+10:90 20:78  # shared phrase; same story: The sea is parted and Pharaoh drowns
+10:97 26:201  # same ending after a different start
+10:98 37:148  # same ending after a different start; same story: Ayyub, Yunus and other prophets
+10:98 41:16  # shared phrase
+10:105 30:30  # shared phrase
+10:107 30:48  # shared phrase
+10:108 17:15  # shared phrase
+10:108 27:92  # shared phrase
+10:109 12:80  # same ending after a different start
+11:2 11:26  # shared phrase; same surah
+11:3 11:26  # shared phrase; same surah
+11:3 11:52  # shared phrase; same surah
+11:3 11:90  # shared phrase; same surah
+11:7 18:7  # shared phrase
+11:7 67:2  # shared phrase
+11:8 16:34  # same ending after a different start
+11:8 39:48  # same ending after a different start
+11:8 40:83  # same ending after a different start
+11:8 45:33  # same ending after a different start
+11:9 42:48  # shared phrase
+11:11 34:4  # shared phrase
+11:11 35:7  # same ending after a different start
+11:11 67:12  # same ending after a different start
+11:13 11:35  # same opening, then different; same surah
+11:15 33:28  # shared phrase
+11:17 46:12  # shared phrase
+11:17 47:14  # same opening, then different
+11:19 14:3  # shared phrase
+11:19 41:7  # same ending after a different start
+11:22 27:5  # same ending after a different start
+11:25 29:14  # same opening, then different; same story: Nuh and his people
+11:25 71:1  # shared phrase; same story: Nuh and his people
+11:25 71:2  # same ending after a different start; same story: Nuh and his people
+11:26 26:135  # shared phrase; same story: Prophets speaking to their peoples
+11:29 26:114  # shared phrase; same story: Nuh and his people
+11:29 46:23  # same ending after a different start
+11:30 11:63  # shared phrase; same surah
+11:32 46:22  # same ending after a different start
+11:35 46:8  # same opening, then different
+11:39 11:93  # shared phrase; same surah
+11:44 23:41  # same ending after a different start; same story: Prophets speaking to their peoples
+11:46 11:47  # shared phrase; close together
+11:46 17:36  # shared phrase
+11:47 40:42  # shared phrase
+11:50 11:61  # shared phrase; same surah
+11:50 11:84  # shared phrase; same surah
+11:50 23:23  # shared phrase; same story: Prophets speaking to their peoples
+11:50 23:32  # shared phrase; same story: Hud and Ad
+11:51 26:109  # shared phrase; same story: Prophets speaking to their peoples
+11:51 26:127  # shared phrase; same story: Hud and Ad
+11:51 26:145  # shared phrase; same story: Prophets speaking to their peoples
+11:51 26:164  # shared phrase; same story: Prophets speaking to their peoples
+11:51 26:180  # shared phrase; same story: Prophets speaking to their peoples
+11:52 11:90  # shared phrase; same surah
+11:59 14:15  # same ending after a different start; same story: Prophets speaking to their peoples
+11:60 11:68  # shared phrase; close together
+11:60 11:95  # shared phrase; same surah
+11:60 28:42  # same opening, then different
+11:61 11:90  # shared phrase; same surah
+11:61 23:23  # shared phrase; same story: Prophets speaking to their peoples
+11:61 23:32  # shared phrase; same story: Prophets speaking to their peoples
+11:61 27:45  # shared phrase; same story: Salih and Thamud
+11:62 11:87  # shared phrase; same surah
+11:63 11:88  # same opening, then different; same surah
+11:64 26:156  # shared phrase; same story: Salih and Thamud
+11:64 91:13  # shared phrase; same story: Salih and Thamud
+11:65 91:14  # shared phrase; same story: Salih and Thamud
+11:66 11:94  # same opening, then different; same surah
+11:67 15:83  # shared phrase; same story: Salih and Thamud
+11:67 29:37  # same ending after a different start; same story: Prophets speaking to their peoples
+11:69 15:52  # shared phrase; same story: Ibrahim's guests
+11:69 51:25  # shared phrase; same story: Ibrahim's guests
+11:70 15:58  # shared phrase; same story: Ibrahim's guests
+11:70 51:32  # shared phrase; same story: Ibrahim's guests
+11:72 51:29  # shared phrase; same story: Ibrahim's guests
+11:78 15:69  # shared phrase; same story: Lut and his people
+11:82 27:58  # shared phrase; same story: Lut and his people
+11:82 51:33  # shared phrase; same story: Lut and his people
+11:83 51:34  # same opening, then different; same story: Lut and his people
+11:84 23:23  # shared phrase; same story: Prophets speaking to their peoples
+11:84 23:32  # shared phrase; same story: Prophets speaking to their peoples
+11:85 29:36  # same ending after a different start; same story: Shuayb and Madyan
+11:93 11:121  # shared phrase; same surah
+11:94 29:37  # same ending after a different start; same story: Shuayb and Madyan
+11:96 28:36  # shared phrase; same story: Musa, Pharaoh and the magicians
+11:97 23:46  # same opening, then different; same story: Musa, Pharaoh and the magicians
+11:99 28:42  # same opening, then different; same story: Musa, Pharaoh and the magicians
+11:107 11:108  # shared phrase; close together
+11:115 12:90  # same ending after a different start
+11:119 32:13  # same ending after a different start
+11:121 39:39  # shared phrase
+11:122 32:30  # almost the same, small change
+11:123 16:77  # same opening, then different
+12:1 27:1  # same ending after a different start
+12:4 12:8  # same opening, then different; close together
+12:5 17:53  # same ending after a different start
+12:8 12:14  # shared phrase; close together
+12:10 12:15  # shared phrase; close together
+12:21 28:9  # shared phrase
+12:25 12:28  # shared phrase; close together
+12:26 12:27  # shared phrase; close together
+12:26 12:28  # shared phrase; close together
+12:27 12:28  # shared phrase; close together
+12:29 12:97  # shared phrase; same surah
+12:30 12:51  # shared phrase; same surah
+12:36 12:41  # shared phrase; close together
+12:38 12:40  # shared phrase; close together
+12:38 12:68  # shared phrase; same surah
+12:38 27:73  # same ending after a different start
+12:38 40:61  # same ending after a different start
+12:40 12:68  # same ending after a different start; same surah
+12:43 12:46  # shared phrase; close together
+12:43 27:32  # shared phrase
+12:48 12:49  # same opening, then different; close together
+12:50 12:54  # same opening, then different; close together
+12:56 12:90  # same ending after a different start; same surah
+12:56 39:74  # shared phrase
+12:59 12:70  # same opening, then different; same surah
+12:63 12:81  # shared phrase; same surah
+12:64 12:92  # same ending after a different start; same surah
+12:67 12:68  # shared phrase; close together
+12:69 12:99  # same opening, then different; same surah
+12:86 12:96  # same ending after a different start; close together
+12:93 12:96  # shared phrase; close together
+12:104 26:109  # almost the same, small change
+12:104 26:127  # almost the same, small change
+12:104 26:145  # almost the same, small change
+12:104 26:164  # almost the same, small change
+12:104 26:180  # almost the same, small change
+12:104 38:87  # same ending after a different start
+12:104 68:52  # same ending after a different start
+12:104 81:27  # same ending after a different start
+12:107 43:66  # same ending after a different start
+12:109 16:36  # shared phrase
+12:109 27:69  # shared phrase
+12:109 35:44  # shared phrase
+12:109 40:21  # shared phrase
+12:109 40:82  # shared phrase
+12:109 47:10  # shared phrase
+13:1 16:38  # shared phrase
+13:2 31:10  # shared phrase
+13:2 31:29  # shared phrase
+13:2 35:13  # shared phrase
+13:2 39:5  # shared phrase
+13:3 16:11  # same ending after a different start
+13:4 16:71  # shared phrase
+13:5 32:10  # shared phrase
+13:5 34:7  # shared phrase
+13:6 27:46  # shared phrase
+13:7 25:32  # same opening, then different
+13:9 23:92  # same opening, then different
+13:9 32:6  # shared phrase
+13:9 64:18  # same opening, then different
+13:12 30:24  # shared phrase
+13:14 40:50  # same ending after a different start
+13:19 39:9  # same ending after a different start
+13:20 16:91  # shared phrase
+13:21 13:25  # shared phrase; close together
+13:22 13:24  # same ending after a different start; close together
+13:22 28:54  # shared phrase
+13:23 16:31  # same opening, then different
+13:23 35:33  # same opening, then different
+13:24 13:42  # same ending after a different start; same surah
+13:25 40:52  # same ending after a different start
+13:27 25:32  # same opening, then different
+13:27 35:8  # shared phrase
+13:27 42:13  # same ending after a different start
+13:29 31:8  # shared phrase
+13:34 39:26  # shared phrase
+13:34 41:16  # shared phrase
+13:35 47:15  # same opening, then different
+13:41 21:44  # shared phrase
+13:42 16:26  # same opening, then different
+14:1 14:5  # shared phrase; close together
+14:1 34:6  # same ending after a different start
+14:2 34:1  # shared phrase
+14:2 42:53  # shared phrase
+14:3 16:107  # shared phrase
+14:4 74:31  # shared phrase
+14:5 31:31  # same ending after a different start
+14:5 34:19  # same ending after a different start
+14:5 42:33  # same ending after a different start
+14:6 28:4  # shared phrase
+14:9 22:42  # shared phrase
+14:9 64:5  # same opening, then different
+14:10 14:11  # shared phrase; close together
+14:10 23:24  # shared phrase; same story: Prophets speaking to their peoples
+14:10 34:43  # shared phrase
+14:10 36:15  # shared phrase
+14:10 71:4  # shared phrase
+14:11 58:10  # same ending after a different start
+14:19 35:16  # same ending after a different start
+14:20 35:17 n  # same wording
+14:23 22:14  # shared phrase
+14:23 22:23  # shared phrase
+14:23 29:58  # shared phrase
+14:23 47:12  # shared phrase
+14:24 14:26  # shared phrase; close together
+14:29 38:56  # almost the same, small change
+14:30 39:8  # shared phrase
+14:32 14:33  # shared phrase; close together
+14:32 20:53  # shared phrase
+14:32 22:65  # shared phrase
+14:32 27:60  # shared phrase
+14:32 31:31  # shared phrase
+14:32 35:27  # shared phrase
+14:33 16:12  # same opening, then different
+14:41 71:28  # same opening, then different
+14:44 63:10  # shared phrase
+14:49 38:38  # same ending after a different start
+14:51 40:17  # almost the same, small change
+15:1 26:2  # almost the same, small change
+15:1 28:2  # almost the same, small change
+15:7 26:31  # same ending after a different start
+15:17 37:7  # shared phrase
+15:26 15:28  # same ending after a different start; close together
+15:26 15:33  # same ending after a different start; close together
+15:26 23:12  # same opening, then different
+15:26 55:14  # shared phrase
+15:28 15:33  # same ending after a different start; close together
+15:29 32:9  # shared phrase
+15:40 37:40  # almost the same, small change
+15:40 37:74  # almost the same, small change
+15:40 37:128  # almost the same, small change
+15:40 37:160  # almost the same, small change
+15:40 37:169  # shared phrase
+15:41 36:61  # shared phrase
+15:42 17:65  # same opening, then different; same story: Adam and Iblis
+15:43 38:85  # shared phrase; same story: Adam and Iblis
+15:45 51:15 n  # same wording
+15:46 50:34  # same opening, then different
+15:48 35:35  # shared phrase
+15:51 51:24  # shared phrase; same story: Ibrahim's guests
+15:53 51:28  # same ending after a different start; same story: Ibrahim's guests
+15:59 37:134  # shared phrase; same story: Lut and his people
+15:59 54:34  # shared phrase; same story: Lut and his people
+15:60 29:32  # same ending after a different start; same story: Lut and his people
+15:60 37:135  # shared phrase; same story: Lut and his people
+15:73 15:83  # same opening, then different; close together
+15:74 26:173  # shared phrase; same story: Lut and his people
+15:75 15:77  # almost the same, small change; close together
+15:77 26:8  # almost the same, small change
+15:77 29:44  # same ending after a different start
+15:78 26:176  # shared phrase; same story: Shuayb and Madyan
+15:81 36:46  # same ending after a different start
+15:84 26:207  # almost the same, small change
+15:84 40:82  # same ending after a different start
+15:85 21:16  # same opening, then different
+15:85 30:8  # shared phrase
+15:85 44:38  # same opening, then different
+15:85 46:3  # same opening, then different
+15:89 26:115  # same ending after a different start
+15:96 50:26  # same opening, then different
+16:1 16:3  # same ending after a different start; close together
+16:2 21:25  # shared phrase
+16:4 76:2  # shared phrase
+16:11 16:13  # shared phrase; close together
+16:12 16:13  # shared phrase; close together
+16:12 21:33  # shared phrase
+16:12 41:37  # shared phrase
+16:13 30:22  # shared phrase
+16:14 28:73  # same ending after a different start
+16:14 30:46  # same ending after a different start
+16:14 45:12  # same ending after a different start
+16:15 21:31  # same ending after a different start
+16:19 16:23  # shared phrase; close together
+16:19 64:4  # shared phrase
+16:20 25:3  # shared phrase
+16:21 27:65  # same ending after a different start
+16:24 16:30  # shared phrase; close together
+16:26 16:45  # same ending after a different start; same surah
+16:26 39:25  # same ending after a different start
+16:27 28:62  # shared phrase
+16:27 28:74  # shared phrase
+16:30 16:41  # shared phrase; same surah
+16:31 20:76  # same opening, then different
+16:31 35:33  # same opening, then different
+16:33 16:118  # same ending after a different start; same surah
+16:34 40:83  # same ending after a different start
+16:34 46:26  # same ending after a different start
+16:35 24:54  # same ending after a different start
+16:35 29:18  # same ending after a different start
+16:36 35:44  # shared phrase
+16:36 40:21  # shared phrase
+16:36 40:82  # shared phrase
+16:36 43:25  # same ending after a different start
+16:36 47:10  # shared phrase
+16:37 30:29  # same ending after a different start
+16:39 16:64  # shared phrase; same surah
+16:40 36:82  # almost the same, small change
+16:41 39:26  # same ending after a different start
+16:41 68:33  # same ending after a different start
+16:42 16:99  # same ending after a different start; same surah
+16:45 34:9  # shared phrase
+16:45 39:25  # same ending after a different start
+16:61 71:4  # shared phrase
+16:64 16:89  # shared phrase; same surah
+16:65 16:67  # shared phrase; close together
+16:65 16:79  # shared phrase; same surah
+16:65 30:23  # same ending after a different start
+16:65 30:24  # shared phrase
+16:65 30:50  # shared phrase
+16:65 35:9  # shared phrase
+16:67 16:69  # shared phrase; close together
+16:67 30:24  # same ending after a different start
+16:72 16:80  # same opening, then different; close together
+16:73 25:55  # same opening, then different
+16:75 16:76  # same opening, then different; close together
+16:75 31:25  # same ending after a different start
+16:75 39:29  # same ending after a different start
+16:76 39:29  # same opening, then different
+16:78 23:78  # shared phrase
+16:79 67:19  # same opening, then different
+16:82 36:17  # same ending after a different start
+16:82 64:12  # same ending after a different start
+16:88 16:94  # shared phrase; close together
+16:88 47:1  # same opening, then different
+16:89 16:102  # same ending after a different start; same surah
+16:92 16:94  # shared phrase; close together
+16:93 35:8  # shared phrase
+16:103 26:195  # same ending after a different start
+16:104 16:117  # same ending after a different start; same surah
+16:108 47:16  # shared phrase
+16:119 24:5  # same ending after a different start
+16:122 29:27  # same ending after a different start
+16:124 22:69  # same ending after a different start
+16:125 53:30  # shared phrase
+16:125 68:7  # same ending after a different start
+16:126 22:60  # shared phrase
+17:2 32:23  # shared phrase
+17:3 19:58  # shared phrase
+17:6 71:12  # shared phrase
+17:15 27:92  # shared phrase
+17:15 39:41  # shared phrase
+17:15 53:38  # shared phrase
+17:17 17:30  # same ending after a different start; same surah
+17:17 25:58  # shared phrase
+17:22 51:51  # same opening, then different
+17:26 24:22  # shared phrase
+17:26 30:38  # same opening, then different
+17:30 17:96  # same ending after a different start; same surah
+17:33 25:68  # shared phrase
+17:35 26:182  # shared phrase
+17:36 29:8  # shared phrase
+17:36 31:15  # shared phrase
+17:39 50:26  # shared phrase
+17:39 51:51  # shared phrase
+17:44 35:41  # same ending after a different start
+17:47 25:8  # same ending after a different start
+17:56 34:22  # same opening, then different
+17:61 38:75  # shared phrase; same story: Adam and Iblis
+17:63 38:85  # shared phrase; same story: Adam and Iblis
+17:67 29:65  # shared phrase
+17:67 31:32  # shared phrase
+17:68 17:69  # shared phrase; close together
+17:68 17:86  # shared phrase; same surah
+17:68 67:16  # shared phrase
+17:70 45:16  # shared phrase
+17:71 69:19  # shared phrase
+17:83 70:20  # shared phrase
+17:89 17:99  # same ending after a different start; close together
+17:89 18:54  # same opening, then different
+17:89 25:50  # same ending after a different start
+17:89 30:58  # shared phrase
+17:89 39:27  # shared phrase
+17:91 36:34  # shared phrase
+17:99 36:81  # shared phrase
+17:105 48:8  # same ending after a different start
+17:107 17:109  # shared phrase; close together
+17:111 25:2  # shared phrase
+18:4 19:88  # shared phrase
+18:5 53:28  # same opening, then different
+18:6 26:3  # same opening, then different
+18:7 67:2  # shared phrase
+18:10 18:16  # shared phrase; close together
+18:19 23:113  # shared phrase
+18:21 45:32  # shared phrase
+18:27 29:45  # same opening, then different
+18:27 72:22  # same ending after a different start
+18:31 20:76  # shared phrase
+18:31 44:53  # shared phrase
+18:31 76:13  # shared phrase
+18:31 98:8  # shared phrase
+18:34 18:37  # shared phrase; close together
+18:37 22:5  # shared phrase
+18:37 35:11  # shared phrase
+18:37 40:67  # shared phrase
+18:42 22:45  # shared phrase
+18:44 18:46  # shared phrase; close together
+18:56 40:5  # shared phrase
+18:60 18:61  # shared phrase; close together
+18:61 18:63  # shared phrase; close together
+18:70 18:76  # same opening, then different; close together
+18:71 18:74  # same opening, then different; close together
+18:71 18:77  # same opening, then different; close together
+18:85 18:89  # almost the same, small change; close together
+18:85 18:92  # almost the same, small change; close together
+18:86 18:90  # same opening, then different; close together
+18:86 18:93  # same opening, then different; close together
+18:89 18:92 n  # same wording; close together
+18:90 18:93  # same opening, then different; close together
+18:107 32:19  # shared phrase
+18:107 41:8  # same opening, then different
+18:107 85:11  # same opening, then different
+18:110 21:108  # same opening, then different
+19:5 19:8  # shared phrase; close together
+19:8 19:20  # shared phrase; same surah
+19:9 19:67  # same ending after a different start; same surah
+19:35 40:68  # same ending after a different start
+19:36 36:61  # same ending after a different start
+19:36 43:61  # same ending after a different start; same story: Isa speaks to his people
+19:41 19:51  # same opening, then different; close together
+19:41 19:54  # same opening, then different; same surah
+19:42 26:70  # same opening, then different; same story: Ibrahim, his father and the idols
+19:42 37:85  # same opening, then different; same story: Ibrahim, his father and the idols
+19:46 36:18  # shared phrase
+19:48 19:49  # shared phrase; close together
+19:48 21:67  # shared phrase; same story: Ibrahim, his father and the idols
+19:49 21:72  # shared phrase; same story: Ibrahim, his father and the idols
+19:49 29:27  # shared phrase; same story: Ibrahim, his father and the idols
+19:50 26:84  # shared phrase; same story: Ibrahim, his father and the idols
+19:51 19:56  # same opening, then different; close together
+19:53 38:43  # same opening, then different; same story: Ayyub, Yunus and other prophets
+19:54 19:56  # same opening, then different; close together
+19:60 20:82  # shared phrase
+19:63 43:72  # same opening, then different
+19:74 20:128  # shared phrase
+19:74 36:31  # shared phrase
+19:74 50:36  # same opening, then different
+19:75 19:79  # shared phrase; close together
+19:78 19:87  # same ending after a different start; close together
+19:81 36:74  # same opening, then different
+19:88 19:91  # same ending after a different start; close together
+19:88 19:92  # shared phrase; close together
+19:91 19:92  # shared phrase; close together
+19:98 20:128  # shared phrase
+19:98 36:31  # shared phrase
+19:98 50:36  # same opening, then different
+20:8 28:70  # shared phrase
+20:11 27:8  # shared phrase; same story: Musa is called at the fire
+20:11 28:30  # same opening, then different; same story: Musa is called at the fire
+20:14 21:25  # shared phrase
+20:14 27:9  # shared phrase; same story: Musa is called at the fire
+20:14 28:30  # shared phrase; same story: Musa is called at the fire
+20:22 27:12  # shared phrase; same story: Musa is called at the fire
+20:23 53:18  # shared phrase
+20:23 79:20  # same ending after a different start; same story: Musa is called at the fire
+20:37 37:114  # same opening, then different
+20:38 28:7  # shared phrase; same story: Musa as a child and in Madyan
+20:45 26:12  # same opening, then different; same story: Musa is called at the fire
+20:46 26:15  # shared phrase; same story: Musa is called at the fire
+20:47 26:17  # shared phrase; same story: Musa is called at the fire
+20:53 35:27  # shared phrase
+20:57 20:63  # shared phrase; close together
+20:57 26:35  # shared phrase; same story: Musa, Pharaoh and the magicians
+20:63 26:35  # shared phrase; same story: Musa, Pharaoh and the magicians
+20:69 26:45  # shared phrase; same story: Musa, Pharaoh and the magicians
+20:69 28:37  # shared phrase; same story: Musa, Pharaoh and the magicians
+20:73 26:51  # shared phrase; same story: Musa, Pharaoh and the magicians
+20:74 87:13  # same ending after a different start
+20:76 57:12  # shared phrase
+20:76 98:8  # shared phrase
+20:77 26:63  # shared phrase; same story: The sea is parted and Pharaoh drowns
+20:77 44:23  # shared phrase; same story: The sea is parted and Pharaoh drowns
+20:80 26:59  # shared phrase; same story: The sea is parted and Pharaoh drowns
+20:80 44:30  # shared phrase; same story: The sea is parted and Pharaoh drowns
+20:82 28:67  # shared phrase
+20:100 20:124  # same opening, then different; same surah
+20:102 50:20  # shared phrase
+20:103 20:104  # shared phrase; close together
+20:104 50:45  # same opening, then different
+20:105 77:10  # shared phrase
+20:109 78:38  # shared phrase
+20:110 21:28  # same opening, then different
+20:110 22:76  # same opening, then different
+20:112 21:94  # same opening, then different
+20:128 50:36  # shared phrase
+20:129 42:14  # shared phrase
+21:14 21:46  # same ending after a different start; same surah
+21:16 38:27  # same opening, then different
+21:16 46:3  # same opening, then different
+21:19 30:26  # same opening, then different
+21:22 37:159  # same ending after a different start
+21:22 43:82  # same ending after a different start
+21:24 39:43  # same opening, then different
+21:24 42:9  # same opening, then different
+21:25 22:52  # same opening, then different
+21:28 22:76  # same opening, then different
+21:31 31:10  # shared phrase
+21:31 43:10  # same ending after a different start
+21:33 36:40  # same ending after a different start
+21:33 41:37  # shared phrase
+21:36 25:41  # same opening, then different
+21:45 27:80  # shared phrase
+21:45 30:52  # shared phrase
+21:52 26:70  # same opening, then different; same story: Ibrahim, his father and the idols
+21:52 37:85  # same opening, then different; same story: Ibrahim, his father and the idols
+21:52 43:26  # same opening, then different; same story: Ibrahim, his father and the idols
+21:53 26:74  # shared phrase; same story: Ibrahim, his father and the idols
+21:54 26:76  # shared phrase; same story: Ibrahim, his father and the idols
+21:56 43:27  # shared phrase; same story: Ibrahim, his father and the idols
+21:59 21:62  # shared phrase; close together
+21:66 29:17  # shared phrase; same story: Ibrahim, his father and the idols
+21:68 29:24  # shared phrase; same story: Ibrahim, his father and the idols
+21:69 37:109  # same ending after a different start; same story: Ibrahim, his father and the idols
+21:76 21:88  # shared phrase; same surah
+21:78 27:15  # shared phrase; same story: Dawud and Sulayman
+21:81 34:12  # same opening, then different; same story: Dawud and Sulayman
+21:81 38:36  # shared phrase; same story: Dawud and Sulayman
+21:83 21:89  # shared phrase; close together
+21:85 38:48  # shared phrase; same story: Ayyub, Yunus and other prophets
+21:108 41:6  # same opening, then different
+22:5 41:39  # shared phrase
+22:5 50:7  # same ending after a different start
+22:6 22:62  # same opening, then different; same surah
+22:6 31:30  # same opening, then different
+22:6 42:9  # same ending after a different start
+22:9 22:22  # same ending after a different start; same surah
+22:14 22:50  # shared phrase; same surah
+22:14 47:12  # same opening, then different
+22:14 85:11  # shared phrase
+22:17 32:25  # shared phrase
+22:19 44:48  # shared phrase
+22:23 22:56  # shared phrase; same surah
+22:23 47:12  # same opening, then different
+22:25 47:32  # same opening, then different
+22:25 47:34  # same opening, then different
+22:28 22:34  # shared phrase; close together
+22:28 22:36  # shared phrase; close together
+22:41 31:17  # shared phrase
+22:42 40:5  # shared phrase; same story: Peoples who were destroyed
+22:42 40:31  # shared phrase; same story: Peoples who were destroyed
+22:42 54:9  # shared phrase; same story: Peoples who were destroyed
+22:44 35:26  # same ending after a different start
+22:47 32:5  # same ending after a different start
+22:50 22:56  # shared phrase; close together
+22:50 35:7  # shared phrase
+22:56 31:8  # same ending after a different start
+22:57 45:9  # same ending after a different start
+22:64 31:26  # same ending after a different start
+22:65 31:31  # same opening, then different
+22:66 23:80  # same opening, then different
+22:66 30:40  # shared phrase
+22:68 26:188  # same ending after a different start
+22:69 32:25  # same ending after a different start
+22:70 35:11  # same ending after a different start
+22:74 39:67  # same opening, then different
+23:2 70:23  # same opening, then different
+23:2 70:34  # same opening, then different
+23:9 70:23  # almost the same, small change
+23:13 77:21  # almost the same, small change
+23:16 39:31  # same opening, then different
+23:18 43:11  # shared phrase
+23:19 23:21  # same ending after a different start; close together
+23:19 36:34  # shared phrase
+23:19 43:73  # same ending after a different start
+23:21 40:80  # shared phrase
+23:23 23:32  # same ending after a different start; close together
+23:23 29:14  # same opening, then different; same story: Nuh and his people
+23:23 71:1  # shared phrase; same story: Nuh and his people
+23:25 23:38  # same opening, then different; same surah
+23:26 29:30  # same opening, then different; same story: Prophets speaking to their peoples
+23:30 29:24  # shared phrase; same story: Prophets speaking to their peoples
+23:35 23:82  # shared phrase; same surah
+23:35 37:16  # shared phrase
+23:35 37:53  # shared phrase
+23:35 56:47  # shared phrase
+23:37 44:35  # same opening, then different
+23:39 29:30  # same opening, then different; same story: Prophets speaking to their peoples
+23:40 26:157  # same ending after a different start; same story: Prophets speaking to their peoples
+23:41 29:40  # shared phrase; same story: Prophets speaking to their peoples
+23:57 70:27  # almost the same, small change
+23:58 23:59  # same opening, then different; close together
+23:70 34:8  # shared phrase
+23:74 27:4  # same opening, then different
+23:74 53:27  # same opening, then different
+23:78 32:9  # same ending after a different start
+23:82 50:3  # shared phrase
+23:85 37:155  # same ending after a different start
+23:88 36:83  # shared phrase
+23:91 37:159  # same ending after a different start
+23:92 32:6  # shared phrase
+23:92 64:18  # same opening, then different
+23:101 69:13  # same opening, then different
+23:102 101:6  # shared phrase
+23:103 101:8  # shared phrase
+23:105 52:14  # same ending after a different start
+23:109 23:118  # same ending after a different start; close together
+23:117 25:68  # shared phrase
+23:117 28:88  # shared phrase
+24:4 24:6  # same opening, then different; close together
+24:6 24:8  # shared phrase; close together
+24:7 24:9  # almost the same, small change; close together
+24:10 24:14  # same opening, then different; close together
+24:10 24:21  # shared phrase; same surah
+24:12 24:16  # same opening, then different; close together
+24:14 24:20  # same opening, then different; close together
+24:14 24:23  # same ending after a different start; close together
+24:18 24:58  # same ending after a different start; same surah
+24:18 24:59  # same ending after a different start; same surah
+24:20 24:21  # shared phrase; close together
+24:22 30:38  # shared phrase
+24:27 24:29  # shared phrase; close together
+24:29 24:60  # shared phrase; same surah
+24:30 24:31  # shared phrase; close together
+24:31 33:55  # shared phrase
+24:37 24:56  # shared phrase; same surah
+24:42 57:5  # shared phrase
+24:45 35:1  # same ending after a different start
+24:48 24:51  # shared phrase; close together
+24:54 29:18  # same ending after a different start
+24:54 64:12  # same ending after a different start
+24:56 33:33  # shared phrase
+24:56 58:13  # shared phrase
+24:58 24:59  # same ending after a different start; close together
+24:61 57:17  # same ending after a different start
+24:62 49:15  # same opening, then different
+25:2 85:9  # same opening, then different
+25:38 50:12  # shared phrase; same story: Peoples who were destroyed
+25:47 25:62  # same opening, then different; same surah
+25:49 43:11  # shared phrase
+25:49 50:11  # shared phrase
+25:53 35:12  # shared phrase
+25:56 33:45  # same ending after a different start
+25:56 48:8  # same ending after a different start
+25:57 73:19  # same ending after a different start
+25:57 76:29  # same ending after a different start
+25:59 50:38  # shared phrase
+25:66 25:76  # same ending after a different start; close together
+25:68 26:213  # shared phrase
+25:68 28:88  # shared phrase
+25:70 25:71  # shared phrase; close together
+26:2 28:2 n  # same wording
+26:5 36:46  # same ending after a different start
+26:7 31:10  # same ending after a different start
+26:12 26:117  # same opening, then different; same surah
+26:12 28:33  # same opening, then different; same story: Musa is called at the fire
+26:12 28:34  # same ending after a different start; same story: Musa is called at the fire
+26:13 28:34  # shared phrase; same story: Musa is called at the fire
+26:14 28:33  # same ending after a different start; same story: Musa is called at the fire
+26:16 43:46  # same ending after a different start
+26:24 26:28  # same opening, then different; close together
+26:24 37:5  # shared phrase
+26:24 38:66  # shared phrase
+26:32 26:45  # shared phrase; same surah
+26:36 26:53  # same ending after a different start; same surah
+26:38 56:50  # same ending after a different start
+26:48 37:120  # same ending after a different start
+26:50 43:14  # same ending after a different start
+26:51 26:82  # shared phrase; same surah
+26:52 26:63  # same opening, then different; same surah
+26:52 44:23  # same ending after a different start; same story: The sea is parted and Pharaoh drowns
+26:57 26:134  # same ending after a different start; same surah
+26:57 26:147  # same ending after a different start; same surah
+26:57 44:25  # same ending after a different start; same story: The sea is parted and Pharaoh drowns
+26:58 44:26  # same ending after a different start; same story: The sea is parted and Pharaoh drowns
+26:59 40:53  # shared phrase
+26:65 26:119  # shared phrase; same surah
+26:65 26:170  # shared phrase; same surah
+26:66 26:120  # same opening, then different; same surah
+26:66 26:172  # shared phrase; same surah
+26:66 37:82 n  # same wording
+26:70 29:16  # shared phrase; same story: Ibrahim, his father and the idols
+26:70 43:26  # almost the same, small change; same story: Ibrahim, his father and the idols
+26:75 26:92  # same ending after a different start; same surah
+26:89 37:84  # same ending after a different start; same story: Ibrahim, his father and the idols
+26:91 79:36  # same opening, then different
+26:92 40:73  # almost the same, small change
+26:105 26:123  # shared phrase; same surah
+26:105 26:141  # shared phrase; same surah
+26:105 26:160  # almost the same, small change; same surah
+26:105 26:176  # shared phrase; same surah
+26:105 54:9  # shared phrase; same story: Nuh and his people
+26:109 34:47  # shared phrase
+26:115 38:70  # same ending after a different start
+26:120 37:82  # same opening, then different; same story: Nuh and his people
+26:123 26:141  # shared phrase; same surah
+26:123 26:160  # shared phrase; same surah
+26:123 26:176  # shared phrase; same surah
+26:123 54:18  # same opening, then different; same story: Hud and Ad
+26:135 26:156  # same ending after a different start; same surah
+26:135 26:189  # same ending after a different start; same surah
+26:135 39:13  # same ending after a different start
+26:135 46:21  # same ending after a different start; same story: Hud and Ad
+26:138 34:35  # same ending after a different start
+26:138 37:59  # same ending after a different start
+26:141 26:160  # shared phrase; same surah
+26:141 26:176  # shared phrase; same surah
+26:141 54:23  # same opening, then different; same story: Salih and Thamud
+26:141 91:11  # same opening, then different; same story: Salih and Thamud
+26:147 44:52 n  # same wording
+26:156 26:189  # same ending after a different start; same surah
+26:158 29:24  # shared phrase; same story: Prophets speaking to their peoples
+26:160 26:176  # shared phrase; same surah
+26:160 37:133  # shared phrase; same story: Lut and his people
+26:160 54:33  # almost the same, small change; same story: Lut and his people
+26:166 27:55  # shared phrase; same story: Lut and his people
+26:171 27:57  # shared phrase; same story: Lut and his people
+26:177 37:124  # same opening, then different
+26:183 29:36  # same ending after a different start; same story: Shuayb and Madyan
+26:187 34:9  # shared phrase
+26:192 56:80  # almost the same, small change
+26:192 69:43  # almost the same, small change
+26:202 29:53  # same ending after a different start
+26:213 28:88  # same opening, then different
+26:222 45:7  # same ending after a different start
+27:3 41:7  # shared phrase
+27:4 53:27  # same opening, then different
+27:9 28:30  # shared phrase; same story: Musa is called at the fire
+27:13 61:6  # same ending after a different start
+27:14 27:51  # shared phrase; same surah
+27:25 64:4  # shared phrase
+27:29 27:32  # same opening, then different; close together
+27:31 44:19  # shared phrase
+27:39 27:40  # shared phrase; close together
+27:47 27:55  # shared phrase; close together
+27:51 27:69  # shared phrase; same surah
+27:52 27:86  # shared phrase; same surah
+27:57 29:32  # same ending after a different start; same story: Lut and his people
+27:57 29:33  # same ending after a different start; same story: Lut and his people
+27:60 31:10  # shared phrase
+27:64 30:27  # shared phrase
+27:66 38:8  # shared phrase
+27:66 44:9  # shared phrase
+27:69 30:9  # shared phrase
+27:69 35:44  # shared phrase
+27:69 40:21  # shared phrase
+27:69 40:82  # shared phrase
+27:69 47:10  # shared phrase
+27:82 27:85  # shared phrase; close together
+28:6 28:8  # shared phrase; close together
+28:16 39:53  # same ending after a different start
+28:38 40:36  # same opening, then different; same story: Musa, Pharaoh and the magicians
+28:43 45:20  # shared phrase
+28:52 43:21  # shared phrase
+28:55 42:15  # shared phrase
+28:62 28:74 n  # same wording; same surah
+28:67 28:80  # shared phrase; same surah
+28:70 28:88  # same ending after a different start; same surah
+28:73 30:46  # same ending after a different start
+28:73 35:12  # same ending after a different start
+28:73 45:12  # same ending after a different start
+28:85 67:29  # same ending after a different start
+29:7 29:9  # same opening, then different; close together
+29:16 37:85  # shared phrase; same story: Ibrahim, his father and the idols
+29:19 29:20  # shared phrase; close together
+29:25 45:34  # same ending after a different start
+29:31 29:34  # shared phrase; close together
+29:32 29:33  # same ending after a different start; close together
+29:32 37:134  # shared phrase; same story: Lut and his people
+29:33 37:135  # shared phrase; same story: Lut and his people
+29:39 41:15  # shared phrase; same story: Peoples who were destroyed
+29:40 30:9  # same ending after a different start
+29:44 45:22  # same opening, then different
+29:50 67:26  # same ending after a different start
+29:52 39:63  # same ending after a different start
+29:53 43:66  # same ending after a different start
+29:58 39:74  # same ending after a different start
+29:63 30:24  # shared phrase
+29:63 31:25  # same opening, then different
+29:68 39:60  # shared phrase
+30:6 30:30  # same ending after a different start; same surah
+30:6 39:20  # shared phrase
+30:8 46:3  # shared phrase
+30:9 30:42  # shared phrase; same surah
+30:9 47:10  # same opening, then different
+30:11 30:27  # shared phrase; same surah
+30:15 30:45  # shared phrase; same surah
+30:15 32:19  # same opening, then different
+30:15 45:30  # same opening, then different
+30:18 30:27  # shared phrase; close together
+30:19 30:50  # shared phrase; same surah
+30:19 35:9  # shared phrase
+30:21 30:23  # same opening, then different; close together
+30:21 30:24  # same opening, then different; close together
+30:21 30:37  # shared phrase; same surah
+30:23 30:24  # same opening, then different; close together
+30:23 30:37  # shared phrase; same surah
+30:24 30:50  # shared phrase; same surah
+30:24 45:5  # same ending after a different start
+30:26 30:27  # shared phrase; close together
+30:27 45:37  # same ending after a different start
+30:27 57:1  # same ending after a different start
+30:27 59:24  # same ending after a different start
+30:30 30:43  # same opening, then different; same surah
+30:38 30:39  # shared phrase; close together
+30:42 35:44  # shared phrase
+30:42 40:21  # shared phrase
+30:42 40:82  # shared phrase
+30:42 47:10  # shared phrase
+30:43 42:47  # shared phrase
+30:45 34:4  # same opening, then different
+30:45 42:26  # shared phrase
+30:46 35:12  # same ending after a different start
+30:46 45:12  # same ending after a different start
+30:50 42:9  # same ending after a different start
+30:50 57:17  # shared phrase
+31:4 41:7  # shared phrase
+31:8 85:11  # same opening, then different
+31:10 50:7  # shared phrase
+31:15 39:7  # shared phrase
+31:17 42:43  # same ending after a different start
+31:20 45:13  # shared phrase
+31:23 39:7  # same ending after a different start
+31:25 39:29  # same ending after a different start
+31:26 35:15  # same ending after a different start
+31:26 57:24  # same ending after a different start
+31:26 60:6  # same ending after a different start
+31:29 39:5  # shared phrase
+31:31 34:19  # same ending after a different start
+31:31 42:33  # same ending after a different start
+32:2 56:80  # same ending after a different start
+32:2 69:43  # same ending after a different start
+32:4 50:38  # shared phrase
+32:8 77:20  # same ending after a different start
+32:9 38:72  # shared phrase
+32:10 34:7  # shared phrase
+32:14 45:34  # shared phrase
+32:19 45:30  # same opening, then different
+32:19 95:6  # shared phrase
+32:23 40:53  # same opening, then different
+33:1 33:48  # shared phrase; same surah
+33:9 33:41  # same opening, then different; same surah
+33:12 33:60  # shared phrase; same surah
+33:17 48:11  # shared phrase
+33:19 47:20  # shared phrase
+33:27 48:21  # same ending after a different start
+33:28 33:49  # same ending after a different start; same surah
+33:33 58:13  # shared phrase
+33:43 57:9  # same opening, then different
+33:57 33:64  # shared phrase; close together
+33:62 35:43  # shared phrase
+33:63 42:17  # shared phrase
+33:65 48:22  # same ending after a different start
+33:73 48:6  # shared phrase
+34:1 42:53  # shared phrase
+34:3 34:22  # shared phrase; same surah
+34:5 45:11  # same ending after a different start
+34:7 34:19  # shared phrase; same surah
+34:10 38:19  # shared phrase; same story: Dawud and Sulayman
+34:19 42:33  # same ending after a different start
+34:28 34:36  # same ending after a different start; close together
+34:31 34:33  # same opening, then different; close together
+34:45 67:18  # same ending after a different start
+35:3 39:6  # shared phrase
+35:3 40:62  # same ending after a different start
+35:7 67:12  # same ending after a different start
+35:8 47:14  # shared phrase
+35:12 45:12  # same ending after a different start
+35:13 39:5  # shared phrase
+35:18 53:38  # same opening, then different
+35:19 40:58  # same opening, then different
+35:26 67:18  # same ending after a different start
+35:43 48:23  # shared phrase
+35:44 47:10  # same opening, then different
+35:45 71:4  # shared phrase
+36:12 50:43  # same opening, then different
+36:15 67:9  # shared phrase
+36:30 43:7  # same ending after a different start
+36:31 50:36  # shared phrase
+36:38 41:12  # same ending after a different start
+36:47 67:9  # shared phrase
+36:49 36:53  # shared phrase; close together
+36:49 38:15  # same opening, then different
+36:61 43:64  # same ending after a different start
+36:71 36:77  # same opening, then different; close together
+37:5 44:7  # same opening, then different
+37:15 74:24  # almost the same, small change
+37:16 50:3  # same opening, then different
+37:17 56:48 n  # same wording
+37:21 77:38  # same opening, then different
+37:27 52:25 n  # same wording
+37:33 43:39  # same ending after a different start
+37:40 38:83  # almost the same, small change
+37:43 52:17  # almost the same, small change
+37:44 56:15  # same opening, then different
+37:45 56:18  # same ending after a different start
+37:48 55:56  # shared phrase
+37:53 50:3  # same opening, then different
+37:60 37:106  # same opening, then different; same surah
+37:60 44:57  # same ending after a different start
+37:62 44:43  # same ending after a different start
+37:66 56:53  # same ending after a different start
+37:74 38:83  # almost the same, small change
+37:78 37:108 n  # same wording; same surah
+37:78 37:119  # almost the same, small change; same surah
+37:78 37:129 n  # same wording; same surah
+37:79 37:109  # same opening, then different; same surah
+37:79 37:130  # same opening, then different; same surah
+37:81 37:111 n  # same wording; same surah
+37:81 37:132 n  # same wording; same surah
+37:82 37:136  # shared phrase; same surah
+37:85 43:26  # same opening, then different; same story: Ibrahim, his father and the idols
+37:92 77:35  # same ending after a different start
+37:105 37:110  # same ending after a different start; close together
+37:108 37:119  # almost the same, small change; same surah
+37:108 37:129 n  # same wording; same surah
+37:109 37:120  # same opening, then different; same surah
+37:109 37:130  # same opening, then different; same surah
+37:111 37:132 n  # same wording; same surah
+37:114 37:120  # same ending after a different start; close together
+37:119 37:129  # almost the same, small change; close together
+37:120 37:130  # same opening, then different; close together
+37:123 37:133  # almost the same, small change; close together
+37:123 37:139  # almost the same, small change; same surah
+37:126 56:48  # same ending after a different start
+37:128 38:83  # almost the same, small change
+37:130 37:181  # same opening, then different; same surah
+37:133 37:139  # almost the same, small change; close together
+37:145 68:49  # shared phrase; same story: Ayyub, Yunus and other prophets
+37:154 68:36 n  # same wording
+37:159 37:180  # same ending after a different start; same surah
+37:160 38:83  # almost the same, small change
+37:165 37:166  # same opening, then different; close together
+37:169 38:83  # shared phrase
+37:170 40:70  # same ending after a different start
+37:175 37:179  # almost the same, small change; close together
+37:175 68:5  # almost the same, small change
+37:180 43:82  # same opening, then different
+38:12 40:5  # same opening, then different; same story: Peoples who were destroyed
+38:12 54:9  # same opening, then different; same story: Peoples who were destroyed
+38:12 89:10  # same ending after a different start; same story: Peoples who were destroyed
+38:25 38:49  # same ending after a different start; same surah
+38:27 44:38  # same opening, then different
+38:27 46:3  # same opening, then different
+38:29 38:43  # same ending after a different start; same surah
+38:30 38:44  # same ending after a different start; same surah
+38:40 38:49  # same ending after a different start; close together
+38:43 40:54  # same ending after a different start
+38:51 43:73  # shared phrase
+38:51 56:32  # shared phrase
+38:52 55:56  # shared phrase
+38:57 78:25  # same ending after a different start
+38:66 44:7  # same opening, then different
+38:70 67:26  # same ending after a different start
+38:87 81:27 n  # same wording
+39:1 45:2 n  # same wording
+39:1 46:2 n  # same wording
+39:2 39:14  # same ending after a different start; same surah
+39:2 98:5  # shared phrase
+39:6 40:62  # shared phrase
+39:7 53:38  # shared phrase
+39:11 39:14  # same ending after a different start; close together
+39:11 98:5  # shared phrase
+39:25 39:55  # same ending after a different start; same surah
+39:26 41:16  # shared phrase
+39:26 68:33  # same ending after a different start
+39:32 39:60  # shared phrase; same surah
+39:38 46:4  # shared phrase
+39:42 71:4  # shared phrase
+39:43 42:9  # same opening, then different
+39:44 57:5  # shared phrase
+39:48 40:83  # same ending after a different start
+39:48 46:26  # same ending after a different start
+39:50 40:82  # same ending after a different start
+39:54 39:55  # shared phrase; close together
+40:4 40:35  # shared phrase; same surah
+40:5 50:12  # same opening, then different; same story: Peoples who were destroyed
+40:5 54:9  # same opening, then different; same story: Peoples who were destroyed
+40:20 40:56  # same ending after a different start; same surah
+40:21 47:10  # same opening, then different
+40:22 40:50  # shared phrase; same surah
+40:25 40:50  # same ending after a different start; same surah
+40:25 43:47  # same opening, then different; same story: Musa, Pharaoh and the magicians
+40:27 44:20  # shared phrase; same story: Musa, Pharaoh and the magicians
+40:29 40:38  # same ending after a different start; close together
+40:30 40:32  # shared phrase; close together
+40:35 40:69  # shared phrase; same surah
+40:35 61:3  # shared phrase
+40:53 45:16  # same opening, then different
+40:56 40:69  # shared phrase; same surah
+40:56 41:36  # shared phrase
+40:57 40:59  # shared phrase; close together
+40:57 40:61  # shared phrase; close together
+40:59 40:61  # shared phrase; close together
+40:59 45:26  # shared phrase
+40:75 46:20  # shared phrase
+40:79 43:12  # shared phrase
+40:82 47:10  # same opening, then different
+40:83 45:33  # same ending after a different start
+41:8 85:11  # same opening, then different
+41:14 46:21  # shared phrase; same story: Hud and Ad
+41:16 69:6  # shared phrase; same story: Hud and Ad
+41:39 46:33  # same ending after a different start
+42:4 59:1  # shared phrase
+42:4 61:1  # shared phrase
+42:6 42:9  # shared phrase; close together
+42:8 42:31  # same ending after a different start; same surah
+42:8 76:31  # shared phrase
+42:9 57:2  # same ending after a different start
+42:14 45:17  # shared phrase
+42:23 42:26  # shared phrase; close together
+42:29 45:4  # shared phrase
+42:30 42:34  # same ending after a different start; close together
+42:30 64:11  # same opening, then different
+42:32 55:24  # same ending after a different start
+42:44 42:46  # same ending after a different start; close together
+43:2 44:2 n  # same wording
+43:11 50:11  # shared phrase
+43:20 45:24  # shared phrase
+43:22 43:23  # shared phrase; close together
+43:61 43:64  # same ending after a different start; close together
+43:66 47:18  # same opening, then different
+43:73 56:32  # shared phrase
+44:3 97:1  # same opening, then different
+44:35 44:56  # shared phrase; same surah
+44:36 45:25  # same ending after a different start
+44:38 46:3  # same opening, then different
+44:40 77:38  # shared phrase
+44:40 78:17  # almost the same, small change
+44:54 56:22  # same ending after a different start
+44:55 55:52  # shared phrase
+44:56 52:18  # same ending after a different start
+45:2 46:2 n  # same wording
+45:33 46:26  # same ending after a different start
+45:37 59:24  # same ending after a different start
+46:29 72:1  # shared phrase
+46:33 75:40  # shared phrase
+47:1 47:8  # same opening, then different; close together
+47:1 47:32  # shared phrase; same surah
+47:1 47:34  # shared phrase; same surah
+47:2 47:5  # same ending after a different start; close together
+47:9 47:26  # same opening, then different; same surah
+47:9 47:28  # same opening, then different; same surah
+47:9 47:32  # same ending after a different start; same surah
+47:25 47:32  # same opening, then different; close together
+47:32 47:34  # same opening, then different; close together
+48:4 48:7  # shared phrase; close together
+48:5 48:17  # shared phrase; same surah
+48:5 57:12  # same ending after a different start
+48:7 48:19  # same ending after a different start; same surah
+48:19 48:20  # shared phrase; close together
+48:29 59:8  # shared phrase
+50:3 56:47  # shared phrase
+50:12 54:9  # same opening, then different; same story: Peoples who were destroyed
+50:18 50:23  # shared phrase; close together
+50:20 69:13  # shared phrase
+50:20 78:18  # shared phrase
+51:12 75:6  # almost the same, small change
+51:19 70:25  # same ending after a different start
+51:46 53:52  # same opening, then different; same story: Peoples who were destroyed
+51:50 51:51  # same ending after a different start; close together
+52:8 70:2  # shared phrase
+52:10 81:3  # shared phrase
+52:11 77:15  # almost the same, small change
+52:17 56:12  # almost the same, small change
+52:17 68:34  # same opening, then different
+52:22 56:21  # same ending after a different start
+52:22 77:42  # same ending after a different start
+52:23 56:25  # same ending after a different start
+52:25 68:30  # almost the same, small change
+52:34 68:41  # same ending after a different start
+53:23 53:28  # shared phrase; close together
+53:25 79:25  # almost the same, small change
+53:25 92:13  # same ending after a different start
+53:42 79:44  # almost the same, small change
+53:45 75:39  # same ending after a different start
+53:45 92:3  # same ending after a different start
+53:46 75:37  # shared phrase
+53:55 55:13  # almost the same, small change
+54:15 54:17  # same ending after a different start; close together
+54:15 54:22  # same ending after a different start; close together
+54:15 54:32  # same ending after a different start; same surah
+54:15 54:40  # same ending after a different start; same surah
+54:15 54:51  # same ending after a different start; same surah
+54:16 54:21 n  # same wording; close together
+54:16 54:30 n  # same wording; same surah
+54:16 54:39  # same ending after a different start; same surah
+54:21 54:30 n  # same wording; close together
+54:21 54:39  # same ending after a different start; same surah
+54:23 54:33  # shared phrase; close together
+54:23 69:4  # same opening, then different; same story: Peoples who were destroyed
+54:23 91:11  # same opening, then different; same story: Salih and Thamud
+54:27 91:13  # shared phrase; same story: Salih and Thamud
+54:32 54:51  # same ending after a different start; same surah
+54:40 54:51  # same ending after a different start; same surah
+55:3 55:14  # same opening, then different; same surah
+55:11 55:68  # same opening, then different; same surah
+55:27 55:78  # same ending after a different start; same surah
+55:50 55:66  # same opening, then different; same surah
+56:8 56:27  # shared phrase; same surah
+56:9 56:27  # shared phrase; same surah
+56:9 56:41  # shared phrase; same surah
+56:13 56:39 n  # same wording; same surah
+56:13 56:40  # same opening, then different; same surah
+56:14 56:40  # same ending after a different start; same surah
+56:17 76:19  # same opening, then different
+56:25 88:11  # same opening, then different
+56:27 56:38  # same opening, then different; same surah
+56:27 56:41  # shared phrase; same surah
+56:30 56:43  # shared phrase; same surah
+56:38 74:39  # almost the same, small change
+56:39 56:40  # same opening, then different; close together
+56:59 56:64  # shared phrase; close together
+56:59 56:69  # shared phrase; close together
+56:59 56:72  # shared phrase; same surah
+56:64 56:69  # shared phrase; close together
+56:64 56:72  # shared phrase; close together
+56:67 68:27 n  # same wording
+56:69 56:72  # shared phrase; close together
+56:74 56:96 n  # same wording; same surah
+56:74 69:52 n  # same wording
+56:74 87:1  # almost the same, small change
+56:77 69:40  # shared phrase
+56:77 81:19  # shared phrase
+56:80 69:43 n  # same wording
+56:88 56:90  # same opening, then different; close together
+56:88 56:92  # same opening, then different; close together
+56:90 56:92  # same opening, then different; close together
+56:95 69:51  # almost the same, small change
+56:96 69:52 n  # same wording
+56:96 87:1  # almost the same, small change
+57:1 59:24  # same ending after a different start
+57:2 57:5  # same opening, then different; close together
+57:2 64:1  # same ending after a different start
+57:2 85:9  # shared phrase
+57:5 85:9  # shared phrase
+57:11 57:18  # same ending after a different start; close together
+57:11 64:17  # shared phrase
+57:18 64:17  # shared phrase
+57:21 57:29  # same ending after a different start; close together
+57:21 62:4  # same ending after a different start
+57:22 64:11  # same opening, then different
+57:24 60:6  # same ending after a different start
+57:29 62:4  # same ending after a different start
+58:8 58:9  # shared phrase; close together
+58:9 58:12  # same opening, then different; close together
+58:12 58:13  # shared phrase; close together
+58:15 63:2  # same ending after a different start
+58:19 58:22  # shared phrase; close together
+58:22 64:9  # shared phrase
+58:22 98:8  # shared phrase
+59:1 59:24  # same ending after a different start; same surah
+59:6 59:7  # same opening, then different; close together
+59:11 59:12  # shared phrase; close together
+59:15 64:5  # almost the same, small change
+59:22 59:23  # same opening, then different; close together
+60:8 60:9  # shared phrase; close together
+61:6 61:14  # shared phrase; close together
+61:12 64:9  # same ending after a different start
+63:7 63:8  # shared phrase; close together
+64:9 65:11  # shared phrase
+64:9 66:8  # shared phrase
+65:11 98:8  # shared phrase
+66:10 66:11  # same opening, then different; close together
+67:3 71:15  # shared phrase
+67:16 67:17  # shared phrase; close together
+68:3 84:25  # same ending after a different start
+68:12 83:12  # same ending after a different start
+68:15 83:13 n  # same wording
+69:13 78:18  # shared phrase
+69:19 69:25  # same opening, then different; close together
+69:28 111:2  # almost the same, small change
+70:23 70:34  # almost the same, small change; same surah
+70:29 70:34  # same opening, then different; close together
+71:24 71:28  # shared phrase; close together
+72:5 72:7  # same opening, then different; close together
+72:5 72:12  # same opening, then different; close together
+72:7 72:12  # same opening, then different; close together
+73:19 78:39  # shared phrase
+74:19 74:20  # almost the same, small change; close together
+74:23 79:22  # same opening, then different
+74:46 83:11  # almost the same, small change
+74:55 80:12 n  # same wording
+75:1 75:2  # same opening, then different; close together
+75:13 82:5  # same ending after a different start
+75:22 75:24  # same opening, then different; close together
+75:22 80:38  # same opening, then different
+75:22 88:2  # same opening, then different
+75:22 88:8  # same opening, then different
+75:32 92:16  # same ending after a different start
+75:39 92:3  # same ending after a different start
+76:5 76:17  # shared phrase; same surah
+76:6 83:28  # same opening, then different
+76:29 78:39  # shared phrase
+77:8 81:2  # same opening, then different
+77:10 81:3  # same opening, then different
+77:13 77:14  # same ending after a different start; close together
+77:13 77:38  # shared phrase; same surah
+77:13 78:17  # shared phrase
+77:14 78:17  # shared phrase
+77:20 86:6  # shared phrase
+77:25 78:6  # almost the same, small change
+78:4 78:5  # almost the same, small change; close together
+78:4 102:3  # almost the same, small change
+78:5 102:4  # almost the same, small change
+78:35 88:11  # same opening, then different
+79:33 80:32 n  # same wording
+79:38 87:16  # almost the same, small change
+79:39 79:41  # almost the same, small change; close together
+80:3 80:7  # shared phrase; close together
+80:4 87:9  # same ending after a different start
+80:5 92:8  # almost the same, small change
+80:38 80:40  # same opening, then different; close together
+80:38 88:2  # same opening, then different
+80:38 88:8  # same opening, then different
+81:6 82:3  # same opening, then different
+82:7 87:2  # almost the same, small change
+82:13 83:22 n  # same wording
+83:7 83:18  # same opening, then different; same surah
+83:9 83:20 n  # same wording; same surah
+83:18 83:22  # shared phrase; close together
+83:23 83:35 n  # same wording; same surah
+83:29 83:34  # shared phrase; close together
+84:2 84:5 n  # same wording; close together
+84:7 84:10  # same opening, then different; close together
+84:9 84:13  # same ending after a different start; close together
+84:25 103:3  # same opening, then different
+86:15 86:16  # almost the same, small change; close together
+87:8 92:7  # almost the same, small change
+88:2 88:8  # same opening, then different; close together
+89:4 91:4  # same opening, then different
+89:4 92:1  # same opening, then different
+89:4 93:2  # same opening, then different
+89:15 89:16  # shared phrase; close together
+90:5 90:7  # same opening, then different; close together
+90:20 104:8  # shared phrase
+91:3 92:2  # same opening, then different
+91:4 92:1  # almost the same, small change
+91:4 93:2  # same opening, then different
+92:1 93:2  # same opening, then different
+92:6 92:9  # shared phrase; close together
+92:7 92:10  # shared phrase; close together
+92:11 111:2  # shared phrase
+92:16 96:13  # same ending after a different start
+92:21 93:5  # shared phrase
+94:5 94:6  # almost the same, small change; close together
+98:1 98:6  # shared phrase; close together
+98:6 98:7  # same opening, then different; close together
+101:6 101:8  # almost the same, small change; close together
+102:3 102:5  # shared phrase; close together
+109:2 109:3  # same ending after a different start; close together
+109:2 109:4  # same ending after a different start; close together
+109:2 109:5  # same ending after a different start; close together
+109:3 109:4  # almost the same, small change; close together
+109:3 109:5 n  # same wording; close together
+109:4 109:5  # almost the same, small change; close together
