@@ -36,8 +36,13 @@ class AyahScrollableImageTrackerItem(
     type: HighlightType,
     scrollToAyah: Boolean
   ): Boolean {
+    if (this.page == page && scrollToAyah) scrollTo(sura, ayah)
+    return super.onHighlightAyah(page, sura, ayah, word, type, scrollToAyah)
+  }
+
+  override fun scrollTo(sura: Int, ayah: Int) {
     val coordinates = coordinates
-    if (this.page == page && scrollToAyah && coordinates != null) {
+    if (coordinates != null) {
       val highlightBounds = ImageAyahUtils.getYBoundsForHighlight(coordinates, sura, ayah)
       if (highlightBounds != null) {
         val matrix = ayahView.imageMatrix
@@ -64,7 +69,6 @@ class AyahScrollableImageTrackerItem(
         }
       }
     }
-    return super.onHighlightAyah(page, sura, ayah, word, type, scrollToAyah)
   }
 
   override fun getToolBarPosition(page: Int, sura: Int, ayah: Int): SelectionIndicator {

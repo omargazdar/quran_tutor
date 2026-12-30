@@ -24,6 +24,7 @@ import com.quran.mobile.linebyline.data.dao.AyahMarkerInfo
 import com.quran.mobile.linebyline.data.dao.SuraHeader
 import com.quran.mobile.linebyline.ui.renderer.composable.QuranLineLayout
 import com.quran.mobile.linebyline.ui.renderer.composable.QuranPageLayout
+import com.qurantutor.learning.reciting.LinePart
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
@@ -42,6 +43,7 @@ fun QuranPage(
   readingBookmarkComposable: @Composable (AyahHighlight, ImmutableList<Color>) -> Unit,
   mistakeComposable: @Composable (AyahHighlight) -> Unit,
   differingWordsComposable: @Composable (ImmutableList<AyahHighlight>) -> Unit,
+  blanksComposable: @Composable (List<LinePart>) -> Unit,
   sidelinesComposable: @Composable () -> Unit,
   onPagePositioned: (Float, Float, Int, Int) -> Unit,
   onSelectionStart: (Float, Float) -> Unit,
@@ -100,6 +102,8 @@ fun QuranPage(
         }
 
         pageInfo.mistakes.forEach { mistakeComposable(it) }
+
+        pageInfo.hiddenLines?.let { blanksComposable(it.blanks) }
 
         QuranLineLayout(
           lineHeightWidthRatio = ratio,

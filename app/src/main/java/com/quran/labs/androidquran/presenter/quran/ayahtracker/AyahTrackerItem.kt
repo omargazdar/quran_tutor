@@ -12,6 +12,7 @@ import com.quran.mobile.translation.verse.QuranAyahInfo
 import com.quran.page.common.data.AyahCoordinates
 import com.quran.page.common.data.PageCoordinates
 import com.qurantutor.learning.mistakes.Mistake
+import com.qurantutor.learning.reciting.Hiding
 import com.qurantutor.learning.similar.MarkedWords
 
 open class AyahTrackerItem internal constructor(val page: Int) {
@@ -61,6 +62,8 @@ open class AyahTrackerItem internal constructor(val page: Int) {
   open fun getDifferingWordAyah(page: Int, x: Float, y: Float): SuraAyah? = null
   /** The current mistakes in the ayahs of this page. */
   open fun onMistakes(mistakes: List<Mistake>) {}
+  /** What to hide while someone recites, or null to show everything. */
+  open fun onHiding(hiding: Hiding?) {}
   open fun onAyahIndicators(indicators: Map<SuraAyah, AyahIndicators>) {}
 
   /** Scrolls to and highlights an ayah on this page, returning whether the page is loaded enough to show it. */

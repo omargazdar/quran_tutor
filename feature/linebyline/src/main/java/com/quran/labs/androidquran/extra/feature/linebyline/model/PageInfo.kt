@@ -4,6 +4,7 @@ import com.quran.data.model.PageAppearance
 import com.quran.mobile.linebyline.data.dao.AyahHighlight
 import com.quran.mobile.linebyline.data.dao.AyahMarkerInfo
 import com.quran.mobile.linebyline.data.dao.SuraHeader
+import com.qurantutor.learning.reciting.HiddenLines
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -22,7 +23,9 @@ data class PageInfo(
   val sidelines: ImmutableList<SidelineModel>,
   val targetScrollPosition: Int,
   val showSidelines: Boolean,
-  val skippedPageCount: Int
+  val skippedPageCount: Int,
+  /** Null unless ayahs are being hidden. */
+  val hiddenLines: HiddenLines? = null
 )
 
 val EmptySettings =

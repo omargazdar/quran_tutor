@@ -49,6 +49,10 @@ import com.quran.mobile.mapper.imlaei.data.WordAlignment
 import com.quran.reading.common.ReadingEventPresenter
 import com.qurantutor.learning.mistakes.MistakesDao
 import com.qurantutor.learning.mistakes.wordsToMark
+import com.qurantutor.learning.reciting.HiddenAyahs
+import com.qurantutor.learning.reciting.Hiding
+import com.qurantutor.learning.reciting.LinePart
+import com.qurantutor.learning.reciting.linesToHide
 import com.qurantutor.learning.similar.DifferingWords
 import com.qurantutor.learning.words.WordPositions
 import dev.zacsweers.metro.Inject
@@ -78,6 +82,7 @@ class QuranLineByLinePresenter @Inject constructor(
   private val mistakesDao: MistakesDao,
   private val differingWords: DifferingWords,
   private val wordPositions: WordPositions,
+  private val hiddenAyahs: HiddenAyahs,
   private val readingEventPresenter: ReadingEventPresenter,
   private val audioStatusRepository: AudioStatusRepository,
   private val selectionHelper: SelectionHelper,
@@ -96,6 +101,7 @@ class QuranLineByLinePresenter @Inject constructor(
   private var lastXOffset: Float = 0f
   private var lastYOffset: Float = 0f
   private var selectionStartSuraAyah: SuraAyah? = null
+  private var isHoldingHiddenAyah = false
 
   @Volatile
   private var shownDifferingWords: List<AyahHighlight> = emptyList()
@@ -190,8 +196,38 @@ class QuranLineByLinePresenter @Inject constructor(
         showSidelines,
         quranPageInfo.skippedPagesCount()
       )
+    }.combine(hiddenAyahs.hiding) { pageInfo, hiding ->
+      if (hiding == null) pageInfo else pageInfo.withHidden(hiding)
     }
   }
+
+  private suspend fun PageInfo.withHidden(hiding: Hiding): PageInfo {
+    val words = wordsOnPage.await()
+    hiddenAyahs.onWordCounts(words.mapValues { it.value.size })
+
+    val ayahBounds = pageDetailsFetcher.await().ayahBounds
+    val shownThrough = hiding.shownThrough[page]
+    val scrollLine = when {
+      targetScrollPosition >= 0 || shownThrough == null -> null
+      // keeps a line above the ayah just shown in sight
+      else -> ayahBounds.firstOrNull { it.suraAyah == shownThrough }?.let { maxOf(it.lineId - 1, 0) }
+    }
+    return copy(
+      hiddenLines = hiding.linesToHide(
+        page,
+        ayahBounds.map { it.asLinePart() },
+        words[hiding.next].orEmpty().map { it.asLinePart() }
+      ),
+      // these would say something about a hidden ayah
+      mistakes = mistakes.filterNot { hiding.isHidden(page, it.suraAyah) }.toImmutableList(),
+      differingWords = differingWords.filterNot { hiding.isHidden(page, it.suraAyah) }.toImmutableList(),
+      targetScrollPosition = scrollLine?.let { selectionHelper.yForLine(it) } ?: targetScrollPosition
+    )
+  }
+
+  private val AyahHighlight.suraAyah get() = SuraAyah(sura, ayah)
+
+  private fun AyahHighlight.asLinePart() = LinePart(suraAyah, lineId, left, right)
 
   fun emptyState(): PageInfo {
     return EmptyPageInfo.copy(displaySettings = lineByLineSettings.latestDisplaySettings())
@@ -218,7 +254,8 @@ class QuranLineByLinePresenter @Inject constructor(
       return
     }
 
-    readingEventPresenter.onClick()
+    // while reciting, a tap shows the next ayah, so one that only closes the menu shouldn't count
+    if (!hasSelection || !hiddenAyahs.isOn) readingEventPresenter.onClick()
     if (hasSelection) {
       readingEventPresenter.onAyahSelection(AyahSelection.None)
     }
@@ -227,6 +264,17 @@ class QuranLineByLinePresenter @Inject constructor(
   suspend fun startSelection(x: Float, y: Float) {
     selectionStartSuraAyah = null
     selectionHelper.startSelection(x, y)
+    isHoldingHiddenAyah = false
+    val hiding = hiddenAyahs.hiding.value
+    if (hiding != null) {
+      val ayah = selectionHelper.modifySelectionRange(0f, 0f, pageDetailsFetcher.await().ayahBounds)
+      if (ayah != null && hiding.isHidden(page, ayah)) {
+        isHoldingHiddenAyah = true
+        readingEventPresenter.onAyahSelection(AyahSelection.None)
+        hiddenAyahs.startFrom(ayah)
+        return
+      }
+    }
     modifySelectionRange(0f, 0f)
   }
 
@@ -242,6 +290,7 @@ class QuranLineByLinePresenter @Inject constructor(
   }
 
   suspend fun modifySelectionRange(offsetX: Float, offsetY: Float) {
+    if (isHoldingHiddenAyah) return
     val previousSelection = readingEventPresenter.ayahSelectionFlow.value
     val ayahHighlights = pageDetailsFetcher.await().ayahBounds
     val selectedAyah = selectionHelper.modifySelectionRange(offsetX, offsetY, ayahHighlights)

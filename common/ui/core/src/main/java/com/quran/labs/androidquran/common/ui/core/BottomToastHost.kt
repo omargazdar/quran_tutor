@@ -15,8 +15,8 @@ import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import kotlin.math.roundToInt
 
-/** Shows one toast at a time at the bottom of a screen, above [bottomBar] while that's visible. */
-class BottomToastHost(private val activity: Activity, private val bottomBar: View? = null) {
+/** Shows one toast at a time at the bottom of a screen, above whichever of [bottomBars] is visible. */
+class BottomToastHost(private val activity: Activity, private vararg val bottomBars: View) {
   private val root: ViewGroup get() = activity.findViewById(android.R.id.content)
   private var toast: View? = null
   private var frame: FrameLayout? = null
@@ -45,7 +45,7 @@ class BottomToastHost(private val activity: Activity, private val bottomBar: Vie
       )
       toastView.updatePadding(left = insets.left, right = insets.right)
       val params = toastView.layoutParams as FrameLayout.LayoutParams
-      val margin = bottomBar?.takeIf { it.isVisible }?.height ?: insets.bottom
+      val margin = bottomBars.firstOrNull { it.isVisible }?.height ?: insets.bottom
       if (params.bottomMargin != margin) {
         params.bottomMargin = margin
         toastView.layoutParams = params
@@ -53,18 +53,16 @@ class BottomToastHost(private val activity: Activity, private val bottomBar: Vie
       windowInsets
     }
     // the bar can appear after the toast, e.g. when a result reaches a reader that is being recreated
-    bottomBar?.let { bar ->
-      val listener = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> ViewCompat.requestApplyInsets(frame) }
-      bar.addOnLayoutChangeListener(listener)
-      barListener = listener
-    }
+    val listener = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> ViewCompat.requestApplyInsets(frame) }
+    bottomBars.forEach { it.addOnLayoutChangeListener(listener) }
+    barListener = listener
     ViewCompat.requestApplyInsets(frame)
   }
 
   /** Does nothing if another toast has replaced [view]. */
   fun dismiss(view: View) {
     if (toast === view) {
-      barListener?.let { bottomBar?.removeOnLayoutChangeListener(it) }
+      barListener?.let { listener -> bottomBars.forEach { it.removeOnLayoutChangeListener(listener) } }
       barListener = null
       frame?.let(root::removeView)
       frame?.removeView(view)

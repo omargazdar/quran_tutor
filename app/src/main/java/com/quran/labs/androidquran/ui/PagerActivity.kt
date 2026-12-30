@@ -156,8 +156,13 @@ import com.quran.page.common.factory.PageViewFactoryProvider
 import com.quran.reading.common.ReadingEventPresenter
 import com.qurantutor.feature.learning.mistakes.MarkMistakeWrapper
 import com.qurantutor.feature.learning.mistakes.createMistakeMarkedToast
+import com.qurantutor.feature.learning.reciting.RecitingBarActions
+import com.qurantutor.feature.learning.reciting.RecitingBarView
+import com.qurantutor.feature.learning.reciting.createNoWordsToast
+import com.qurantutor.feature.learning.reciting.createRecitingHintToast
 import com.qurantutor.feature.learning.similar.createJumpBackToast
 import com.qurantutor.feature.learning.similar.spanName
+import com.qurantutor.learning.reciting.HiddenAyahs
 import com.qurantutor.learning.similar.AyahSpan
 import dev.zacsweers.metro.Inject
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
@@ -175,6 +180,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.shareIn
@@ -215,7 +221,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   private var readingBookmarkToastView: View? = null
   private var learningToast: View? = null
   private var learningToastTimeout: Job? = null
-  private val bottomToastHost by lazy { BottomToastHost(this, audioStatusBar) }
+  private val bottomToastHost by lazy { BottomToastHost(this, audioStatusBar, recitingBar) }
 
   private var translationNames: Array<String> = emptyArray()
   private var translations: List<LocalTranslation>? = null
@@ -223,6 +229,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   private var translationsSpinnerAdapter: TranslationsSpinnerAdapter? = null
 
   private lateinit var audioStatusBar: AudioBarWrapper
+  private lateinit var recitingBar: RecitingBarView
   private lateinit var viewPager: ViewPager
   private val themePreferencesListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
     if (key in PAGE_COLOR_PREFERENCES) {
@@ -247,6 +254,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
 
   private lateinit var onClearAyahModeBackCallback: OnBackPressedCallback
   private lateinit var onShowingTranslationBackCallback: OnBackPressedCallback
+  private lateinit var onRecitingBackCallback: OnBackPressedCallback
   private lateinit var onEndSessionBackCallback: OnBackPressedCallback
 
   private var lastSelectedTranslationAyah: QuranAyahInfo? = null
@@ -278,6 +286,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   @Inject lateinit var downloadInfoStreams: DownloadInfoStreams
   @Inject lateinit var qariManager: CurrentQariManager
   @Inject lateinit var downloadBridge: DownloadBridge
+  @Inject lateinit var hiddenAyahs: HiddenAyahs
 
   private lateinit var audioStatusRepositoryBridge: AudioStatusRepositoryBridge
   private lateinit var readingEventPresenterBridge: ReadingEventPresenterBridge
@@ -402,6 +411,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
       viewPager.adapter = pagerAdapter
       val pageIndex = quranInfo.getPositionFromPage(adjustedPage(page), isDualPageVisible)
       viewPager.setCurrentItem(pageIndex)
+      hiddenAyahs.onPagesChanged(visiblePages())
       supportInvalidateOptionsMenu()
     }
   }
@@ -456,7 +466,10 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
       {
         onPageClicked()
       },
-      handleDifferingWordClick = ::showSimilarAyahs,
+      handleDifferingWordClick = { ayah ->
+        // while reciting, a tap means the same everywhere on the page
+        if (hiddenAyahs.isOn) showNextAyah() else showSimilarAyahs(ayah)
+      },
       handleSelection = { ayahSelection: AyahSelection ->
         onAyahSelectionChanged(ayahSelection)
       }
@@ -506,6 +519,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     compositeDisposable = CompositeDisposable()
 
     audioStatusBar = findViewById(R.id.audio_area)
+    recitingBar = findViewById(R.id.reciting_bar)
 
     toolBarArea = findViewById(R.id.toolbar_area)
     translationsSpinner = findViewById(R.id.spinner)
@@ -595,6 +609,8 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
           refreshActionBarSpinner()
         }
 
+        hiddenAyahs.onPagesChanged(visiblePages())
+
         // If we're more than 1 page away from ayah selection end ayah mode
         val suraAyah: SuraAyah? = selectionStart
         if (suraAyah != null) {
@@ -621,6 +637,8 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     if (page == 0) {
       onPageChangeListener.onPageSelected(0)
     }
+
+    initReciting(savedInstanceState)
 
     // just got created, need to reconnect to service
     shouldReconnect = true
@@ -667,6 +685,13 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
       }
     }
     onBackPressedDispatcher.addCallback(this, onShowingTranslationBackCallback)
+
+    onRecitingBackCallback = object : OnBackPressedCallback(false) {
+      override fun handleOnBackPressed() {
+        hiddenAyahs.stop()
+      }
+    }
+    onBackPressedDispatcher.addCallback(this, onRecitingBackCallback)
 
     onClearAyahModeBackCallback = object : OnBackPressedCallback(selectionStart != null) {
       override fun handleOnBackPressed() {
@@ -774,8 +799,106 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   }
 
   private fun onPageClicked() {
-    toggleActionBar()
+    if (hiddenAyahs.isOn) showNextAyah() else toggleActionBar()
   }
+
+  // region Reciting with the ayahs hidden
+  private fun initReciting(savedInstanceState: Bundle?) {
+    recitingBar.bind(
+      hiddenAyahs,
+      RecitingBarActions(
+        onNext = {
+          val isFinished = hiddenAyahs.hiding.value?.next == null && visiblePages().any(::isLastPage)
+          if (isFinished) hiddenAyahs.stop() else showNextAyah()
+        },
+        onMarkMistake = ::showMarkMistakeSheet,
+        onStop = { hiddenAyahs.stop() },
+        onNoWords = {
+          dismissLearningToast()
+          showLearningToast(createNoWordsToast(this), RECITING_HINT_DURATION)
+        },
+        isLastPage = ::isLastPage
+      )
+    )
+    // the page keeps clear of the bar, so that no ayah is under it
+    recitingBar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> recitingBar.post(::keepPageAboveRecitingBar) }
+
+    val shownThrough = savedInstanceState?.getIntArray(LAST_SHOWN_WHILE_RECITING)
+    if (shownThrough != null && !showingTranslation) {
+      hiddenAyahs.start(
+        visiblePages(),
+        shownThrough.toList().chunked(3).associate { (page, sura, ayah) -> page to SuraAyah(sura, ayah) }
+      )
+      showRecitingBar(true)
+    }
+    lifecycleScope.launch {
+      hiddenAyahs.hiding.map { it != null }.distinctUntilChanged().collect { showRecitingBar(it) }
+    }
+  }
+
+  private fun showRecitingBar(isReciting: Boolean) {
+    if (isReciting == recitingBar.isVisible) return
+    onRecitingBackCallback.isEnabled = isReciting
+    recitingBar.isVisible = isReciting
+    keepPageAboveRecitingBar()
+    toolBarArea.isVisible = !isReciting
+    audioStatusBar.isVisible = !isReciting
+    if (isReciting) {
+      handler.removeMessages(MSG_HIDE_ACTIONBAR)
+      setUiVisibility(false)
+      isActionBarHidden = true
+    } else {
+      dismissLearningToast()
+      toggleActionBarVisibility(true)
+    }
+  }
+
+  private fun keepPageAboveRecitingBar() {
+    val margin = if (recitingBar.isVisible) recitingBar.height else 0
+    val params = viewPager.layoutParams as FrameLayout.LayoutParams
+    if (params.bottomMargin != margin) {
+      params.bottomMargin = margin
+      viewPager.layoutParams = params
+    }
+  }
+
+  private fun startReciting() {
+    scope.launch {
+      // without this file, there's no telling where the ayahs are on the page
+      val canHide = withContext(Dispatchers.IO) { quranFileUtils.haveAyaPositionFile() }
+      if (!canShowUi() || showingTranslation) return@launch
+      if (!canHide) {
+        showGetRequiredFilesDialog()
+        return@launch
+      }
+
+      endAyahMode()
+      readingEventPresenter.clearJump()
+      // the audio bar makes room for this one, so there would be no way to pause it
+      if (lastAudioRequest != null) onPausePressed()
+      hiddenAyahs.start(visiblePages())
+      dismissLearningToast()
+      showLearningToast(createRecitingHintToast(this@PagerActivity), RECITING_HINT_DURATION)
+    }
+  }
+
+  private fun showNextAyah() {
+    dismissLearningToast()
+    if (!hiddenAyahs.showNext()) {
+      val nextPage = visiblePages().last() + 1
+      if (quranInfo.isValidPage(nextPage)) {
+        viewPager.currentItem = quranInfo.getPositionFromPage(nextPage, isDualPageVisible)
+      }
+    }
+  }
+
+  private fun visiblePages(): List<Int> {
+    val page = currentPage
+    return listOf(page, page + 1).take(if (isDualPageVisible) 2 else 1).filter(quranInfo::isValidPage)
+  }
+
+  private fun isLastPage(page: Int): Boolean = !quranInfo.isValidPage(page + 1)
+  // endregion
 
   private fun onAudioPlaybackAyahChanged(suraAyah: SuraAyah?) {
     if (suraAyah != null) {
@@ -1087,6 +1210,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
 
       if (showingTranslation != currentValue) {
         if (showingTranslation) {
+          hiddenAyahs.stop()
           pagerAdapter.setTranslationMode()
           updateActionBarSpinner()
           onShowingTranslationBackCallback.isEnabled = true
@@ -1204,6 +1328,10 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     state.putBoolean(LAST_ACTIONBAR_STATE, isActionBarHidden)
     state.putBoolean(LAST_WAS_DUAL_PAGES, isDualPages)
     state.putPlace(LAST_TRANSLATION_PLACE, currentTranslationPlace())
+    hiddenAyahs.hiding.value?.let { hiding ->
+      val shownThrough = hiding.shownThrough.flatMap { (page, ayah) -> listOf(page, ayah.sura, ayah.ayah) }
+      state.putIntArray(LAST_SHOWN_WHILE_RECITING, shownThrough.toIntArray())
+    }
     state.putBoolean(LAST_FOLDING_STATE, isFoldableDeviceOpenAndVertical)
     super.onSaveInstanceState(state)
   }
@@ -1235,6 +1363,12 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   override fun onPrepareOptionsMenu(menu: Menu): Boolean {
     super.onPrepareOptionsMenu(menu)
 
+    // the pages of a translation aren't laid out like the Quran's
+    menu.findItem(R.id.hide_ayahs)?.isVisible = !showingTranslation
+    if (resources.configuration.screenWidthDp >= MIN_WIDTH_FOR_ALL_ICONS_DP) {
+      menu.findItem(R.id.goto_translation)?.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+    }
+
     val quran = menu.findItem(R.id.goto_quran)
     val translation = menu.findItem(R.id.goto_translation)
     if (quran != null && translation != null) {
@@ -1259,6 +1393,9 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
         quranEventLogger.switchToTranslationMode(translations!!.size)
         switchToTranslation()
       }
+      return true
+    } else if (itemId == R.id.hide_ayahs) {
+      startReciting()
       return true
     } else if (itemId == R.id.page_theme) {
       showPageThemeSheet()
@@ -1459,6 +1596,8 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   }
 
   fun toggleActionBar() {
+    // there's only the bar for reciting while the ayahs are hidden
+    if (hiddenAyahs.isOn) return
     if (isActionBarHidden) {
       setUiVisibility(true)
 
@@ -1894,6 +2033,8 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   private fun onAyahMenuAction(action: AyahMenuAction) {
     when (action) {
       is AyahMenuAction.Play -> {
+        // the audio bar needs its place back
+        hiddenAyahs.stop()
         quranEventLogger.logAudioPlayback(
           QuranEventLogger.AudioPlaybackSource.AYAH,
           currentQariItem(), isDualPages, showingTranslation, isSplitScreen
@@ -2044,6 +2185,9 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     private const val AUDIO_DOWNLOAD_KEY = "AUDIO_DOWNLOAD_KEY"
     private val JUMP_BACK_TOAST_DURATION = 15.seconds
     private val MISTAKE_TOAST_DURATION = 6.seconds
+    private val RECITING_HINT_DURATION = 10.seconds
+    private const val MIN_WIDTH_FOR_ALL_ICONS_DP = 400
+    private const val LAST_SHOWN_WHILE_RECITING = "LAST_SHOWN_WHILE_RECITING"
     private const val LAST_READ_PAGE = "LAST_READ_PAGE"
     private const val LAST_READING_SESSION_ID = "LAST_READING_SESSION_ID"
     private const val LAST_READING_MODE_IS_TRANSLATION = "LAST_READING_MODE_IS_TRANSLATION"

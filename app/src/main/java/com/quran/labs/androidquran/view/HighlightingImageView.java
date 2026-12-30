@@ -25,6 +25,7 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatImageView;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.DisplayCutoutCompat;
@@ -59,6 +60,8 @@ public class HighlightingImageView extends AppCompatImageView {
   // when enabled, will draw bounds around each glyph to visualize the glyph bounds
   private static final boolean DEBUG_BOUNDS = false;
 
+  private static final int BLANK_ALPHA = 0x16;
+
   private static int overlayTextColor = -1;
   private static int headerFooterSize;
   private static int headerFooterFontSize;
@@ -85,6 +88,10 @@ public class HighlightingImageView extends AppCompatImageView {
   private Map<AyahHighlight, List<AyahBounds>> highlightCoordinates;
   private Set<ImageDrawHelper> imageDrawHelpers;
   private ValueAnimator animator;
+
+  private boolean isHiding = false;
+  private HiddenArea hiddenArea = null;
+  private final Paint blankPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
   private int topSafeOffset = 0;
   private int bottomSafeOffset = 0;
@@ -168,6 +175,13 @@ public class HighlightingImageView extends AppCompatImageView {
         topBottom + bottomSafeOffset);
     fontSize = scrollable ? scrollableHeaderFooterFontSize :
         landscape ? dualPageHeaderFooterFontSize : headerFooterFontSize;
+  }
+
+  /** While hiding without knowing the area to hide yet, nothing of the page is drawn. */
+  public void setHiding(boolean isHiding, @Nullable HiddenArea hiddenArea) {
+    this.isHiding = isHiding;
+    this.hiddenArea = hiddenArea;
+    invalidate();
   }
 
   public void unHighlight(int surah, int ayah, HighlightType type) {
@@ -526,9 +540,15 @@ public class HighlightingImageView extends AppCompatImageView {
   @Override
   protected void onDraw(@NonNull Canvas canvas) {
     final Drawable d = getDrawable();
-    if (d == null) {
-      // no image, forget it.
+    if (d == null || (isHiding && hiddenArea == null)) {
+      // no image, or not known yet what of it may be seen - forget it.
       return;
+    }
+
+    if (hiddenArea != null) {
+      final int brightness = isNightMode ? nightModeTextBrightness : 0;
+      blankPaint.setColor(Color.argb(BLANK_ALPHA, brightness, brightness, brightness));
+      hiddenArea.drawBlanks(canvas, this, blankPaint);
     }
 
     // draw the highlights that go under the page image first
@@ -538,6 +558,9 @@ public class HighlightingImageView extends AppCompatImageView {
 
     // Save the canvas before applying any clippings
     canvas.save();
+    if (hiddenArea != null) {
+      hiddenArea.clip(canvas, this);
+    }
 
     // Draw highlights that involve clipping the canvas (HIDE, COLOR)
     // Note: this must be done before the super.onDraw call so that HighlightsDrawer has a chance

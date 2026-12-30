@@ -48,6 +48,7 @@ import com.quran.recitation.presenter.RecitationPopupPresenter
 import com.quran.recitation.presenter.RecitationPresenter
 import com.qurantutor.learning.mistakes.Mistake
 import com.qurantutor.learning.mistakes.MistakeKind
+import com.qurantutor.learning.reciting.HiddenAyahs
 import com.qurantutor.learning.similar.DifferingWords
 import com.qurantutor.learning.similar.SimilarAyah
 import com.qurantutor.learning.similar.SimilarAyahsSource
@@ -78,6 +79,7 @@ import kotlin.time.Instant
 class AyahTrackerPresenterTest {
   private val quranInfo = QuranInfo(MadaniDataSource())
   private val readingEventPresenter = ReadingEventPresenter(quranInfo)
+  private val hiddenAyahs = HiddenAyahs(quranInfo)
   private val page = FakePage()
   private val bookmarks = FakeBookmarksDao()
   private val readingBookmarks = FakeReadingBookmarksDao()
@@ -109,6 +111,7 @@ class AyahTrackerPresenterTest {
       },
       mistakes,
       DifferingWords(NoSimilarAyahs, NoArabicText, NoArabicText, FakeSettings()),
+      hiddenAyahs,
       AudioStatusRepository(),
       NoRecitation,
       RecitationEventPresenter(),
@@ -244,6 +247,29 @@ class AyahTrackerPresenterTest {
     touch(EventType.SINGLE_TAP, ayah = 4)
     assertThat(clicks).hasSize(1)
     assertThat(opened).containsExactly(SuraAyah(1, 4))
+  }
+
+  @Test
+  fun `holding a hidden ayah starts from it, and holding a shown one selects it`() {
+    hiddenAyahs.start(listOf(1))
+    touch(EventType.LONG_PRESS, ayah = 4)
+    touch(EventType.LONG_PRESS_DRAG, ayah = 2)
+    touch(EventType.LONG_PRESS_END, ayah = 2)
+    assertThat(selection).isEqualTo(AyahSelection.None)
+    assertThat(hiddenAyahs.hiding.value?.next).isEqualTo(SuraAyah(1, 4))
+
+    touch(EventType.LONG_PRESS, ayah = 3)
+    assertThat(selection).isEqualTo(AyahSelection.Ayah(SuraAyah(1, 3)))
+  }
+
+  @Test
+  fun `two quick taps count as two while reciting`() = runTest(UnconfinedTestDispatcher()) {
+    val clicks = mutableListOf<Unit>()
+    backgroundScope.launch { readingEventPresenter.clicksFlow.collect { clicks += it } }
+    hiddenAyahs.start(listOf(1))
+    touch(EventType.SINGLE_TAP, ayah = 4)
+    touch(EventType.DOUBLE_TAP, ayah = 4)
+    assertThat(clicks).hasSize(2)
   }
 
   @Test

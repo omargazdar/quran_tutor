@@ -12,6 +12,7 @@ import com.quran.labs.androidquran.ui.helpers.HighlightTypes
 import com.quran.labs.androidquran.ui.helpers.QuranDisplayHelper
 import com.quran.labs.androidquran.ui.util.ImageAyahUtils
 import com.quran.labs.androidquran.util.QuranUtils
+import com.quran.labs.androidquran.view.HiddenArea
 import com.quran.labs.androidquran.view.HighlightingImageView
 import com.quran.page.common.data.AyahBounds
 import com.quran.page.common.data.AyahCoordinates
@@ -20,6 +21,7 @@ import com.quran.page.common.data.coordinates.PageGlyphsCoords
 import com.quran.page.common.draw.ImageDrawHelper
 import com.qurantutor.learning.mistakes.Mistake
 import com.qurantutor.learning.mistakes.wordsToMark
+import com.qurantutor.learning.reciting.Hiding
 import com.qurantutor.learning.similar.MarkedWords
 
 open class AyahImageTrackerItem @JvmOverloads constructor(
@@ -31,9 +33,11 @@ open class AyahImageTrackerItem @JvmOverloads constructor(
   val ayahView: HighlightingImageView
 ) : AyahTrackerItem(page) {
   @JvmField var coordinates: Map<String, List<AyahBounds>>? = null
+  private var lineCoordinates: Map<String, List<AyahBounds>> = emptyMap()
   @JvmField var pageGlyphsCoords: PageGlyphsCoords? = null
   private var mistakes: List<Mistake> = emptyList()
   private var differingWords: Map<SuraAyah, MarkedWords> = emptyMap()
+  private var hiding: Hiding? = null
 
   override fun onSetPageBounds(pageCoordinates: PageCoordinates) {
     if (this.page == pageCoordinates.page) {
@@ -57,15 +61,44 @@ open class AyahImageTrackerItem @JvmOverloads constructor(
     if (this.page == ayahCoordinates.page) {
       val coordinates = ayahCoordinates.ayahCoordinates
       this.coordinates = coordinates
+      this.lineCoordinates = ayahCoordinates.ayahLineCoordinates
       this.pageGlyphsCoords = ayahCoordinates.glyphCoordinates
       if (coordinates.isNotEmpty()) {
         ayahView.setAyahData(ayahCoordinates)
         ayahView.invalidate()
       }
+      hideAyahs()
       underlineMistakes()
       boxDifferingWords()
     }
   }
+
+  override fun onHiding(hiding: Hiding?) {
+    if (hiding == this.hiding) return
+    this.hiding = hiding
+    hideAyahs()
+    underlineMistakes()
+    boxDifferingWords()
+    hiding?.shownThrough?.get(page)?.let { scrollTo(it.sura, it.ayah) }
+  }
+
+  /** For a page that's taller than the screen. */
+  protected open fun scrollTo(sura: Int, ayah: Int) {}
+
+  private fun hideAyahs() {
+    val hiding = hiding
+    val area =
+      if (hiding == null || lineCoordinates.isEmpty()) null
+      else HiddenArea.of(page, hiding, lineCoordinates, pageGlyphsCoords)
+    ayahView.setHiding(hiding != null, area)
+  }
+
+  /** Marks on a hidden ayah would say something about it. */
+  private fun isHidden(ayah: SuraAyah): Boolean = hiding?.isHidden(page, ayah) == true
+
+  /** Empty if the page has no word positions. */
+  fun wordCounts(): Map<SuraAyah, Int> =
+    pageGlyphsCoords?.glyphsByAyah.orEmpty().keys.associateWith { wordCountOnPage(it) }.filterValues { it > 0 }
 
   override fun onDifferingWords(words: Map<SuraAyah, MarkedWords>) {
     differingWords = words
@@ -82,7 +115,7 @@ open class AyahImageTrackerItem @JvmOverloads constructor(
 
   /** Empty if the page has no word positions or counts the words differently. */
   private fun wordsToBox(ayah: SuraAyah): Set<Int> =
-    differingWords[ayah]?.takeIf { it.wordCount == wordCountOnPage(ayah) }?.positions.orEmpty()
+    differingWords[ayah]?.takeIf { it.wordCount == wordCountOnPage(ayah) && !isHidden(ayah) }?.positions.orEmpty()
 
   private fun wordCountOnPage(ayah: SuraAyah): Int =
     pageGlyphsCoords?.glyphsByAyah?.get(ayah).orEmpty().count { it.glyph is AyahGlyph.WordGlyph }
@@ -99,7 +132,7 @@ open class AyahImageTrackerItem @JvmOverloads constructor(
 
   private fun underlineMistakes() {
     ayahView.unHighlight(HighlightTypes.MISTAKE)
-    val keys = mistakes.groupBy { it.ayah }.flatMapTo(mutableSetOf()) { (ayah, mistakes) ->
+    val keys = mistakes.filterNot { isHidden(it.ayah) }.groupBy { it.ayah }.flatMapTo(mutableSetOf()) { (ayah, mistakes) ->
       val ayahKey = "${ayah.sura}:${ayah.ayah}"
       wordsToMark(mistakes, wordCountOnPage(ayah))?.map { "$ayahKey:$it" } ?: listOf(ayahKey)
     }

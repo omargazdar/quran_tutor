@@ -5,6 +5,10 @@
           android:title="@string/menu_bookmarks"
           app:actionViewClass="com.quran.mobile.feature.ayahmenu.PageBookmarkWrapper"
           app:showAsAction="always" />
+    <item android:id="@+id/hide_ayahs"
+          android:icon="@drawable/ic_hide_ayahs"
+          android:title="@string/learning_hide_ayahs"
+          app:showAsAction="always" />
     <item android:id="@+id/goto_translation"
           android:icon="@drawable/ic_translation"
           android:title="@string/menu_translation"
