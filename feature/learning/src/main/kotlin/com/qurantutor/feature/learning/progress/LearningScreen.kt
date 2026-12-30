@@ -23,7 +23,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -82,10 +81,8 @@ interface LearningActions {
 @Composable
 internal fun LearningScreen(state: LearningState?, quranNaming: QuranNaming, actions: LearningActions) {
   Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-    if (state == null) {
-      Box(contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-      return@Surface
-    }
+    // nothing spins while it loads, as the pager keeps this tab going even when it's out of view
+    if (state == null) return@Surface
     var chosenPage by rememberSaveable { mutableStateOf<Int?>(null) }
     LearningContent(state, quranNaming, actions, onChoosePage = { chosenPage = it })
     state.progress.pages.find { it.page == chosenPage }?.let { page ->
