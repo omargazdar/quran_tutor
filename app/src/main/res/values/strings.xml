@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">Quran</string>
   <string name="downloadPrompt_title">Download Required Files?</string>
-  <string name="downloadPrompt">In order for Quran Android to work properly,
+  <string name="downloadPrompt">In order for the app to work properly,
         we need to download some files. If you do not do this now, the app
         may not work reliably and will require an Internet connection for reading.
         Would you like to download the required files now?
