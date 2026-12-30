@@ -60,7 +60,8 @@ class RevisionPresenter(
     when (event) {
       // a session goes on as it was
       RevisionEvent.Refresh -> if (screen is Overview || screen is RevisionScreenState.Loading) run { showOverview() }
-      is RevisionEvent.Start -> run { start(event.isExtra) }
+      is RevisionEvent.Start -> run { start(revision.plan(event.isExtra)) }
+      is RevisionEvent.StartWith -> run { start(revision.planFor(event.ayahs)) }
       RevisionEvent.Reveal -> (screen as? Reciting)?.let { screen = it.copy(isRevealed = true) }
       is RevisionEvent.Answer -> run { answer(event.grade) }
       RevisionEvent.UndoAnswer -> run { undoAnswer() }
@@ -88,8 +89,7 @@ class RevisionPresenter(
     showOverview()
   }
 
-  private suspend fun start(isExtra: Boolean) {
-    val planned = revision.plan(isExtra)
+  private suspend fun start(planned: RevisionPlan) {
     if (planned.pages.isEmpty()) return showOverview()
     plan = planned
     grades.clear()

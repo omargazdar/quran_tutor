@@ -6,6 +6,9 @@ interface MistakesDao {
   /** The mistakes that haven't been cleared, newest first. */
   fun currentMistakes(): Flow<List<Mistake>>
 
+  /** Every mistake, newest first, including the ones that have been cleared. */
+  suspend fun history(): List<Mistake>
+
   /** Also puts back a mistake that was deleted. */
   suspend fun add(mistake: Mistake)
 

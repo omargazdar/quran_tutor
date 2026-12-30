@@ -61,6 +61,9 @@ sealed interface RevisionEvent {
   /** The records may have changed while another screen was open. */
   data object Refresh : RevisionEvent
   data class Start(val isExtra: Boolean) : RevisionEvent
+
+  /** A session of the ayahs that the learner chose, whether or not they're due. */
+  data class StartWith(val ayahs: List<SuraAyah>) : RevisionEvent
   data object Reveal : RevisionEvent
   data class Answer(val grade: Grade) : RevisionEvent
   data object UndoAnswer : RevisionEvent

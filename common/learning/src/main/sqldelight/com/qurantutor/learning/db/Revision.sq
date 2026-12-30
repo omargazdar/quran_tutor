@@ -71,3 +71,7 @@ SELECT * FROM revision_settings WHERE id = 1;
 
 saveSettings:
 INSERT OR REPLACE INTO revision_settings(id, ayahs_per_day, reminder_minute) VALUES (1, ?, ?);
+
+-- Leaves an answer that's already here as it is.
+restoreToLog:
+INSERT OR IGNORE INTO review_log(id, sura, ayah, grade, reviewed_at) VALUES (?, ?, ?, ?, ?);

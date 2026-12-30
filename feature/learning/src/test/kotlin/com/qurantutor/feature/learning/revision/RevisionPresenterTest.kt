@@ -159,6 +159,19 @@ class RevisionPresenterTest {
   }
 
   @Test
+  fun `chosen ayahs can be revised even when nothing is due`() = runTest {
+    val presenter = presenter(texts)
+    presenter.send(RevisionEvent.StartWith(listOf(SuraAyah(112, 2), SuraAyah(112, 4))))
+    // the screen refreshes as it opens, which mustn't end the session
+    presenter.send(RevisionEvent.Refresh)
+    val page = presenter.screen() as Reciting
+    assertThat(page.ayahs.filter { it.isAsked }.map { it.ayah })
+      .containsExactly(SuraAyah(112, 2), SuraAyah(112, 4)).inOrder()
+    repeat(2) { presenter.answer(Grade.CORRECT) }
+    assertThat(dao.log).hasSize(2)
+  }
+
+  @Test
   fun `without the Arabic text it offers the download`() = runTest {
     dao.addMemorized(listOf(AyahSpan(112, 1, 1)), now, isNew = false)
     val presenter = presenter(FakeTextSource())

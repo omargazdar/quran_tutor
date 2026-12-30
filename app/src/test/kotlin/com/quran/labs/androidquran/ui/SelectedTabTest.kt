@@ -33,6 +33,7 @@ import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import java.util.concurrent.TimeUnit
 import com.quran.mobile.feature.notes.R as NotesR
+import com.qurantutor.feature.learning.R as LearningR
 
 @Config(application = TestApplication::class, sdk = [33])
 @RunWith(RobolectricTestRunner::class)
@@ -45,6 +46,7 @@ class SelectedTabTest {
   private val juzs = R.string.quran_juz2
   private val bookmarks = R.string.menu_bookmarks
   private val notes = NotesR.string.notes_title
+  private val learning = LearningR.string.learning_tab
 
   @After
   fun tearDown() {
@@ -65,7 +67,7 @@ class SelectedTabTest {
 
   @Test
   fun `recreating the screen keeps the selected tab`() = home {
-    for (tab in listOf(juzs, bookmarks, notes, suras)) {
+    for (tab in listOf(juzs, bookmarks, notes, learning, suras)) {
       select(tab)
       recreateAndSettle()
       assertSelected(tab)
@@ -74,7 +76,7 @@ class SelectedTabTest {
 
   @Test
   fun `changing the layout direction keeps the selected tab`() = home {
-    for (tab in listOf(suras, juzs, bookmarks, notes)) {
+    for (tab in listOf(suras, juzs, bookmarks, notes, learning)) {
       select(tab)
       switchTo("ar-rEG-ldrtl", rtl = true)
       assertSelected(tab)

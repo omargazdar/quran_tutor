@@ -4,7 +4,9 @@ import com.quran.data.core.QuranInfo
 import com.quran.data.model.SuraAyah
 import com.qurantutor.learning.mistakes.Mistake
 import com.qurantutor.learning.mistakes.MistakeKind
+import com.qurantutor.learning.mistakes.MistakesDao
 import dev.zacsweers.metro.Inject
+import kotlinx.coroutines.flow.first
 import java.util.TimeZone
 
 /** [mistakes] are only the current ones. */
@@ -12,6 +14,12 @@ data class RevisionRecords(
   val ranges: List<MemorizedRange>,
   val reviews: List<Review>,
   val mistakes: List<Mistake>
+)
+
+internal suspend fun revisionRecords(revisionDao: RevisionDao, mistakesDao: MistakesDao) = RevisionRecords(
+  ranges = revisionDao.memorized().first(),
+  reviews = revisionDao.reviews(),
+  mistakes = mistakesDao.currentMistakes().first()
 )
 
 /**
@@ -33,6 +41,9 @@ data class PlannedPage(val page: Int, val ayahs: List<SuraAyah>)
 /** The learner was at [from] and carried on from [to]. */
 data class MixUp(val from: SuraAyah, val to: SuraAyah)
 
+internal fun Mistake.mixUp(): MixUp? =
+  jumpedTo?.takeIf { kind == MistakeKind.JUMPED && it != ayah }?.let { MixUp(ayah, it) }
+
 /** Picks what to revise from what is memorized and from every ayah with a mistake, memorized or not. */
 class RevisionPlanner @Inject constructor(private val quranInfo: QuranInfo) {
 
@@ -51,9 +62,7 @@ class RevisionPlanner @Inject constructor(private val quranInfo: QuranInfo) {
   ): RevisionPlan {
     val reviews = records.reviews.associateBy { it.ayah }
     val mistakes = records.mistakes.groupBy { it.ayah }
-    val revisedToday = records.reviews
-      .filter { it.lastReviewedAt.localDay(zone) == today }
-      .mapTo(mutableSetOf()) { it.ayah }
+    val revisedToday = records.revisedOn(today, zone)
 
     val ranges = records.ranges.flatMap { range ->
       (range.span.firstAyah..range.span.lastAyah).map { SuraAyah(range.span.sura, it) to range }
@@ -65,7 +74,30 @@ class RevisionPlanner @Inject constructor(private val quranInfo: QuranInfo) {
 
     val limit = if (isExtra) ayahsPerDay else (ayahsPerDay - revisedToday.size).coerceAtLeast(0)
     val picked = candidates.take(limit).mapTo(mutableSetOf()) { it.ayah }
-    val confused = records.mistakes.mapNotNull { it.mixUp() }.distinct()
+    return planOf(picked, records.mistakes.mapNotNull { it.mixUp() }, revisedToday, waiting = candidates.size)
+  }
+
+  /** [history] is every mistake, as a pair that was confused before is asked about again if both are in [ayahs]. */
+  fun planFor(
+    ayahs: List<SuraAyah>,
+    records: RevisionRecords,
+    history: List<Mistake>,
+    today: Long,
+    zone: TimeZone
+  ): RevisionPlan {
+    val chosen = ayahs.toSet()
+    val mixUps = records.mistakes.mapNotNull { it.mixUp() } +
+      history.mapNotNull { it.mixUp() }.filter { it.from in chosen && it.to in chosen }
+    return planOf(chosen, mixUps, records.revisedOn(today, zone), waiting = chosen.size)
+  }
+
+  private fun planOf(
+    picked: Set<SuraAyah>,
+    mixUps: List<MixUp>,
+    revisedToday: Set<SuraAyah>,
+    waiting: Int
+  ): RevisionPlan {
+    val confused = mixUps.distinct()
     val partners = confused
       .filter { it.from in picked || it.to in picked }
       .flatMap { listOf(it.from, it.to) }
@@ -76,11 +108,14 @@ class RevisionPlanner @Inject constructor(private val quranInfo: QuranInfo) {
       pages = ayahs.sorted()
         .groupBy { quranInfo.getPageFromSuraAyah(it.sura, it.ayah) }
         .map { (page, ayahs) -> PlannedPage(page, ayahs) },
-      waiting = candidates.size,
+      waiting = waiting,
       revisedToday = revisedToday.size,
       mixUps = confused.filter { it.from in ayahs || it.to in ayahs }
     )
   }
+
+  private fun RevisionRecords.revisedOn(day: Long, zone: TimeZone): Set<SuraAyah> =
+    reviews.filter { it.lastReviewedAt.localDay(zone) == day }.mapTo(mutableSetOf()) { it.ayah }
 
   /** Null if [ayah] can wait. */
   private fun candidate(
@@ -112,9 +147,6 @@ class RevisionPlanner @Inject constructor(private val quranInfo: QuranInfo) {
 
   private fun MemorizedRange.isNewOn(today: Long, zone: TimeZone): Boolean =
     isNew && today - addedAt.localDay(zone) < DAYS_NEW
-
-  private fun Mistake.mixUp(): MixUp? =
-    jumpedTo?.takeIf { kind == MistakeKind.JUMPED && it != ayah }?.let { MixUp(ayah, it) }
 
   private companion object {
     /** How long something just memorized comes back every day. */
