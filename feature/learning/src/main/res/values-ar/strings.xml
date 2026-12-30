@@ -12,4 +12,35 @@
   <string name="learning_similar_sura_ayahs">%1$s، %2$s</string>
   <string name="learning_similar_back_to">الرجوع إلى %1$s</string>
   <string name="learning_similar_dismiss">إغلاق</string>
+  <string name="learning_mistake_forgot">نسيان</string>
+  <string name="learning_mistake_forgot_detail">لم أتذكر هذه الآية</string>
+  <string name="learning_mistake_wrong_word">كلمة خاطئة</string>
+  <string name="learning_mistake_wrong_word_detail">قلت كلمة أخرى أو أسقطت كلمة</string>
+  <string name="learning_mistake_wrong_vowel">خطأ في التشكيل</string>
+  <string name="learning_mistake_wrong_vowel_detail">الكلمة صحيحة والحركة أو الإعراب خطأ</string>
+  <string name="learning_mistake_jumped">انتقال إلى آية متشابهة</string>
+  <string name="learning_mistake_jumped_detail">أكملت من موضع آخر</string>
+  <string name="learning_mistake_jumped_to">انتقال إلى %1$s</string>
+
+  <string name="learning_mistake_word_hint">إن كان الخطأ في كلمة واحدة فاضغط عليها أولًا.</string>
+  <string name="learning_mistake_marked_before">أخطاء سابقة</string>
+  <string name="learning_mistake_where_to">إلى أين انتقلت؟</string>
+  <string name="learning_mistake_somewhere_else">موضع آخر</string>
+  <string name="learning_mistake_search">سورة أو 28:31 أو كلمات من الآية</string>
+  <string name="learning_mistake_add_ayah_number">أضف رقم الآية من %1$s، من 1 إلى %2$s</string>
+  <string name="learning_mistake_nothing_found">لا توجد نتائج</string>
+  <string name="learning_mistake_not_sure_where">لست متأكدًا من الموضع</string>
+  <string name="learning_mistake_back">رجوع</string>
+  <string name="learning_mistake_not_saved">تعذّر الحفظ. تأكد من وجود مساحة خالية في هاتفك.</string>
+  <string name="learning_mistake_options">خيارات</string>
+  <string name="learning_mistake_clear">أتقنتها الآن</string>
+  <string name="learning_mistake_delete">حذف</string>
+  <string name="learning_mistake_marked">تم تسجيل الخطأ</string>
+  <string name="learning_mistake_cleared">أزيل من أخطائك</string>
+  <string name="learning_mistake_deleted">حُذف الخطأ</string>
+  <string name="learning_mistake_undo">تراجع</string>
+
+  <string name="learning_my_mistakes">أخطائي</string>
+  <string name="learning_no_mistakes">لم تسجّل أي خطأ بعد. اضغط مطولًا على آية أثناء القراءة ثم اختر «تسجيل خطأ».</string>
+  <string name="learning_mistake_ayah">الآية %1$s</string>
 </resources>

@@ -10,6 +10,7 @@ dependencies {
   implementation(project(":common:data"))
   implementation(project(":common:audio"))
   implementation(project(":common:bookmark"))
+  implementation(project(":common:learning"))
   implementation(project(":common:reading"))
   implementation(project(":common:analytics"))
   implementation(project(":common:drawing"))

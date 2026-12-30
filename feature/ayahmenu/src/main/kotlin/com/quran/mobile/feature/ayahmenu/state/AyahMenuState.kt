@@ -29,6 +29,8 @@ sealed interface AyahMenuState {
     val otherCollectionCount: Int? = null,
     val noteCount: Int = 0,
     val similarAyahCount: Int = 0,
+    /** Null if a mistake can't be marked, as it's for one ayah at a time. */
+    val mistakeCount: Int? = null,
     val isSharingEnabled: Boolean = true,
     val isRecitationEnabled: Boolean = false,
     val locationResolver: (Context, ReadingBookmark) -> String? = { _, _ -> null },
@@ -60,6 +62,7 @@ sealed interface AyahMenuEvent {
   data object Play : AyahMenuEvent
   data object ShowTranslation : AyahMenuEvent
   data object ShowSimilarAyahs : AyahMenuEvent
+  data object MarkMistake : AyahMenuEvent
   data object Copy : AyahMenuEvent
   data object ShareLink : AyahMenuEvent
   data object ShareText : AyahMenuEvent

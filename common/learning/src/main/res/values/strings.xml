@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="learning_similar_ayahs">Similar ayahs</string>
+  <string name="learning_mark_mistake">Mark mistake</string>
 </resources>

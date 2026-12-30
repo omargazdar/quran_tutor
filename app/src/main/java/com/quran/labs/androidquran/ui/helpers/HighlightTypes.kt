@@ -4,12 +4,14 @@ import androidx.annotation.ColorRes
 import com.quran.data.model.bookmark.ReadingBookmarkType
 import com.quran.data.model.highlight.HighlightColor
 import com.quran.data.model.highlight.HighlightType
+import com.quran.data.model.highlight.HighlightType.Mode.DASHED_UNDERLINE
 import com.quran.data.model.highlight.HighlightType.Mode.HIGHLIGHT
 import com.quran.data.model.highlight.HighlightType.Mode.UNDERLAY
 import com.quran.data.model.highlight.HighlightType.Mode.UNDERLINE
 import com.quran.labs.androidquran.R
 import com.quran.labs.androidquran.common.ui.core.HighlightColors
 import com.quran.mobile.common.ui.core.R as UiCoreR
+import com.qurantutor.learning.R as LearningR
 
 object HighlightTypes {
 
@@ -67,6 +69,14 @@ object HighlightTypes {
       UNDERLINE,
       nightColorResId = UiCoreR.color.reading_bookmark_page_red_night
     )
+  )
+
+  /** Dashed, so that it can't be taken for the red reading bookmark. */
+  val MISTAKE = HighlightType(
+    FIRST_READING_BOOKMARK_ID + 3,
+    LearningR.color.learning_mistake,
+    DASHED_UNDERLINE,
+    nightColorResId = LearningR.color.learning_mistake_night
   )
 
   val readingBookmarks: Collection<HighlightType> = READING_BOOKMARKS.values

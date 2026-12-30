@@ -47,6 +47,8 @@ import com.quran.mobile.linebyline.data.model.PageModel
 import com.quran.mobile.mapper.imlaei.data.ImlaeiUthmaniMapper
 import com.quran.mobile.mapper.imlaei.data.WordAlignment
 import com.quran.reading.common.ReadingEventPresenter
+import com.qurantutor.learning.mistakes.MistakesDao
+import com.qurantutor.learning.mistakes.wordsToMark
 import dev.zacsweers.metro.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -70,6 +72,7 @@ class QuranLineByLinePresenter @Inject constructor(
   private val bookmarksDao: BookmarksDao,
   private val highlightsDao: HighlightsDao,
   private val readingBookmarksDao: ReadingBookmarksDao,
+  private val mistakesDao: MistakesDao,
   private val readingEventPresenter: ReadingEventPresenter,
   private val audioStatusRepository: AudioStatusRepository,
   private val selectionHelper: SelectionHelper,
@@ -121,8 +124,9 @@ class QuranLineByLinePresenter @Inject constructor(
     return combine(
       pageSelection(),
       readingBookmarksForPage(),
+      mistakesForPage(),
       lineByLineSettings.displaySettingsFlow
-    ) { highlights, readingBookmarks, displaySettings ->
+    ) { highlights, readingBookmarks, mistakes, displaySettings ->
       val displayText = DisplayText(
         quranPageInfo.suraName(page),
         quranPageInfo.juz(page),
@@ -156,6 +160,7 @@ class QuranLineByLinePresenter @Inject constructor(
         pageDetails.ayahMarkers,
         highlights,
         readingBookmarks,
+        mistakes,
         sidelines,
         targetScrollPosition,
         showSidelines,
@@ -413,6 +418,20 @@ class QuranLineByLinePresenter @Inject constructor(
           }
           .filter { it.ayahHighlights.isNotEmpty() }
           .toImmutableList()
+      }
+      .distinctUntilChanged()
+  }
+
+  /** The bounds of each word with a mistake, or of the whole ayah where it wasn't about one word. */
+  private fun mistakesForPage(): Flow<ImmutableList<AyahHighlight>> {
+    return mistakesDao.currentMistakes()
+      .map { mistakes ->
+        val pageDetails = pageDetailsFetcher.await()
+        mistakes.groupBy { it.ayah }.flatMap { (ayah, ayahMistakes) ->
+          val words = pageDetails.wordBounds.filter { it.sura == ayah.sura && it.ayah == ayah.ayah }
+          wordsToMark(ayahMistakes, words.size)?.map { words[it - 1].asAyahHighlight() }
+            ?: pageDetails.ayahBounds.filter { it.sura == ayah.sura && it.ayah == ayah.ayah }
+        }.toImmutableList()
       }
       .distinctUntilChanged()
   }

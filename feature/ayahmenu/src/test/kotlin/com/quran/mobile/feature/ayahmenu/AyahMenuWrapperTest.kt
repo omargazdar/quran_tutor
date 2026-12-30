@@ -13,6 +13,7 @@ import com.quran.data.di.AppCoroutineScope
 import com.quran.data.model.SuraAyah
 import com.quran.data.model.selection.AyahSelection
 import com.quran.data.model.selection.SelectionIndicator
+import com.quran.labs.test.FakeMistakesDao
 import com.quran.labs.test.FakeReadingBookmarksDao
 import com.quran.mobile.di.QuranReadingActivityComponent
 import com.quran.mobile.di.QuranReadingActivityComponentProvider
@@ -49,7 +50,7 @@ class AyahMenuWrapperTest {
         AyahMenuPresenter(
           sharing, onAction, reading, FakeHighlightsDao(), bookmarks, FakeBookmarksDao(), FakeNotesDao(),
           FakeReadingBookmarkUpdater(), FakeRecitationPresenter(), FakeSimilarAyahs(),
-          FakeQuranNaming, quranInfo, scope
+          FakeMistakesDao(), FakeQuranNaming, quranInfo, scope
         )
       }
     }
