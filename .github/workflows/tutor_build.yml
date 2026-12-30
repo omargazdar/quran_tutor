@@ -1,0 +1,63 @@
+name: Quran Tutor build
+
+# Builds the fork's test app, runs the tests, and attaches the app to the run so it can be
+# downloaded and installed on a phone.
+on:
+  push:
+    branches:
+      - learning
+  pull_request:
+    branches:
+      - learning
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the Code
+        uses: actions/checkout@v7
+
+      - name: Setup JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version-file: .github/workflows/.java-version
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build debug APK
+        run: ./gradlew assembleMadaniDebug
+
+      - name: Upload the test app
+        uses: actions/upload-artifact@v7
+        with:
+          name: quran-tutor-debug-apk
+          path: app/build/outputs/apk/madani/debug/app-madani-debug.apk
+          retention-days: 14
+
+      - name: Run SqlDelight migration tests
+        run: ./gradlew verifySqlDelightMigration
+
+      - name: Run tests
+        run: ./gradlew testMadaniDebug testReleaseUnitTest -PdisableFirebase
+
+      - name: Upload test report
+        uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: unit_test_report
+          path: app/build/reports/tests/testMadaniDebugUnitTest/
+          retention-days: 3
+
+env:
+  GRADLE_OPTS: -Dorg.gradle.jvmargs="-Xmx8G -XX:MaxMetaspaceSize=1G -XX:+HeapDumpOnOutOfMemoryError -XX:+UseParallelGC -Dfile.encoding=UTF-8"
