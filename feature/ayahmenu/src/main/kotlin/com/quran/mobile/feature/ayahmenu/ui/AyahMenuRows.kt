@@ -351,6 +351,16 @@ internal fun AyahMenuSimilarAyahsRow(count: Int, onShow: () -> Unit, modifier: M
 }
 
 @Composable
+internal fun AyahMenuMistakeRow(count: Int, onMark: () -> Unit, modifier: Modifier = Modifier) {
+  AyahMenuRow(
+    icon = ImageVector.vectorResource(LearningR.drawable.ic_mistake),
+    label = stringResource(LearningR.string.learning_mark_mistake),
+    onClick = onMark,
+    modifier = modifier
+  ) { MenuCount(count) }
+}
+
+@Composable
 private fun MenuCount(count: Int) {
   if (count <= 0) return
   Text(

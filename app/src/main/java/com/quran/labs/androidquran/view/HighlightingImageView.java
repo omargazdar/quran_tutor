@@ -2,6 +2,7 @@ package com.quran.labs.androidquran.view;
 
 import static com.quran.data.model.highlight.HighlightType.Mode.BACKGROUND;
 import static com.quran.data.model.highlight.HighlightType.Mode.COLOR;
+import static com.quran.data.model.highlight.HighlightType.Mode.DASHED_UNDERLINE;
 import static com.quran.data.model.highlight.HighlightType.Mode.HIDE;
 import static com.quran.data.model.highlight.HighlightType.Mode.HIGHLIGHT;
 import static com.quran.data.model.highlight.HighlightType.Mode.UNDERLAY;
@@ -95,7 +96,7 @@ public class HighlightingImageView extends AppCompatImageView {
       () -> currentHighlights,
       c -> { super.onDraw(c); return Unit.INSTANCE; },
       () -> isNightMode,
-      UNDERLAY, UNDERLINE
+      UNDERLAY, UNDERLINE, DASHED_UNDERLINE
   );
 
   // Draws highlights that need to run before the page image is drawn (to apply clippings)

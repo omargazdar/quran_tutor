@@ -13,4 +13,39 @@
   <string name="learning_similar_sura_ayahs">%1$s, %2$s</string>
   <string name="learning_similar_back_to">Back to %1$s</string>
   <string name="learning_similar_dismiss">Dismiss</string>
+
+  <!-- kinds of mistake -->
+  <string name="learning_mistake_forgot">Forgot</string>
+  <string name="learning_mistake_forgot_detail">Couldn\'t remember what comes next</string>
+  <string name="learning_mistake_wrong_word">Wrong word</string>
+  <string name="learning_mistake_wrong_word_detail">Said another word, or left one out</string>
+  <string name="learning_mistake_wrong_vowel">Wrong vowel</string>
+  <string name="learning_mistake_wrong_vowel_detail">Right word, wrong vowel or ending</string>
+  <string name="learning_mistake_jumped">Jumped to a similar ayah</string>
+  <string name="learning_mistake_jumped_detail">Carried on from another place</string>
+  <!-- the ayah a learner jumped to, such as "Jumped to Al-Qasas, 31" -->
+  <string name="learning_mistake_jumped_to">Jumped to %1$s</string>
+
+  <string name="learning_mistake_word_hint">If it was one word, tap that word first.</string>
+  <string name="learning_mistake_marked_before">Marked before</string>
+  <string name="learning_mistake_where_to">Where did you jump to?</string>
+  <string name="learning_mistake_somewhere_else">Somewhere else</string>
+  <string name="learning_mistake_search">Surah, 28:31 or Arabic words</string>
+  <!-- %1$s is a surah and %2$s is how many ayahs it has -->
+  <string name="learning_mistake_add_ayah_number">Now add the ayah of %1$s, from 1 to %2$s</string>
+  <string name="learning_mistake_nothing_found">Nothing found</string>
+  <string name="learning_mistake_not_sure_where">I\'m not sure where</string>
+  <string name="learning_mistake_back">Back</string>
+  <string name="learning_mistake_not_saved">That couldn\'t be saved. Check that your phone has free space.</string>
+  <string name="learning_mistake_options">Options</string>
+  <string name="learning_mistake_clear">I know it now</string>
+  <string name="learning_mistake_delete">Delete</string>
+  <string name="learning_mistake_marked">Mistake marked</string>
+  <string name="learning_mistake_cleared">Cleared from your mistakes</string>
+  <string name="learning_mistake_deleted">Mistake deleted</string>
+  <string name="learning_mistake_undo">Undo</string>
+
+  <string name="learning_my_mistakes">My mistakes</string>
+  <string name="learning_no_mistakes">Nothing marked yet. While you\'re reading, press and hold an ayah and choose Mark mistake.</string>
+  <string name="learning_mistake_ayah">Ayah %1$s</string>
 </resources>

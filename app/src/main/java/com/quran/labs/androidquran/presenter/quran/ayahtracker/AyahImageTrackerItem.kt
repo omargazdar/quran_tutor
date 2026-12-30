@@ -18,6 +18,8 @@ import com.quran.page.common.data.AyahCoordinates
 import com.quran.page.common.data.PageCoordinates
 import com.quran.page.common.data.coordinates.PageGlyphsCoords
 import com.quran.page.common.draw.ImageDrawHelper
+import com.qurantutor.learning.mistakes.Mistake
+import com.qurantutor.learning.mistakes.wordsToMark
 
 open class AyahImageTrackerItem @JvmOverloads constructor(
   page: Int,
@@ -29,6 +31,7 @@ open class AyahImageTrackerItem @JvmOverloads constructor(
 ) : AyahTrackerItem(page) {
   @JvmField var coordinates: Map<String, List<AyahBounds>>? = null
   @JvmField var pageGlyphsCoords: PageGlyphsCoords? = null
+  private var mistakes: List<Mistake> = emptyList()
 
   override fun onSetPageBounds(pageCoordinates: PageCoordinates) {
     if (this.page == pageCoordinates.page) {
@@ -57,7 +60,23 @@ open class AyahImageTrackerItem @JvmOverloads constructor(
         ayahView.setAyahData(ayahCoordinates)
         ayahView.invalidate()
       }
+      underlineMistakes()
     }
+  }
+
+  override fun onMistakes(mistakes: List<Mistake>) {
+    this.mistakes = mistakes
+    underlineMistakes()
+  }
+
+  private fun underlineMistakes() {
+    ayahView.unHighlight(HighlightTypes.MISTAKE)
+    val keys = mistakes.groupBy { it.ayah }.flatMapTo(mutableSetOf()) { (ayah, mistakes) ->
+      val wordCount = pageGlyphsCoords?.glyphsByAyah?.get(ayah).orEmpty().count { it.glyph is AyahGlyph.WordGlyph }
+      val ayahKey = "${ayah.sura}:${ayah.ayah}"
+      wordsToMark(mistakes, wordCount)?.map { "$ayahKey:$it" } ?: listOf(ayahKey)
+    }
+    if (keys.isNotEmpty()) onHighlightAyat(page, keys, HighlightTypes.MISTAKE)
   }
 
   override fun onHighlightAyah(

@@ -1,0 +1,31 @@
+-- One row for each mistake a learner marks. Times are in milliseconds since 1970.
+-- word counts from 1 and leaves out pause marks. word_count is how many words the ayah had when it was
+-- marked, so a page that splits the ayah differently can tell that the number doesn't fit.
+-- cleared_at is set once the learner has it right, and the row stays as part of their history.
+CREATE TABLE mistake (
+  id TEXT NOT NULL PRIMARY KEY,
+  sura INTEGER NOT NULL,
+  ayah INTEGER NOT NULL,
+  word INTEGER,
+  word_count INTEGER,
+  kind TEXT NOT NULL,
+  jumped_to_sura INTEGER,
+  jumped_to_ayah INTEGER,
+  marked_at INTEGER NOT NULL,
+  cleared_at INTEGER
+);
+
+CREATE INDEX mistake_sura_ayah_index ON mistake(sura, ayah);
+
+current:
+SELECT * FROM mistake WHERE cleared_at IS NULL ORDER BY marked_at DESC;
+
+add:
+INSERT INTO mistake(id, sura, ayah, word, word_count, kind, jumped_to_sura, jumped_to_ayah, marked_at)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+setClearedAt:
+UPDATE mistake SET cleared_at = ? WHERE id = ?;
+
+deleteById:
+DELETE FROM mistake WHERE id = ?;

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Underlines on the page follow the page's night mode and not the app's, so neither is in values-night. -->
+  <color name="learning_mistake">#ffd32f2f</color>
+  <color name="learning_mistake_night">#ffef5350</color>
+</resources>

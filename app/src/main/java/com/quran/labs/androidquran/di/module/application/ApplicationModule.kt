@@ -36,6 +36,8 @@ import com.quran.mobile.feature.notes.NoteEditorActivity
 import com.quran.mobile.feature.notes.NotesNavigator
 import com.quran.mobile.feature.sync.NoteEditorNavigator
 import com.quran.page.common.data.QuranNaming
+import com.qurantutor.feature.learning.mistakes.AyahOpener
+import com.qurantutor.feature.learning.mistakes.MistakesActivity
 import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ElementsIntoSet
 import dev.zacsweers.metro.Named
@@ -127,7 +129,7 @@ object ApplicationModule {
   @Provides
   @ElementsIntoSet
   fun provideExtraScreens(): Set<ExtraScreenProvider> {
-    return emptySet()
+    return setOf(MistakesActivity.MenuItem)
   }
 
   @Provides
@@ -147,6 +149,12 @@ object ApplicationModule {
   ): NotesNavigator = NotesNavigator { activity, ayah ->
     val location = if (quranInfo.validPageForAyah(ayah) != null) ayah else Page(1)
     factory.create(activity).jumpTo(location, showTranslation = settings.wasShowingTranslation)
+  }
+
+  /** Always opens the page itself, as that's where mistakes are marked. */
+  @Provides
+  fun provideAyahOpener(factory: QuranNavigator.Factory): AyahOpener = AyahOpener { activity, ayah ->
+    factory.create(activity).jumpTo(ayah, showTranslation = false)
   }
 
   @Provides

@@ -9,8 +9,12 @@ android.testOptions.unitTests.isIncludeAndroidResources = true
 dependencies {
   api(project(":common:learning"))
   implementation(project(":common:data"))
+  implementation(project(":common:di"))
   implementation(project(":common:pages"))
   implementation(project(":common:ui:core"))
+
+  implementation(libs.androidx.activity.compose)
+  implementation(libs.androidx.appcompat)
 
   // compose
   implementation(libs.compose.foundation)

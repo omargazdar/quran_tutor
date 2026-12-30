@@ -23,12 +23,15 @@ import com.quran.data.model.note.Note
 import com.quran.data.model.note.NoteRange
 import com.quran.data.model.selection.AyahSelection
 import com.quran.data.model.selection.SelectionIndicator
+import com.quran.labs.test.FakeMistakesDao
 import com.quran.labs.test.FakeReadingBookmarksDao
 import com.quran.labs.test.TestDispatcherRule
 import com.quran.mobile.feature.ayahmenu.AyahMenuAction
 import com.quran.mobile.feature.ayahmenu.state.AyahMenuEvent
 import com.quran.mobile.feature.ayahmenu.state.AyahMenuState
 import com.quran.reading.common.ReadingEventPresenter
+import com.qurantutor.learning.mistakes.Mistake
+import com.qurantutor.learning.mistakes.MistakeKind
 import com.qurantutor.learning.similar.AyahSpan
 import com.qurantutor.learning.similar.SimilarAyah
 import kotlinx.coroutines.CompletableDeferred
@@ -67,6 +70,7 @@ class AyahMenuPresenterTest {
   private val updater = FakeReadingBookmarkUpdater()
   private val recitation = FakeRecitationPresenter()
   private val similarAyahs = FakeSimilarAyahs()
+  private val mistakes = FakeMistakesDao()
   private val appScope = AppCoroutineScope()
   private val tracker = ReadingBookmarkTracker(readingBookmarks, appScope)
   private val actions = mutableListOf<AyahMenuAction>()
@@ -92,6 +96,24 @@ class AyahMenuPresenterTest {
 
       selection.onAyahSelection(AyahSelection.Ayah(first, SelectionIndicator.None))
       assertThat(awaitItem()).isEqualTo(AyahMenuState.Hidden)
+    }
+  }
+
+  @Test fun `a mistake is marked for one ayah, which shows how many it has`() = runTest {
+    mistakes.mistakes.value = listOf(first, first, second).mapIndexed { index, ayah ->
+      Mistake("$index", ayah, MistakeKind.FORGOT, Instant.DISTANT_PAST)
+    }
+    selectFirst()
+    states().test {
+      var visible = awaitVisible()
+      while (visible.mistakeCount == 0) visible = awaitVisible()
+      assertThat(visible.mistakeCount).isEqualTo(2)
+      visible.eventSink(AyahMenuEvent.MarkMistake)
+      assertThat(actions).containsExactly(AyahMenuAction.MarkMistake(first))
+
+      selection.onAyahSelection(rangeSelection)
+      assertThat(awaitVisible().mistakeCount).isNull()
+      cancelAndIgnoreRemainingEvents()
     }
   }
 
@@ -599,7 +621,7 @@ class AyahMenuPresenterTest {
 
   private fun states(isSharingEnabled: Boolean = true) = AyahMenuPresenter(
     isSharingEnabled, { actions += it }, selection, highlights, tracker, collections, notes,
-    updater, recitation, similarAyahs, FakeQuranNaming, quranInfo, appScope
+    updater, recitation, similarAyahs, mistakes, FakeQuranNaming, quranInfo, appScope
   ).let { presenter ->
     moleculeFlow(RecompositionMode.Immediate) { presenter.present() }.distinctUntilChanged()
   }

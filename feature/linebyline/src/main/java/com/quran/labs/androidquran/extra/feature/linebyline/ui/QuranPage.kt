@@ -38,6 +38,7 @@ fun QuranPage(
   ayahMarkerInfoComposable: @Composable (AyahMarkerInfo) -> Unit,
   highlightComposable: @Composable (AyahHighlight, Color) -> Unit,
   readingBookmarkComposable: @Composable (AyahHighlight, ImmutableList<Color>) -> Unit,
+  mistakeComposable: @Composable (AyahHighlight) -> Unit,
   sidelinesComposable: @Composable () -> Unit,
   onPagePositioned: (Float, Float, Int, Int) -> Unit,
   onSelectionStart: (Float, Float) -> Unit,
@@ -91,6 +92,8 @@ fun QuranPage(
           val colors = readingBookmark.slots.map { it.paintColor(isNightMode) }.toImmutableList()
           readingBookmark.ayahHighlights.forEach { readingBookmarkComposable(it, colors) }
         }
+
+        pageInfo.mistakes.forEach { mistakeComposable(it) }
 
         QuranLineLayout(
           lineHeightWidthRatio = ratio,

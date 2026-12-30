@@ -8,6 +8,7 @@ import com.quran.data.model.selection.SelectionIndicator
 import com.quran.labs.androidquran.ui.translation.AyahIndicators
 import com.quran.page.common.data.AyahCoordinates
 import com.quran.page.common.data.PageCoordinates
+import com.qurantutor.learning.mistakes.Mistake
 
 class AyahSplitConsolidationTrackerItem(
   page: Int,
@@ -57,6 +58,10 @@ class AyahSplitConsolidationTrackerItem(
   override fun hideJump() {
     imageTrackerItem.hideJump()
     translationTrackerItem.hideJump()
+  }
+
+  override fun onMistakes(mistakes: List<Mistake>) {
+    imageTrackerItem.onMistakes(mistakes)
   }
 
   override fun onAyahIndicators(indicators: Map<SuraAyah, AyahIndicators>) {

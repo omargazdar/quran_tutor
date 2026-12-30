@@ -8,6 +8,9 @@ dependencies {
   // Access to real domain models for test factories
   api(project(":common:data"))
 
+  // FakeMistakesDao
+  implementation(project(":common:learning"))
+
   // mobile-core's reading bookmark rules
   implementation(project(":common:bookmark")) { withoutSignIn() }
   implementation(libs.quran.mobile.core) { withoutSignIn() }

@@ -1,6 +1,7 @@
 package com.quran.labs.androidquran.extra.feature.linebyline.model
 
 import com.quran.data.model.PageAppearance
+import com.quran.mobile.linebyline.data.dao.AyahHighlight
 import com.quran.mobile.linebyline.data.dao.AyahMarkerInfo
 import com.quran.mobile.linebyline.data.dao.SuraHeader
 import kotlinx.collections.immutable.ImmutableList
@@ -16,6 +17,7 @@ data class PageInfo(
   val ayahMarkers: ImmutableList<AyahMarkerInfo>,
   val ayahHighlights: ImmutableList<HighlightAyah>,
   val readingBookmarks: ImmutableList<ReadingBookmarkAyah>,
+  val mistakes: ImmutableList<AyahHighlight>,
   val sidelines: ImmutableList<SidelineModel>,
   val targetScrollPosition: Int,
   val showSidelines: Boolean,
@@ -39,6 +41,7 @@ val EmptyPageInfo =
     "",
     DisplayText("", "", "", "", ""),
     EmptySettings,
+    persistentListOf(),
     persistentListOf(),
     persistentListOf(),
     persistentListOf(),

@@ -35,6 +35,7 @@ import com.quran.labs.androidquran.ui.helpers.HighlightTypes
 import com.quran.labs.androidquran.ui.translation.TranslationView
 import com.quran.labs.androidquran.util.QuranSettings
 import com.quran.labs.androidquran.view.AyahNumberView
+import com.quran.labs.test.FakeMistakesDao
 import com.quran.labs.test.FakeReadingBookmarksDao
 import com.quran.mobile.translation.verse.QuranAyahInfo
 import com.quran.reading.common.ReadingEventPresenter
@@ -42,6 +43,8 @@ import com.quran.recitation.events.RecitationEventPresenter
 import com.quran.recitation.presenter.RecitationHighlightsPresenter
 import com.quran.recitation.presenter.RecitationPopupPresenter
 import com.quran.recitation.presenter.RecitationPresenter
+import com.qurantutor.learning.mistakes.Mistake
+import com.qurantutor.learning.mistakes.MistakeKind
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -71,6 +74,7 @@ class AyahTrackerPresenterTest {
   private val page = FakePage()
   private val bookmarks = FakeBookmarksDao()
   private val readingBookmarks = FakeReadingBookmarksDao()
+  private val mistakes = FakeMistakesDao()
   private val notes = MutableStateFlow<List<Note>?>(null)
   private lateinit var activity: Activity
   private lateinit var presenter: AyahTrackerPresenter
@@ -96,6 +100,7 @@ class AyahTrackerPresenterTest {
         override suspend fun updateNote(id: String, body: String) = error("Unexpected update")
         override suspend fun deleteNote(id: String) = error("Unexpected delete")
       },
+      mistakes,
       AudioStatusRepository(),
       NoRecitation,
       RecitationEventPresenter(),
@@ -217,6 +222,16 @@ class AyahTrackerPresenterTest {
   }
 
   @Test
+  fun `a page is given only its own mistakes, as they change`() {
+    val here = Mistake("here", SuraAyah(1, 3), MistakeKind.FORGOT, Instant.fromEpochSeconds(1))
+    mistakes.mistakes.value = listOf(here, here.copy(id = "elsewhere", ayah = SuraAyah(2, 6)))
+    assertThat(page.mistakes).containsExactly(here)
+
+    mistakes.cleared.value = setOf("here")
+    assertThat(page.mistakes).isEmpty()
+  }
+
+  @Test
   fun `a jump highlights its ayah until it's cleared`() {
     readingEventPresenter.onJump(SuraAyah(1, 3))
     assertThat(page.jumped).isEqualTo("1:3")
@@ -312,6 +327,7 @@ class AyahTrackerPresenterTest {
     val selected = mutableSetOf<String>()
     var jumped: String? = null
     var isLoaded = true
+    var mistakes = emptyList<Mistake>()
     var items = arrayOf<AyahTrackerItem>(this)
 
     override fun getAyahTrackerItems(): Array<AyahTrackerItem> = items
@@ -339,6 +355,10 @@ class AyahTrackerPresenterTest {
 
     override fun onUnHighlightAyahType(type: HighlightType) {
       if (type == HighlightTypes.SELECTION) selected.clear()
+    }
+
+    override fun onMistakes(mistakes: List<Mistake>) {
+      this.mistakes = mistakes
     }
 
     override fun showJump(sura: Int, ayah: Int): Boolean {

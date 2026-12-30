@@ -11,6 +11,7 @@ import com.quran.labs.androidquran.ui.translation.AyahIndicators
 import com.quran.mobile.translation.verse.QuranAyahInfo
 import com.quran.page.common.data.AyahCoordinates
 import com.quran.page.common.data.PageCoordinates
+import com.qurantutor.learning.mistakes.Mistake
 
 open class AyahTrackerItem internal constructor(val page: Int) {
   open fun onSetPageBounds(pageCoordinates: PageCoordinates) {}
@@ -53,6 +54,8 @@ open class AyahTrackerItem internal constructor(val page: Int) {
   }
   open fun onUnHighlightAyah(page: Int, sura: Int, ayah: Int, word: Int, type: HighlightType) {}
   open fun onUnHighlightAyahType(type: HighlightType) {}
+  /** The current mistakes in the ayahs of this page. */
+  open fun onMistakes(mistakes: List<Mistake>) {}
   open fun onAyahIndicators(indicators: Map<SuraAyah, AyahIndicators>) {}
 
   /** Scrolls to and highlights an ayah on this page, returning whether the page is loaded enough to show it. */

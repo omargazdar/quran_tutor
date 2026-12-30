@@ -32,6 +32,7 @@ import com.quran.page.common.data.QuranNaming
 import com.quran.page.common.data.readingBookmarkLocation
 import com.quran.reading.common.ReadingEventPresenter
 import com.quran.recitation.presenter.RecitationPresenter
+import com.qurantutor.learning.mistakes.MistakesDao
 import com.qurantutor.learning.similar.SimilarAyahsSource
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -54,6 +55,7 @@ class AyahMenuPresenter(
   private val readingBookmarkUpdater: ReadingBookmarkUpdater,
   private val recitationPresenter: RecitationPresenter,
   private val similarAyahs: SimilarAyahsSource,
+  private val mistakesDao: MistakesDao,
   quranNaming: QuranNaming,
   private val quranInfo: QuranInfo,
   private val appCoroutineScope: AppCoroutineScope
@@ -73,6 +75,7 @@ class AyahMenuPresenter(
     val readingBookmarks = readingBookmarkTracker.bookmarks.collectAsState(null)
     val collections = remember { bookmarksDao.collectionsWithBookmarksFlow() }.collectAsState(null)
     val notes = remember { notesDao.notesFlow() }.collectAsState(null)
+    val mistakes by remember { mistakesDao.currentMistakes() }.collectAsState(emptyList())
     val session by readingBookmarkTracker.session.collectAsState()
     // recitation is only set up when it's on as the reader opens
     val isRecitationReady = remember { recitationPresenter.isRecitationEnabledFlow().value }
@@ -122,6 +125,7 @@ class AyahMenuPresenter(
       locationResolver = locationResolver,
       isFavorite = savedIn.any { it.isDefault },
       otherCollectionCount = savedIn.count { !it.isDefault },
+      mistakeCount = mistakes.count { it.ayah == start },
       readingBookmarks = remember(start, loadedBookmarks, session) {
         readingBookmarksFor(ReadingBookmarkTarget.Ayah(start), loadedBookmarks, session)
       }
@@ -153,6 +157,9 @@ class AyahMenuPresenter(
       AyahMenuEvent.Play -> onAction(AyahMenuAction.Play(start, end))
       AyahMenuEvent.ShowTranslation -> onAction(AyahMenuAction.ShowTranslation)
       AyahMenuEvent.ShowSimilarAyahs -> onAction(AyahMenuAction.ShowSimilarAyahs)
+      AyahMenuEvent.MarkMistake -> if (ayah != null) {
+        onAction(AyahMenuAction.MarkMistake(ayah))
+      }
       AyahMenuEvent.Copy -> onAction(AyahMenuAction.Copy(start, end))
       AyahMenuEvent.ShareLink -> onAction(AyahMenuAction.ShareLink(start, end))
       AyahMenuEvent.ShareText -> onAction(AyahMenuAction.ShareText(start, end))
