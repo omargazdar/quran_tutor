@@ -38,6 +38,7 @@ import com.quran.mobile.feature.sync.NoteEditorNavigator
 import com.quran.page.common.data.QuranNaming
 import com.qurantutor.feature.learning.mistakes.AyahOpener
 import com.qurantutor.feature.learning.mistakes.MistakesActivity
+import com.qurantutor.feature.learning.revision.RevisionActivity
 import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ElementsIntoSet
 import dev.zacsweers.metro.Named
@@ -129,7 +130,7 @@ object ApplicationModule {
   @Provides
   @ElementsIntoSet
   fun provideExtraScreens(): Set<ExtraScreenProvider> {
-    return setOf(MistakesActivity.MenuItem)
+    return setOf(RevisionActivity.MenuItem, MistakesActivity.MenuItem)
   }
 
   @Provides

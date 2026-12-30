@@ -6,6 +6,11 @@ import com.quran.data.model.SuraAyah
 import com.qurantutor.learning.mistakes.Mistake
 import com.qurantutor.learning.mistakes.MistakeKind
 import com.qurantutor.learning.mistakes.MistakesDaoImpl
+import com.qurantutor.learning.revision.Grade
+import com.qurantutor.learning.revision.Review
+import com.qurantutor.learning.revision.RevisionDaoImpl
+import com.qurantutor.learning.revision.RevisionSettings
+import com.qurantutor.learning.similar.AyahSpan
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -48,6 +53,14 @@ class LearningDatabaseTest {
     open(file) { driver ->
       LearningDatabase.Schema.migrate(driver, 1, LearningDatabase.Schema.version)
       assertThat(mistakesIn(driver)).containsExactly(mistake)
+      // and what was added since works
+      val revision = RevisionDaoImpl(LearningDatabase(driver))
+      val review = Review(mistake.ayah, stage = 1, dueDay = 2, Instant.fromEpochSeconds(3), timesFailed = 1)
+      revision.addMemorized(listOf(AyahSpan(27, 1, 93)), Instant.fromEpochSeconds(2), isNew = true)
+      revision.saveReview(review, Grade.WRONG, logId = "b")
+      revision.saveSettings(RevisionSettings(ayahsPerDay = 10))
+      assertThat(revision.reviews()).containsExactly(review)
+      assertThat(revision.memorized().first()).hasSize(1)
     }
   }
 

@@ -62,7 +62,7 @@ class MistakesActivity : AppCompatActivity() {
 
   /** Puts the list in the home screen's menu. */
   object MenuItem : ExtraScreenProvider {
-    override val order = 0
+    override val order = 1
     override val id = R.id.learning_my_mistakes
     override val titleResId = R.string.learning_my_mistakes
 
