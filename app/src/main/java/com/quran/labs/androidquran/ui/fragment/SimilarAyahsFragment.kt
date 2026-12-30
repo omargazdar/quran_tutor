@@ -18,10 +18,12 @@ import com.quran.labs.androidquran.ui.helpers.SlidingPagerAdapter
 import com.quran.mobile.di.AyahActionFragmentProvider
 import com.quran.page.common.data.QuranNaming
 import com.quran.page.common.data.UthmaniTypefaceProvider
+import com.qurantutor.feature.learning.revision.ArabicTextDownloader
 import com.qurantutor.feature.learning.similar.SimilarAyahsContent
 import com.qurantutor.feature.learning.similar.SimilarAyahsLoader
 import com.qurantutor.feature.learning.similar.SimilarAyahsState
 import com.qurantutor.learning.similar.AyahSpan
+import com.qurantutor.learning.text.ArabicTextStatus
 import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -32,6 +34,8 @@ class SimilarAyahsFragment : AyahActionFragment() {
   @Inject lateinit var loader: SimilarAyahsLoader
   @Inject lateinit var quranNaming: QuranNaming
   @Inject lateinit var typefaceProvider: UthmaniTypefaceProvider
+  @Inject lateinit var downloader: ArabicTextDownloader
+  @Inject lateinit var textStatus: ArabicTextStatus
 
   // the count changes to load the same ayahs again
   private data class Request(val start: SuraAyah, val end: SuraAyah, val attempt: Int)
@@ -57,6 +61,11 @@ class SimilarAyahsFragment : AyahActionFragment() {
         if (request != null) states.value = loader.load(request.start, request.end)
       }
     }
+    lifecycleScope.launch {
+      textStatus.isReady.collect { isReady ->
+        if (isReady && states.value == SimilarAyahsState.MissingText) refreshView()
+      }
+    }
   }
 
   override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
@@ -71,7 +80,7 @@ class SimilarAyahsFragment : AyahActionFragment() {
             mushafTypeface = remember { typefaceProvider.typeface() },
             onGoTo = ::goTo,
             onSelect = { readingEventPresenter.onAyahSelection(AyahSelection.Ayah(it)) },
-            onDownloadText = { (activity as? PagerActivity)?.showGetRequiredFilesDialog() }
+            onDownloadText = { downloader.download() }
           )
         }
       }
@@ -83,7 +92,7 @@ class SimilarAyahsFragment : AyahActionFragment() {
   }
 
   override fun onToggleDetailsPanel(isVisible: Boolean) {
-    // the text may have been downloaded since
+    // the text may have been downloaded with another screen since
     if (isVisible && states.value == SimilarAyahsState.MissingText) refreshView()
   }
 

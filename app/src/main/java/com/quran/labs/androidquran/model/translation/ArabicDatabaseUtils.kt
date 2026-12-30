@@ -17,6 +17,7 @@ import com.quran.labs.androidquran.database.DatabaseHandler.Companion.getDatabas
 import com.quran.labs.androidquran.database.DatabaseUtils.closeCursor
 import com.quran.labs.androidquran.util.QuranFileUtils
 import com.quran.mobile.di.qualifier.ApplicationContext
+import com.qurantutor.learning.text.ArabicTextCheck
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
@@ -32,7 +33,8 @@ import kotlinx.coroutines.withContext
 open class ArabicDatabaseUtils @Inject internal constructor(
   @param:ApplicationContext private val appContext: Context,
   private val quranInfo: QuranInfo,
-  private val quranFileUtils: QuranFileUtils
+  private val quranFileUtils: QuranFileUtils,
+  private val textCheck: ArabicTextCheck
 ) : ArabicShareTextSource, UthmaniAyahTextSource {
   private enum class VerseFormat(val table: String) {
     SHARE(QuranFileConstants.ARABIC_SHARE_TABLE),
@@ -44,7 +46,9 @@ open class ArabicDatabaseUtils @Inject internal constructor(
   // open only for testing
   @VisibleForTesting
   internal open fun getArabicDatabaseHandler(): DatabaseHandler? {
-    if (arabicDatabaseHandler == null) {
+    // a damaged file is closed before it's downloaded again
+    if (arabicDatabaseHandler?.validDatabase() != true) {
+      arabicDatabaseHandler = null
       try {
         arabicDatabaseHandler = getDatabaseHandler(
           appContext.applicationContext, QuranDataProvider.QURAN_ARABIC_DATABASE, quranFileUtils
@@ -66,7 +70,8 @@ open class ArabicDatabaseUtils @Inject internal constructor(
 
   override suspend fun getUthmaniVerses(start: SuraAyah, end: SuraAyah): List<QuranText> =
     withContext(Dispatchers.IO) {
-      if (!quranFileUtils.hasArabicSearchDatabase()) return@withContext emptyList()
+      // no text is better than text with a mistake in it
+      if (!textCheck.isIntact()) return@withContext emptyList()
       queryVerses(start, end, VerseFormat.UTHMANI)
     }
 

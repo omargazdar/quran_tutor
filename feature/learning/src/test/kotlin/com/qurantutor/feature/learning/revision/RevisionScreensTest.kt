@@ -19,6 +19,7 @@ import com.qurantutor.learning.revision.MixUp
 import com.qurantutor.learning.revision.PlannedPage
 import com.qurantutor.learning.revision.RevisionPlan
 import com.qurantutor.learning.revision.RevisionSettings
+import com.qurantutor.learning.revision.SessionPart
 import com.qurantutor.learning.similar.AyahSpan
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
@@ -47,9 +48,11 @@ class RevisionScreensTest {
   @Test
   fun `the overview says what is due and starts it`() {
     val pages = listOf(PlannedPage(604, listOf(SuraAyah(112, 1), SuraAyah(112, 2))))
-    val plan = RevisionPlan(pages, waiting = 42, revisedToday = 1, mixUps = emptyList<MixUp>())
+    val plan = RevisionPlan(pages, waiting = 42, revisedToday = 1, mixUps = emptyList<MixUp>(), parts = mapOf(SessionPart.NEW to 2))
     show(RevisionScreenState.Overview(plan, memorizedAyahs = 50, RevisionSettings()))
     compose.onNodeWithText("2 ayahs").assertIsDisplayed()
+    compose.onNodeWithText("New: 2").assertIsDisplayed()
+    compose.onNodeWithText("Recent", substring = true).assertDoesNotExist()
     compose.onNodeWithText("1 ayah revised so far today").assertIsDisplayed()
     compose.onNodeWithText("40 ayahs more waiting for another day").assertIsDisplayed()
     compose.onNodeWithText("Start").performClick()

@@ -47,6 +47,7 @@ import com.qurantutor.feature.learning.R
 import com.qurantutor.learning.revision.Grade
 import com.qurantutor.learning.revision.RevisionPlan
 import com.qurantutor.learning.revision.RevisionSettings
+import com.qurantutor.learning.revision.SessionPart
 import java.util.Calendar
 
 @Composable
@@ -189,6 +190,10 @@ internal fun TodayCard(plan: RevisionPlan, memorizedAyahs: Int, onStart: (isExtr
         plan.ayahCount > 0 -> {
           Text(stringResource(R.string.learning_revision_today), style = MaterialTheme.typography.titleMedium)
           Text(context.ayahCount(plan.ayahCount), style = MaterialTheme.typography.headlineMedium)
+          SessionPart.entries.forEach { part ->
+            val count = plan.parts[part] ?: 0
+            if (count > 0) Detail("${stringResource(part.label)}: ${context.number(count)}")
+          }
         }
         plan.revisedToday > 0 || memorizedAyahs > 0 ->
           Text(stringResource(R.string.learning_revision_done_today), style = MaterialTheme.typography.headlineSmall)

@@ -1,6 +1,7 @@
 package com.qurantutor.feature.learning.similar
 
 import android.graphics.Typeface
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -22,6 +24,7 @@ import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -69,19 +72,30 @@ fun SimilarAyahsContent(
   }
 }
 
+private val AyahComparison.key: String get() = "${here.span}-${there.span}"
+
 @Composable
 private fun MissingText(onDownloadText: () -> Unit) {
+  var isAsked by remember { mutableStateOf(false) }
   Column(
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(8.dp),
     modifier = Modifier.fillMaxWidth().padding(16.dp)
   ) {
     Text(
-      text = stringResource(R.string.learning_similar_missing_text),
+      text = stringResource(
+        if (isAsked) R.string.learning_revision_downloading else R.string.learning_similar_missing_text
+      ),
       color = MaterialTheme.colorScheme.onSurface,
       textAlign = TextAlign.Center
     )
-    Button(onClick = onDownloadText) {
+    // it stays, as the download can fail
+    Button(
+      onClick = {
+        isAsked = true
+        onDownloadText()
+      }
+    ) {
       Text(stringResource(R.string.learning_similar_download))
     }
   }
@@ -97,7 +111,18 @@ private fun LoadedContent(
 ) {
   val context = LocalContext.current
   val fontFamily = remember(mushafTypeface) { FontFamily(mushafTypeface) }
+  // with several to choose from, the learner picks which to compare
+  var chosenKeys by rememberSaveable(state.start, state.end) {
+    mutableStateOf(state.comparisons.singleOrNull()?.let { listOf(it.key) }.orEmpty())
+  }
+  val chosen = chosenKeys.mapNotNull { key -> state.comparisons.find { it.key == key } }
+  val list = rememberLazyListState()
+  LaunchedEffect(chosenKeys) {
+    // the comparison is at the top
+    if (chosenKeys.isNotEmpty()) list.animateScrollToItem(0)
+  }
   LazyColumn(
+    state = list,
     contentPadding = PaddingValues(12.dp),
     verticalArrangement = Arrangement.spacedBy(12.dp),
     modifier = Modifier.fillMaxSize()
@@ -110,13 +135,19 @@ private fun LoadedContent(
         )
       }
     }
-    items(state.comparisons, key = { "${it.here.span}-${it.there.span}" }) { comparison ->
-      ComparisonCard(
+    if (chosen.isNotEmpty()) {
+      item(key = "comparison") {
+        StackedCard(chosen, quranNaming, fontFamily, onGoTo, onRemove = { chosenKeys = chosenKeys - it.key })
+      }
+    }
+    items(state.comparisons.filter { it !in chosen }, key = { it.key }) { comparison ->
+      SimilarCard(
         comparison = comparison,
-        isOnlyOne = state.comparisons.size == 1,
+        isComparing = chosen.isNotEmpty(),
         quranNaming = quranNaming,
         fontFamily = fontFamily,
-        onGoTo = { onGoTo(comparison.there.span) }
+        onGoTo = { onGoTo(comparison.there.span) },
+        onCompare = if (chosen.canAdd(comparison)) ({ chosenKeys = chosenKeys + comparison.key }) else null
       )
     }
     if (state.identical.isNotEmpty()) {
@@ -142,35 +173,64 @@ private fun LoadedContent(
   }
 }
 
+/** This ayah with one or two of the similar ones, one under the other. */
 @Composable
-private fun ComparisonCard(
-  comparison: AyahComparison,
-  isOnlyOne: Boolean,
+private fun StackedCard(
+  chosen: List<AyahComparison>,
   quranNaming: QuranNaming,
   fontFamily: FontFamily,
-  onGoTo: () -> Unit
+  onGoTo: (AyahSpan) -> Unit,
+  onRemove: (AyahComparison) -> Unit
 ) {
-  // with several to choose from, this ayah would only be repeated in each
-  var isComparing by rememberSaveable { mutableStateOf(isOnlyOne) }
+  val passages = remember(chosen) { chosen.stacked() }
+  Card(modifier = Modifier.fillMaxWidth()) {
+    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+      Passage(passages.first(), quranNaming, fontFamily)
+      chosen.forEachIndexed { index, comparison ->
+        HorizontalDivider(Modifier.padding(vertical = 8.dp))
+        Passage(passages[index + 1], quranNaming, fontFamily)
+        CardButtons(
+          label = if (chosen.size == 1) R.string.learning_similar_hide_comparison else R.string.learning_similar_remove,
+          onClick = { onRemove(comparison) },
+          onGoTo = { onGoTo(comparison.there.span) }
+        )
+      }
+    }
+  }
+}
+
+/** [onCompare] is null if there's no room for this one in the comparison. */
+@Composable
+private fun SimilarCard(
+  comparison: AyahComparison,
+  isComparing: Boolean,
+  quranNaming: QuranNaming,
+  fontFamily: FontFamily,
+  onGoTo: () -> Unit,
+  onCompare: (() -> Unit)?
+) {
   Card(modifier = Modifier.fillMaxWidth()) {
     Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
       Passage(comparison.there, quranNaming, fontFamily)
-      if (isComparing) {
-        HorizontalDivider(Modifier.padding(vertical = 8.dp))
-        Passage(comparison.here, quranNaming, fontFamily)
+      CardButtons(
+        label = if (isComparing) R.string.learning_similar_add_to_comparison else R.string.learning_similar_compare,
+        onClick = onCompare,
+        onGoTo = onGoTo
+      )
+    }
+  }
+}
+
+@Composable
+private fun CardButtons(@StringRes label: Int, onClick: (() -> Unit)?, onGoTo: () -> Unit) {
+  Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
+    if (onClick != null) {
+      TextButton(onClick = onClick) {
+        Text(stringResource(label))
       }
-      Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
-        TextButton(onClick = { isComparing = !isComparing }) {
-          Text(
-            stringResource(
-              if (isComparing) R.string.learning_similar_hide_comparison else R.string.learning_similar_compare
-            )
-          )
-        }
-        TextButton(onClick = onGoTo) {
-          Text(stringResource(R.string.learning_similar_go_to_ayah))
-        }
-      }
+    }
+    TextButton(onClick = onGoTo) {
+      Text(stringResource(R.string.learning_similar_go_to_ayah))
     }
   }
 }

@@ -17,6 +17,7 @@ import com.quran.data.model.QuranDataStatus
 import com.quran.data.source.PageContentType
 import com.quran.data.source.PageProvider
 import com.quran.labs.androidquran.QuranDataActivity
+import com.quran.labs.androidquran.data.ArabicTextDownload
 import com.quran.labs.androidquran.data.Constants
 import com.quran.labs.androidquran.model.bookmark.LegacyBookmarksMigrator
 import com.quran.labs.androidquran.presenter.Presenter
@@ -48,7 +49,8 @@ class QuranDataPresenter @Inject internal constructor(
   val quranFileUtils: QuranFileUtils,
   private val localDataUpgrade: LocalDataUpgrade,
   private val legacyBookmarksMigrator: LegacyBookmarksMigrator,
-  private val readerReadinessTracker: ReaderReadinessTracker
+  private val readerReadinessTracker: ReaderReadinessTracker,
+  private val arabicTextDownload: ArabicTextDownload
 ) : Presenter<QuranDataActivity> {
 
   private var activity: QuranDataActivity? = null
@@ -88,6 +90,7 @@ class QuranDataPresenter @Inject internal constructor(
   // downloads and on-demand pages also finish setup
   fun onReaderReady() {
     quranSettings.pageType?.let(readerReadinessTracker::markReady)
+    arabicTextDownload.downloadIfMissing()
   }
 
   // a finished download can skip the page check
