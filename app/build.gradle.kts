@@ -74,7 +74,7 @@ android {
   flavorDimensions += listOf("pageType")
   productFlavors {
     create("madani") {
-      applicationId = "com.quran.labs.androidquran"
+      applicationId = "com.qurantutor.android"
     }
   }
 
@@ -166,10 +166,10 @@ androidComponents {
     if (applicationId.endsWith("debug")) {
       val name = variant.flavorName ?: variant.name
       variant.manifestPlaceholders.put("app_debug_label",
-        "Quran ${name.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }}")
+        "Quran Tutor ${name.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }}")
       unitTestManifestPlaceholders?.put(
         "app_debug_label",
-        "Quran ${name.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }}"
+        "Quran Tutor ${name.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }}"
       )
     }
   }
@@ -222,6 +222,7 @@ dependencies {
   implementation(project(":common:data"))
   implementation(project(":common:di"))
   implementation(project(":common:download"))
+  implementation(project(":common:learning"))
   implementation(project(":common:networking"))
   implementation(project(":common:pages"))
   implementation(project(":common:preference"))
@@ -236,6 +237,7 @@ dependencies {
   implementation(project(":feature:audiobar"))
   implementation(project(":feature:ayahbookmark"))
   implementation(project(":feature:ayahmenu"))
+  implementation(project(":feature:learning"))
   implementation(project(":feature:notes"))
   implementation(project(":feature:pagetheme"))
   implementation(project(":feature:downloadmanager"))
