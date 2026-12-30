@@ -46,6 +46,25 @@ class BundledSimilarAyahsTest {
   }
 
   @Test
+  fun `ayahs at the same point of a story are linked`() = runTest {
+    // Musa and Harun are sent to Pharaoh, Zakariyya asks how, and the staff is thrown
+    assertThat(similarTo(26, 16)).contains(ayah(20, 47))
+    assertThat(similarTo(19, 8)).contains(ayah(3, 40))
+    assertThat(similarTo(26, 45)).containsAtLeast(AyahSpan(7, 117, 118), ayah(20, 69))
+  }
+
+  @Test
+  fun `ayahs that mirror each other within a sura are linked`() = runTest {
+    assertThat(similarTo(56, 27)).contains(ayah(56, 41))
+    assertThat(similarTo(2, 63)).contains(ayah(2, 93))
+  }
+
+  @Test
+  fun `pairs held back as unlikely to confuse are left out`() = runTest {
+    assertThat(similarTo(69, 3)).doesNotContain(ayah(101, 3))
+  }
+
+  @Test
   fun `any ayah of a longer passage finds the passage it resembles`() = runTest {
     val passage = AyahSpan(2, 122, 123)
     assertThat(similarTo(2, 47)).contains(passage)

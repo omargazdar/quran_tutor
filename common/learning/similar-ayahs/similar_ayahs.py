@@ -16,6 +16,9 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 CURATED = HERE / "curated.txt"
 TEXT_MATCHES = HERE / "text_matches.txt"
+COMPARED = HERE / "compared.txt"
+HELD_BACK = HERE / "held_back.txt"
+PASSAGES = HERE / "passages.txt"
 OVERRIDES = HERE / "overrides.txt"
 OUTPUT = HERE.parent / "src/main/resources/com/qurantutor/learning/similar_ayahs.txt"
 
@@ -83,7 +86,21 @@ def read_curated():
 
 
 def read_pairs(path):
-    return {tuple(sorted(map(parse_span, line.split()))) for line in lines(path)}
+    """Returns {(span, span): whether what follows matters} from lines such as "2:63 2:93 n"."""
+    pairs = {}
+    for line in lines(path):
+        first, second, *follows = line.split()
+        if follows not in ([], ["n"]):
+            sys.exit(f"Expected two references and maybe n: {line}")
+        pairs[tuple(sorted((parse_span(first), parse_span(second))))] = follows == ["n"]
+    return pairs
+
+
+def check_passages():
+    for line in lines(PASSAGES):
+        name, _, spans = line.partition("|")
+        if len([parse_span(span) for span in spans.split()]) < 2:
+            sys.exit(f"Nothing to compare: {name}")
 
 
 def covered(pairs):
@@ -99,9 +116,14 @@ def covered(pairs):
 def build():
     pairs = read_curated()
     already = covered(pairs)
-    for a, b in read_pairs(TEXT_MATCHES):
-        if (a[:2], b[:2]) not in already:
-            pairs[a, b] = False
+    held_back = read_pairs(HELD_BACK)
+    compared = read_pairs(COMPARED)
+    if both := held_back.keys() & compared.keys():
+        sys.exit(f"Both kept and held back: {sorted(both)}")
+    # compared.txt comes second, because it also says when to show what follows
+    for (a, b), follows in [*read_pairs(TEXT_MATCHES).items(), *compared.items()]:
+        if (a[:2], b[:2]) not in already and (a, b) not in held_back:
+            pairs[a, b] = follows
     for line in lines(OVERRIDES):
         change, *spans = line.split()
         pair = tuple(sorted(map(parse_span, spans[:2])))
@@ -117,6 +139,7 @@ def build():
 
 
 def write_build():
+    check_passages()
     pairs = build()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     rows = [f"{show(a)} {show(b)}" + (" n" if follows else "") for (a, b), follows in sorted(pairs.items())]
