@@ -13,7 +13,7 @@
   <string name="learning_similar_back_to">الرجوع إلى %1$s</string>
   <string name="learning_similar_dismiss">إغلاق</string>
   <string name="learning_mistake_forgot">نسيان</string>
-  <string name="learning_mistake_forgot_detail">لم أتذكر ما بعدها</string>
+  <string name="learning_mistake_forgot_detail">لم أتذكر هذه الآية</string>
   <string name="learning_mistake_wrong_word">كلمة خاطئة</string>
   <string name="learning_mistake_wrong_word_detail">قلت كلمة أخرى أو أسقطت كلمة</string>
   <string name="learning_mistake_wrong_vowel">خطأ في التشكيل</string>

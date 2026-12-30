@@ -16,7 +16,7 @@
 
   <!-- kinds of mistake -->
   <string name="learning_mistake_forgot">Forgot</string>
-  <string name="learning_mistake_forgot_detail">Couldn\'t remember what comes next</string>
+  <string name="learning_mistake_forgot_detail">Couldn\'t remember this ayah</string>
   <string name="learning_mistake_wrong_word">Wrong word</string>
   <string name="learning_mistake_wrong_word_detail">Said another word, or left one out</string>
   <string name="learning_mistake_wrong_vowel">Wrong vowel</string>
