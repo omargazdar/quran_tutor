@@ -40,6 +40,9 @@ fun compareWords(first: String, second: String): WordComparison {
 /** The words [compareWords] would compare, plus any pause marks that stand on their own. */
 fun String.splitIntoWords(): List<String> = split(' ', '\n', '\u00A0').filter { it.isNotEmpty() }
 
+/** Whether a reader would say exactly the same, leaving out pause marks. */
+fun String.hasSameWordsAs(other: String): Boolean = compareWords(this, other).isIdentical
+
 private fun List<String>.compared(indices: List<Int>, matches: List<WordMatch>): List<ComparedWord> {
   val matchByIndex = indices.zip(matches).toMap()
   return mapIndexed { index, word -> ComparedWord(word, matchByIndex[index] ?: WordMatch.SAME) }

@@ -1,0 +1,35 @@
+-- Adds daily revision.
+CREATE TABLE memorized_range (
+  sura INTEGER NOT NULL,
+  first_ayah INTEGER NOT NULL,
+  last_ayah INTEGER NOT NULL,
+  added_at INTEGER NOT NULL,
+  is_new INTEGER NOT NULL,
+  PRIMARY KEY (sura, first_ayah)
+);
+
+CREATE TABLE review_item (
+  sura INTEGER NOT NULL,
+  ayah INTEGER NOT NULL,
+  stage INTEGER NOT NULL,
+  due_day INTEGER NOT NULL,
+  last_reviewed_at INTEGER NOT NULL,
+  times_failed INTEGER NOT NULL,
+  PRIMARY KEY (sura, ayah)
+);
+
+CREATE TABLE review_log (
+  id TEXT NOT NULL PRIMARY KEY,
+  sura INTEGER NOT NULL,
+  ayah INTEGER NOT NULL,
+  grade TEXT NOT NULL,
+  reviewed_at INTEGER NOT NULL
+);
+
+CREATE INDEX review_log_sura_ayah_index ON review_log(sura, ayah);
+
+CREATE TABLE revision_settings (
+  id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),
+  ayahs_per_day INTEGER NOT NULL,
+  reminder_minute INTEGER
+);

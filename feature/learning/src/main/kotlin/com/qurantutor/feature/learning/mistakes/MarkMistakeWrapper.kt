@@ -1,6 +1,7 @@
 package com.qurantutor.feature.learning.mistakes
 
 import android.content.Context
+import android.graphics.Typeface
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -73,19 +74,30 @@ class MarkMistakeWrapper(
   override fun Content() {
     val state = presenter.present()
     QuranTheme {
-      ModalBottomSheet(
-        onDismissRequest = onDismissed,
-        sheetState = rememberBottomSheetState(
-          initialValue = SheetValue.Hidden,
-          enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
-        ),
-        dragHandle = null,
-        shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp),
-        contentWindowInsets = { WindowInsets.safeDrawing },
-        containerColor = MaterialTheme.colorScheme.surface
-      ) {
-        MarkMistakeSheet(state, quranNaming, quranInfo, remember { typefaceProvider.typeface() })
-      }
+      MarkMistakeBottomSheet(state, quranNaming, quranInfo, remember { typefaceProvider.typeface() }, onDismissed)
     }
+  }
+}
+
+@Composable
+internal fun MarkMistakeBottomSheet(
+  state: MarkMistakeState,
+  quranNaming: QuranNaming,
+  quranInfo: QuranInfo,
+  mushafTypeface: Typeface,
+  onDismissed: () -> Unit
+) {
+  ModalBottomSheet(
+    onDismissRequest = onDismissed,
+    sheetState = rememberBottomSheetState(
+      initialValue = SheetValue.Hidden,
+      enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+    ),
+    dragHandle = null,
+    shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp),
+    contentWindowInsets = { WindowInsets.safeDrawing },
+    containerColor = MaterialTheme.colorScheme.surface
+  ) {
+    MarkMistakeSheet(state, quranNaming, quranInfo, mushafTypeface)
   }
 }

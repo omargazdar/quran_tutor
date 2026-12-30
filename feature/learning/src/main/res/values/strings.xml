@@ -48,4 +48,62 @@
   <string name="learning_my_mistakes">My mistakes</string>
   <string name="learning_no_mistakes">Nothing marked yet. While you\'re reading, press and hold an ayah and choose Mark mistake.</string>
   <string name="learning_mistake_ayah">Ayah %1$s</string>
+
+  <!-- daily revision -->
+  <string name="learning_daily_revision">Daily revision</string>
+  <plurals name="learning_ayah_count">
+    <item quantity="one">%1$s ayah</item>
+    <item quantity="other">%1$s ayahs</item>
+  </plurals>
+  <string name="learning_revision_today">To revise today</string>
+  <!-- such as "3 ayahs revised so far today" -->
+  <string name="learning_revision_so_far">%1$s revised so far today</string>
+  <!-- such as "40 ayahs more waiting for another day" -->
+  <string name="learning_revision_waiting">%1$s more waiting for another day</string>
+  <string name="learning_revision_start">Start</string>
+  <string name="learning_revision_done_today">You\'re done for today</string>
+  <string name="learning_revision_more">Revise more</string>
+  <string name="learning_revision_nothing">Nothing to revise yet. Choose what you\'ve memorized, or mark a mistake while you\'re reading, and it will come up here.</string>
+  <string name="learning_revision_missing_text">Download the Arabic text to revise.</string>
+  <string name="learning_revision_downloading">Downloading the Arabic text…</string>
+  <string name="learning_revision_per_day">Ayahs a day</string>
+  <string name="learning_revision_reminder">Daily reminder</string>
+  <string name="learning_revision_reminder_off">Off</string>
+  <string name="learning_revision_reminder_title">Time to revise</string>
+  <string name="learning_revision_reminder_blocked">Allow notifications for this app in your phone\'s settings to get reminders.</string>
+
+  <!-- a revision session -->
+  <string name="learning_revision_page">Page %1$s</string>
+  <string name="learning_revision_hidden">Hidden</string>
+  <string name="learning_revision_recite">Recite this ayah from memory, then check it.</string>
+  <string name="learning_revision_show">Show ayah</string>
+  <string name="learning_revision_how_was_it">How was it?</string>
+  <string name="learning_grade_correct">Correct</string>
+  <string name="learning_grade_hesitated">Hesitated</string>
+  <string name="learning_grade_wrong">Wrong</string>
+  <string name="learning_revision_continue">Continue</string>
+  <string name="learning_drill_which_sura">Which surah is this from?</string>
+  <string name="learning_drill_what_next">What comes next?</string>
+  <string name="learning_drill_right">That\'s right</string>
+  <!-- %1$s is an ayah, such as "An-Naml, 10" -->
+  <string name="learning_drill_answer">The answer is %1$s</string>
+  <string name="learning_summary_title">Session finished</string>
+  <!-- such as "Questions: 3 of 4 right" -->
+  <string name="learning_summary_drills">Questions: %1$s of %2$s right</string>
+  <string name="learning_summary_tomorrow">What you got wrong comes back tomorrow.</string>
+  <string name="learning_revision_done">Done</string>
+
+  <!-- choosing what is memorized -->
+  <string name="learning_memorized">What I\'ve memorized</string>
+  <string name="learning_memorized_suras">Surahs</string>
+  <string name="learning_memorized_juz">Juz</string>
+  <string name="learning_memorized_pages">Pages</string>
+  <string name="learning_memorized_juz_number">Juz %1$s</string>
+  <string name="learning_memorized_new">I\'ve only just memorized it</string>
+  <string name="learning_memorized_new_detail">What you add comes back every day for a week</string>
+  <string name="learning_memorized_first_page">From page</string>
+  <string name="learning_memorized_last_page">To page</string>
+  <string name="learning_memorized_page_hint">Pages go from 1 to %1$s. For one page, fill in only the first.</string>
+  <string name="learning_memorized_add">Add</string>
+  <string name="learning_memorized_remove">Remove</string>
 </resources>

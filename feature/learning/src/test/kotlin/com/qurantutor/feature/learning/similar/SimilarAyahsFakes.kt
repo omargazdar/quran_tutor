@@ -23,7 +23,7 @@ internal class FakeTextSource(private vararg val texts: Pair<SuraAyah, String>) 
 
 internal object FakeQuranNaming : QuranNaming {
   override fun getSuraName(context: Context, sura: Int, wantPrefix: Boolean) = "Sura $sura"
-  override fun getSuraNameWithNumber(context: Context, sura: Int, wantPrefix: Boolean) = error("Unexpected call")
+  override fun getSuraNameWithNumber(context: Context, sura: Int, wantPrefix: Boolean) = "$sura. Sura $sura"
   override fun getSuraAyahString(context: Context, sura: Int, ayah: Int) = error("Unexpected call")
   override fun getSuraPageString(context: Context, page: Int) = error("Unexpected call")
 }
