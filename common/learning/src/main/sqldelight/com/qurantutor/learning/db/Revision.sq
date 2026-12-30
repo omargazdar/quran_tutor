@@ -1,0 +1,73 @@
+-- What the learner has memorized. Ranges stay within a sura and never overlap.
+-- is_new is 1 if they had only just memorized it when they added it. Times are in milliseconds since 1970.
+CREATE TABLE memorized_range (
+  sura INTEGER NOT NULL,
+  first_ayah INTEGER NOT NULL,
+  last_ayah INTEGER NOT NULL,
+  added_at INTEGER NOT NULL,
+  is_new INTEGER NOT NULL,
+  PRIMARY KEY (sura, first_ayah)
+);
+
+-- One row for each ayah that has been revised. due_day counts days since 1970 on the learner's own calendar.
+CREATE TABLE review_item (
+  sura INTEGER NOT NULL,
+  ayah INTEGER NOT NULL,
+  stage INTEGER NOT NULL,
+  due_day INTEGER NOT NULL,
+  last_reviewed_at INTEGER NOT NULL,
+  times_failed INTEGER NOT NULL,
+  PRIMARY KEY (sura, ayah)
+);
+
+-- Every answer given in a session.
+CREATE TABLE review_log (
+  id TEXT NOT NULL PRIMARY KEY,
+  sura INTEGER NOT NULL,
+  ayah INTEGER NOT NULL,
+  grade TEXT NOT NULL,
+  reviewed_at INTEGER NOT NULL
+);
+
+CREATE INDEX review_log_sura_ayah_index ON review_log(sura, ayah);
+
+-- A single row, or none until something is changed. reminder_minute counts from midnight, and is null for no reminder.
+CREATE TABLE revision_settings (
+  id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),
+  ayahs_per_day INTEGER NOT NULL,
+  reminder_minute INTEGER
+);
+
+ranges:
+SELECT * FROM memorized_range ORDER BY sura, first_ayah;
+
+deleteRanges:
+DELETE FROM memorized_range;
+
+addRange:
+INSERT INTO memorized_range(sura, first_ayah, last_ayah, added_at, is_new) VALUES (?, ?, ?, ?, ?);
+
+reviews:
+SELECT * FROM review_item;
+
+saveReview:
+INSERT OR REPLACE INTO review_item(sura, ayah, stage, due_day, last_reviewed_at, times_failed)
+VALUES (?, ?, ?, ?, ?, ?);
+
+deleteReview:
+DELETE FROM review_item WHERE sura = ? AND ayah = ?;
+
+addToLog:
+INSERT INTO review_log(id, sura, ayah, grade, reviewed_at) VALUES (?, ?, ?, ?, ?);
+
+deleteFromLog:
+DELETE FROM review_log WHERE id = ?;
+
+log:
+SELECT * FROM review_log ORDER BY reviewed_at;
+
+settings:
+SELECT * FROM revision_settings WHERE id = 1;
+
+saveSettings:
+INSERT OR REPLACE INTO revision_settings(id, ayahs_per_day, reminder_minute) VALUES (1, ?, ?);

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <item name="learning_my_mistakes" type="id" />
+  <item name="learning_daily_revision" type="id" />
 </resources>

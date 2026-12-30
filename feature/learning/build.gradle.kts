@@ -15,6 +15,7 @@ dependencies {
 
   implementation(libs.androidx.activity.compose)
   implementation(libs.androidx.appcompat)
+  implementation(libs.androidx.work.runtime.ktx)
 
   // compose
   implementation(libs.compose.foundation)

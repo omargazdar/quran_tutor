@@ -43,4 +43,59 @@
   <string name="learning_my_mistakes">أخطائي</string>
   <string name="learning_no_mistakes">لم تسجّل أي خطأ بعد. اضغط مطولًا على آية أثناء القراءة ثم اختر «تسجيل خطأ».</string>
   <string name="learning_mistake_ayah">الآية %1$s</string>
+
+  <string name="learning_daily_revision">المراجعة اليومية</string>
+  <plurals name="learning_ayah_count">
+    <item quantity="zero">%1$s آية</item>
+    <item quantity="one">آية واحدة</item>
+    <item quantity="two">آيتان</item>
+    <item quantity="few">%1$s آيات</item>
+    <item quantity="many">%1$s آية</item>
+    <item quantity="other">%1$s آية</item>
+  </plurals>
+  <string name="learning_revision_today">مراجعة اليوم</string>
+  <string name="learning_revision_so_far">ما راجعته اليوم: %1$s</string>
+  <string name="learning_revision_waiting">المتبقي ليوم آخر: %1$s</string>
+  <string name="learning_revision_start">ابدأ</string>
+  <string name="learning_revision_done_today">أنهيت مراجعة اليوم</string>
+  <string name="learning_revision_more">مراجعة المزيد</string>
+  <string name="learning_revision_nothing">لا يوجد ما تراجعه بعد. اختر ما حفظته، أو سجّل خطأً أثناء القراءة، وسيظهر هنا.</string>
+  <string name="learning_revision_missing_text">نزّل النص العربي لتبدأ المراجعة.</string>
+  <string name="learning_revision_downloading">جارٍ تنزيل النص العربي…</string>
+  <string name="learning_revision_per_day">عدد الآيات في اليوم</string>
+  <string name="learning_revision_reminder">تذكير يومي</string>
+  <string name="learning_revision_reminder_off">متوقف</string>
+  <string name="learning_revision_reminder_title">حان وقت المراجعة</string>
+  <string name="learning_revision_reminder_blocked">اسمح بإشعارات هذا التطبيق من إعدادات هاتفك لتصلك التذكيرات.</string>
+
+  <string name="learning_revision_page">صفحة %1$s</string>
+  <string name="learning_revision_hidden">مخفية</string>
+  <string name="learning_revision_recite">اقرأ هذه الآية من حفظك ثم تحقق منها.</string>
+  <string name="learning_revision_show">إظهار الآية</string>
+  <string name="learning_revision_how_was_it">كيف كانت؟</string>
+  <string name="learning_grade_correct">صحيحة</string>
+  <string name="learning_grade_hesitated">ترددت</string>
+  <string name="learning_grade_wrong">خطأ</string>
+  <string name="learning_revision_continue">متابعة</string>
+  <string name="learning_drill_which_sura">من أي سورة هذه الآية؟</string>
+  <string name="learning_drill_what_next">ما الآية التالية؟</string>
+  <string name="learning_drill_right">إجابة صحيحة</string>
+  <string name="learning_drill_answer">الإجابة: %1$s</string>
+  <string name="learning_summary_title">انتهت الجلسة</string>
+  <string name="learning_summary_drills">الأسئلة: %1$s من %2$s صحيحة</string>
+  <string name="learning_summary_tomorrow">ما أخطأت فيه يعود غدًا.</string>
+  <string name="learning_revision_done">تم</string>
+
+  <string name="learning_memorized">ما حفظته</string>
+  <string name="learning_memorized_suras">السور</string>
+  <string name="learning_memorized_juz">الأجزاء</string>
+  <string name="learning_memorized_pages">الصفحات</string>
+  <string name="learning_memorized_juz_number">الجزء %1$s</string>
+  <string name="learning_memorized_new">حفظته حديثًا</string>
+  <string name="learning_memorized_new_detail">ما تضيفه يتكرر كل يوم لمدة أسبوع</string>
+  <string name="learning_memorized_first_page">من صفحة</string>
+  <string name="learning_memorized_last_page">إلى صفحة</string>
+  <string name="learning_memorized_page_hint">الصفحات من 1 إلى %1$s. لصفحة واحدة املأ الخانة الأولى فقط.</string>
+  <string name="learning_memorized_add">إضافة</string>
+  <string name="learning_memorized_remove">إزالة</string>
 </resources>
