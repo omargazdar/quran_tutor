@@ -146,9 +146,9 @@ def without_refrains(pairs, already):
     return kept
 
 
-def build():
-    pairs = read_curated()
-    already = covered(pairs)
+def read_candidates():
+    """Returns the generated pairs that wait for a reviewer. None of them is in the app unless overrides.txt adds it."""
+    already = covered(read_curated())
     held_back = read_pairs(HELD_BACK)
     compared = read_pairs(COMPARED)
     if both := held_back.keys() & compared.keys():
@@ -159,7 +159,11 @@ def build():
         for (a, b), follows in [*read_pairs(TEXT_MATCHES).items(), *compared.items()]
         if (a[:2], b[:2]) not in already and (a, b) not in held_back
     }
-    pairs.update(without_refrains(generated, already))
+    return without_refrains(generated, already)
+
+
+def build():
+    pairs = read_curated()
     for line in lines(OVERRIDES):
         change, *spans = line.split()
         pair = tuple(sorted(map(parse_span, spans[:2])))
@@ -174,12 +178,23 @@ def build():
     return pairs
 
 
+def rows(pairs):
+    return [f"{show(a)} {show(b)}" + (" n" if follows else "") for (a, b), follows in sorted(pairs.items())]
+
+
+def write_candidates():
+    """Prints the pairs to review, written as overrides.txt takes them."""
+    in_app = build()
+    for row in rows({pair: follows for pair, follows in read_candidates().items() if pair not in in_app}):
+        print("+", row)
+
+
 def write_build():
     check_passages()
+    read_candidates()
     pairs = build()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    rows = [f"{show(a)} {show(b)}" + (" n" if follows else "") for (a, b), follows in sorted(pairs.items())]
-    OUTPUT.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    OUTPUT.write_text("\n".join(rows(pairs)) + "\n", encoding="utf-8")
     ayahs = {(s, a) for pair in pairs for s, first, last in pair for a in range(first, last + 1)}
     print(f"{len(pairs)} pairs covering {len(ayahs)} ayahs")
 
@@ -245,6 +260,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("build")
+    commands.add_parser("candidates")
     commands.add_parser("match").add_argument("text")
     review_parser = commands.add_parser("review")
     review_parser.add_argument("text")
@@ -252,6 +268,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.command == "build":
         write_build()
+    elif args.command == "candidates":
+        write_candidates()
     elif args.command == "match":
         match(args.text)
     else:
